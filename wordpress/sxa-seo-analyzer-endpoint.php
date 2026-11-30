@@ -172,6 +172,16 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		}
 	}
 
+	$llms_txt = array( 'found' => false );
+	$lr       = wp_safe_remote_get( $origin . '/llms.txt', $small + array( 'limit_response_size' => 256 * KB_IN_BYTES ) );
+	if ( ! is_wp_error( $lr ) && 200 === (int) wp_remote_retrieve_response_code( $lr ) ) {
+		$lt = (string) wp_remote_retrieve_body( $lr );
+		if ( '' !== trim( $lt ) && ! preg_match( '/<html/i', $lt ) ) {
+			preg_match( '/^#\s+(.+)$/m', $lt, $lm );
+			$llms_txt = array( 'found' => true, 'size' => strlen( $lt ), 'title' => isset( $lm[1] ) ? trim( $lm[1] ) : '', 'links' => preg_match_all( '/\]\(https?:[^)]+\)/', $lt ), 'content' => substr( $lt, 0, 3000 ) );
+		}
+	}
+
 	$response = rest_ensure_response( array(
 		'url'       => $url,
 		'final_url' => $final,
@@ -185,6 +195,7 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		'html'      => $body,
 		'robots'    => $robots,
 		'ads_txt'   => $ads_txt,
+		'llms_txt'  => $llms_txt,
 		'sitemaps'  => $sitemaps,
 	) );
 	$response->header( 'Cache-Control', 'no-store' );

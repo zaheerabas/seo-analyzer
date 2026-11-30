@@ -964,11 +964,19 @@
       '<text x="' + P + '" y="' + (Hh - 8) + '" font-size="11" fill="#64748b">' + esc(labels[0]) + '</text>' +
       '<text x="' + (W - P) + '" y="' + (Hh - 8) + '" font-size="11" fill="#64748b" text-anchor="end">' + esc(labels[labels.length - 1]) + '</text></svg>';
   }
+  function estVisits(rank) {
+    var A = [[1, 8e10], [10, 4e9], [100, 3e8], [1000, 3e7], [10000, 2.5e6], [100000, 2.5e5], [1000000, 2e4]];
+    if (!rank || rank < 1) return null;
+    for (var i = 1; i < A.length; i++) if (rank <= A[i][0]) { var a = A[i - 1], b = A[i], f = (Math.log(rank) - Math.log(a[0])) / (Math.log(b[0]) - Math.log(a[0])); return Math.exp(Math.log(a[1]) + f * (Math.log(b[1]) - Math.log(a[1]))); }
+    return 2e4;
+  }
   function trafficHTML(t, R) {
     var tr = t.tranco || {}, rd = t.rdap || {}, wb = t.wayback || {}, sm = t.semrush;
     var band = !tr.available ? ['Unknown', 'The Tranco ranking service did not respond.'] : !tr.rank ? ['Low', 'Not in the Tranco top 1 million sites. Normal for niche B2B, export and local business sites; their traffic is usually a few hundred to a few thousand visits a month.'] : tr.rank <= 1000 ? ['Very high', 'One of the 1,000 most popular sites in the world.'] : tr.rank <= 10000 ? ['High', 'A top 10,000 site worldwide.'] : tr.rank <= 100000 ? ['Medium-high', 'A top 100,000 site worldwide.'] : ['Medium', 'A top 1 million site worldwide.'];
     var firstArch = wb.first || null;
+    var ev = estVisits(tr.rank), estTxt = ev ? fmtN(ev / 2) + '–' + fmtN(ev * 2) : (tr.available ? 'Under 20K' : '—');
     var h = '<div class="sxa-kpis">';
+    if (!(sm && sm.total)) h += kpi(estTxt, 'Visits / month (rough estimate)');
     if (sm && sm.total) h += kpi(fmtN(sm.total.traffic), 'Organic visits / month (est.)') + kpi(fmtN(sm.total.keywords), 'Ranking keywords') + kpi(fmtN(sm.total.paidTraffic), 'Paid visits / month (est.)') + kpi('$' + fmtN(sm.total.cost), 'Organic traffic value / mo');
     h += kpi(tr.rank ? '#' + fmtN(tr.rank) : '—', 'Tranco global rank') + kpi(esc(band[0]), 'Popularity') + kpi(rd.created ? ageOf(rd.created) : (firstArch ? ageOf(firstArch) + '+' : '—'), 'Domain age') + kpi(firstArch ? firstArch.slice(0, 4) : '—', 'First archived') + '</div>';
     h += '<p class="sxa-p" style="margin:0 0 6px">' + esc(band[1]) + '</p>';
@@ -981,7 +989,7 @@
     if (sm && sm.keywords && sm.keywords.length) h += '<div class="sxa-h4">Top traffic keywords, ' + esc(DBN[sm.db] || sm.db) + '</div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Keyword</th><th>Position</th><th>Volume</th><th>Traffic share</th><th>Landing page</th></tr></thead><tbody>' +
       sm.keywords.map(function (k) { return '<tr><td>' + esc(k.keyword) + '</td><td>' + esc(k.position) + '</td><td>' + fmtN(k.volume) + '</td><td>' + esc(k.trafficPct) + '%</td><td>' + (k.url ? linkCell(k.url) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     if (sm && sm.error) h += '<div class="sxa-note">Semrush: ' + esc(sm.error) + '</div>';
-    if (!t.semrush_enabled) h += '<div class="sxa-note">Monthly visit estimates, traffic by country, the traffic trend and top keywords need a Semrush API key. Add <b>SEMRUSH_API_KEY</b> in Vercel → Project → Settings → Environment Variables and redeploy. The free sources below show popularity, age and history.</div>';
+    if (!t.semrush_enabled) h += '<p class="sxa-p">The visit range is estimated from the free Tranco popularity rank, so treat it as an order of magnitude, not a count. Traffic by country, the monthly trend and keyword data need a paid source (optional Semrush API key); exact numbers come from the site\'s own Google Analytics or Search Console.</p>';
     else if (sm && !sm.total && !sm.error) h += '<p class="sxa-p">Semrush has no organic traffic data for this domain (very low search visibility).</p>';
     if (tr.history && tr.history.length > 1) h += '<div class="sxa-h4">Tranco global rank, last ' + tr.history.length + ' days (higher line = more popular)</div>' + spark(tr.history.map(function (x) { return x.rank; }), tr.history.map(function (x) { return x.date; }), true, function (v) { return '#' + fmtN(v); });
     var an = (R.tech || []).filter(function (x) { return /Analytics|Tag Manager|Clarity|Hotjar|Pixel|Insight|HubSpot|Google Ads/.test(x); });
@@ -1012,6 +1020,7 @@
       if (ageEl) ageEl.textContent = (j.rdap && j.rdap.created && ageOf(j.rdap.created)) || (j.wayback && j.wayback.first ? ageOf(j.wayback.first) + '+' : '—');
       var pvEl = out.querySelector('.sxa-ads-calc [data-k="pv"]');
       if (pvEl && j.semrush && j.semrush.total && j.semrush.total.traffic) { pvEl.value = Math.round(j.semrush.total.traffic * 1.5); var nt = out.querySelector('.sxa-ads-pvnote'); if (nt) nt.textContent = 'Pre-filled from Semrush organic visits × 1.5 pages per visit. Replace with your Google Analytics pageviews for accuracy.'; calcAds(out.querySelector('.sxa-ads-calc')); }
+      else if (pvEl && j.tranco && j.tranco.rank) { pvEl.value = Math.round(estVisits(j.tranco.rank) * 1.5); var nt2 = out.querySelector('.sxa-ads-pvnote'); if (nt2) nt2.textContent = 'Pre-filled from the rough rank-based visit estimate × 1.5 pages per visit. Replace with your Google Analytics pageviews.'; calcAds(out.querySelector('.sxa-ads-calc')); }
     } catch (e) { box.innerHTML = '<p class="sxa-p">Could not load traffic data: ' + esc(e.message) + '</p>'; var ae = out.querySelector('.sxa-ads-age'); if (ae) ae.textContent = '—'; }
   }
 

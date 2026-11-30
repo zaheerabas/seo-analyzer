@@ -66,6 +66,7 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 	// Final URL and redirect count.
 	$final     = $url;
 	$redirects = 0;
+	$chain     = array();
 	if ( isset( $res['http_response'] ) && is_object( $res['http_response'] ) && method_exists( $res['http_response'], 'get_response_object' ) ) {
 		$obj = $res['http_response']->get_response_object();
 		if ( ! empty( $obj->url ) ) {
@@ -73,11 +74,14 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		}
 		if ( isset( $obj->history ) && is_array( $obj->history ) ) {
 			$redirects = count( $obj->history );
+			foreach ( $obj->history as $hop ) {
+				$chain[] = array( 'url' => isset( $hop->url ) ? $hop->url : '', 'status' => isset( $hop->status_code ) ? (int) $hop->status_code : 0 );
+			}
 		}
 	}
 
 	// Selected response headers.
-	$want = array( 'content-type', 'content-encoding', 'cache-control', 'x-robots-tag', 'server', 'strict-transport-security', 'x-frame-options', 'x-content-type-options', 'content-security-policy', 'last-modified', 'etag', 'vary', 'x-powered-by', 'x-cache', 'cf-cache-status', 'x-litespeed-cache', 'age' );
+	$want = array( 'content-type', 'content-encoding', 'cache-control', 'x-robots-tag', 'server', 'strict-transport-security', 'x-frame-options', 'x-content-type-options', 'content-security-policy', 'last-modified', 'etag', 'vary', 'x-powered-by', 'x-cache', 'cf-cache-status', 'x-litespeed-cache', 'age', 'referrer-policy', 'permissions-policy', 'x-xss-protection', 'link', 'content-language', 'x-generator' );
 	$raw  = wp_remote_retrieve_headers( $res );
 	$out  = array();
 	foreach ( $want as $h ) {
@@ -119,6 +123,19 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		}
 	}
 
+	$sitemap_info = null;
+	if ( ! empty( $sitemaps ) ) {
+		$smr = wp_safe_remote_get( $sitemaps[0], $small + array( 'limit_response_size' => 5 * MB_IN_BYTES ) );
+		if ( ! is_wp_error( $smr ) && 200 === (int) wp_remote_retrieve_response_code( $smr ) ) {
+			$x            = (string) wp_remote_retrieve_body( $smr );
+			$sitemap_info = array(
+				'url'   => $sitemaps[0],
+				'type'  => preg_match( '/<sitemapindex/i', $x ) ? 'index' : 'urlset',
+				'count' => preg_match_all( '/<loc>/i', $x ),
+			);
+		}
+	}
+
 	$response = rest_ensure_response( array(
 		'url'       => $url,
 		'final_url' => $final,
@@ -126,6 +143,8 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		'time_ms'   => $ms,
 		'size'      => $size,
 		'redirects' => $redirects,
+		'redirect_chain' => $chain,
+		'sitemap_info' => $sitemap_info,
 		'headers'   => $out,
 		'html'      => $body,
 		'robots'    => $robots,

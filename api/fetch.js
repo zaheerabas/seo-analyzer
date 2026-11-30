@@ -1,7 +1,7 @@
 // SXA SEO Analyzer — Vercel serverless function: /api/fetch?url=example.com
 'use strict';
 const UA = 'Mozilla/5.0 (compatible; SXA-SEO-Analyzer/1.0; +https://zaheerabas.github.io/seo-analyzer/)';
-const KEEP = ['content-type', 'content-encoding', 'cache-control', 'x-robots-tag', 'server', 'strict-transport-security', 'x-frame-options', 'x-content-type-options', 'content-security-policy', 'last-modified', 'etag', 'vary', 'x-powered-by', 'x-cache', 'cf-cache-status', 'x-litespeed-cache', 'age'];
+const KEEP = ['content-type', 'content-encoding', 'cache-control', 'x-robots-tag', 'server', 'strict-transport-security', 'x-frame-options', 'x-content-type-options', 'content-security-policy', 'last-modified', 'etag', 'vary', 'x-powered-by', 'x-cache', 'cf-cache-status', 'x-litespeed-cache', 'age', 'referrer-policy', 'permissions-policy', 'x-xss-protection', 'link', 'content-language', 'x-generator'];
 
 function httpErr(status, message) { const e = new Error(message); e.status = status; return e; }
 
@@ -46,7 +46,9 @@ async function get(url, opts) {
   const o = Object.assign({ max: 3 * 1024 * 1024, timeout: 15000, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' }, opts || {});
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), o.timeout);
-  let cur = url, hops = 0;
+  let cur = url, hops = 0, ttfb = null;
+  const chain = [];
+  const t0 = Date.now();
   try {
     for (;;) {
       const u = new URL(cur);
@@ -54,12 +56,14 @@ async function get(url, opts) {
       const res = await fetch(cur, { redirect: 'manual', signal: ctrl.signal, headers: { 'User-Agent': UA, 'Accept': o.accept, 'Accept-Language': 'en-US,en;q=0.9' } });
       const loc = res.headers.get('location');
       if (res.status >= 300 && res.status < 400 && loc && hops < 5) {
+        chain.push({ url: cur, status: res.status });
         cur = new URL(loc, cur).href; hops++;
         try { if (res.body) await res.body.cancel(); } catch (e) {}
         continue;
       }
+      ttfb = Date.now() - t0;
       const buf = await readLimited(res, o.max);
-      return { res, url: cur, hops, buf };
+      return { res, url: cur, hops, buf, chain, ttfb };
     }
   } finally { clearTimeout(timer); }
 }
@@ -102,7 +106,20 @@ async function sxaFetch(input) {
     }
   }
 
-  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, size: main.buf.length, redirects: main.hops, headers, html, robots, sitemaps };
+  let sitemap_info = null;
+  if (sitemaps.length) {
+    try {
+      const r = await get(sitemaps[0], { max: 5 * 1024 * 1024, timeout: 8000, accept: 'application/xml,text/xml,*/*' });
+      if (r.res.status === 200) {
+        let x = decode(r.buf, r.res.headers.get('content-type'));
+        if (/gzip/i.test(r.res.headers.get('content-type') || '') || sitemaps[0].endsWith('.gz')) x = '';
+        const isIndex = /<sitemapindex/i.test(x);
+        sitemap_info = { url: sitemaps[0], type: isIndex ? 'index' : 'urlset', count: (x.match(/<loc>/gi) || []).length, truncated: r.buf.length >= 5 * 1024 * 1024 };
+      }
+    } catch (e) {}
+  }
+
+  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, sitemaps, sitemap_info };
 }
 
 module.exports = async function handler(req, res) {

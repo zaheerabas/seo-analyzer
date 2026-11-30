@@ -89,6 +89,7 @@ async function sxaFetch(input) {
 
   const robots = { found: false, content: '' };
   let ads_txt = { found: false };
+  let llms_txt = { found: false };
   await Promise.all([
     (async () => {
       try {
@@ -109,6 +110,15 @@ async function sxaFetch(input) {
             const g = lines.filter((l) => /^google\.com\s*,/i.test(l));
             ads_txt = { found: true, lines: lines.length, google: g.length > 0, pubs: Array.from(new Set(g.map((l) => (l.split(',')[1] || '').trim()))).slice(0, 5), content: t.slice(0, 5000) };
           }
+        }
+      } catch (e) {}
+    })(),
+    (async () => {
+      try {
+        const r = await get(origin + '/llms.txt', { max: 256 * 1024, timeout: 8000, accept: 'text/plain,text/markdown,*/*' });
+        if (r.res.status === 200) {
+          const t = decode(r.buf, r.res.headers.get('content-type'));
+          if (t.trim() && !/<html/i.test(t)) llms_txt = { found: true, size: r.buf.length, title: ((t.match(/^#\s+(.+)$/m) || [])[1] || '').trim(), links: (t.match(/\]\(https?:[^)]+\)/g) || []).length, content: t.slice(0, 3000) };
         }
       } catch (e) {}
     })()
@@ -155,7 +165,7 @@ async function sxaFetch(input) {
     } catch (e) {}
   }
 
-  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, ads_txt, sitemaps, sitemap_info };
+  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, ads_txt, llms_txt, sitemaps, sitemap_info };
 }
 
 /* ---------- crawler ---------- */

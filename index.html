@@ -192,7 +192,7 @@
 .sxa[data-layout="dash"]{max-width:1440px}
 .sxa[data-layout="dash"] .sxa-out{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));grid-auto-flow:dense;gap:14px}
 .sxa[data-layout="dash"] .sxa-out>.sxa-grid2,.sxa[data-layout="tabs"] .sxa-out>.sxa-grid2{display:contents}
-.sxa[data-layout="dash"] .sxa-out>.sxa-top,.sxa[data-layout="dash"] .sxa-out>.sxa-nav,.sxa[data-layout="dash"] [data-sec="glance"],.sxa[data-layout="dash"] [data-sec="sitecrawl"],.sxa[data-layout="dash"] [data-sec="speed"],.sxa[data-layout="dash"] [data-sec="checks"],.sxa[data-layout="dash"] [data-sec="adsense"],.sxa[data-layout="dash"] [data-sec="traffic"],.sxa[data-layout="dash"] [data-sec="place"]{grid-column:1/-1}
+.sxa[data-layout="dash"] .sxa-out>.sxa-top,.sxa[data-layout="dash"] .sxa-out>.sxa-nav,.sxa[data-layout="dash"] [data-sec="glance"],.sxa[data-layout="dash"] [data-sec="sitecrawl"],.sxa[data-layout="dash"] [data-sec="speed"],.sxa[data-layout="dash"] [data-sec="checks"],.sxa[data-layout="dash"] [data-sec="adsense"],.sxa[data-layout="dash"] [data-sec="traffic"],.sxa[data-layout="dash"] [data-sec="place"],.sxa[data-layout="dash"] [data-sec="ai"],.sxa[data-layout="dash"] [data-sec="compare"]{grid-column:1/-1}
 .sxa[data-layout="dash"] .sxa-card{padding:16px 18px}
 .sxa[data-layout="dash"] .sxa-card:not(.sxa-top):not([data-sec="glance"]){max-height:620px;overflow:auto}
 .sxa[data-layout="dash"] .sxa-h3{font-size:16px;margin-bottom:10px}
@@ -211,7 +211,23 @@
 .sxa.is-dark .sxa-tag{background:#13233f;color:#93c5fd}
 .sxa.is-dark .sxa-tip{background:#e5e7eb;color:#0b1324}
 .sxa.is-dark .sxa-ico{color:#06101f}
+.sxa .sxa-lbl{display:block;font-size:13px;color:var(--sxa-muted);margin:10px 0 4px}
+.sxa .sxa-lbl span{float:right;font-size:12px}
+.sxa .sxa-lbl .sxa-input{display:block;width:100%;margin-top:4px;height:42px;font-size:15px}
+.sxa .sxa-lbl textarea.sxa-input{height:auto;padding:10px 14px;resize:vertical;line-height:1.45}
+.sxa .sxa-serp-ed .sxa-meter i{transition:width .15s}
+.sxa .sxa-kw{flex:0 1 240px}
+.sxa .sxa-win{color:var(--sxa-pass);font-weight:700}
+.sxa .sxa-cmp-t td{min-width:140px}
+.sxa .sxa-recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--sxa-muted)}
+.sxa .sxa-recent button{font:inherit;font-size:13px;background:var(--sxa-soft);color:var(--sxa-ink);border:1px solid var(--sxa-line);border-radius:999px;padding:3px 10px;cursor:pointer;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sxa .sxa-recent button:hover{border-color:var(--sxa-acc)}
+.sxa .sxa-recent b{margin-left:4px}
+.sxa .sxa-recent .sxa-clear{background:none;border:0;color:var(--sxa-muted);text-decoration:underline}
+.sxa.is-dark .sxa-recent button{background:var(--sxa-soft);border-color:var(--sxa-line)}
+.sxa.is-dark .sxa-recent .sxa-clear{background:none}
 @media (max-width:720px){
+  .sxa .sxa-form .sxa-input{flex:none;width:100%}
   .sxa .sxa-donut{grid-template-columns:110px 1fr}
   .sxa .sxa-srow{grid-template-columns:90px 1fr 48px}
   .sxa .sxa-view{margin-left:0}
@@ -225,7 +241,7 @@
   .sxa .sxa-tbl th{width:40%}
 }
 @media print{
-  .sxa .sxa-head,.sxa .sxa-actions,.sxa .sxa-nav,.sxa .sxa-tabs,.sxa .sxa-tip{display:none}
+  .sxa .sxa-head,.sxa .sxa-actions,.sxa .sxa-nav,.sxa .sxa-tabs,.sxa .sxa-tip,.sxa .sxa-cmp-form,.sxa .sxa-serp-ed{display:none}
   .sxa[data-layout] .sxa-out [data-sec]{display:block!important}
   .sxa .sxa-card{break-inside:avoid;border-color:#ccc}
   .sxa details{display:block}
@@ -237,7 +253,7 @@
 (function () {
   'use strict';
   var STOP = new Set(('a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further get had has have having he her here hers herself him himself his how i if in into is it its itself just may me more most my myself new no nor not now of off on once one only or other our ours ourselves out over own same see she should so some such than that the their theirs them themselves then there these they this those through to too under until up us use very via was we well were what when where which while who whom why will with would www com http https you your yours yourself yourselves etc').split(' '));
-  var CATS = ['Meta', 'Content', 'Links', 'Images', 'Social', 'Structured data', 'Technical', 'Crawling', 'Performance', 'Mobile', 'Security', 'Accessibility'];
+  var CATS = ['Meta', 'Content', 'Links', 'Images', 'Social', 'Structured data', 'Technical', 'Crawling', 'Performance', 'Mobile', 'Security', 'Accessibility', 'AI search'];
   var SCHEMA_REQ = {
     Organization: ['name', 'url', 'logo'], Corporation: ['name', 'url', 'logo'], LocalBusiness: ['name', 'address', 'telephone'],
     Product: ['name', 'image', 'offers'], Offer: ['price', 'priceCurrency'], AggregateOffer: ['lowPrice', 'priceCurrency'],
@@ -331,7 +347,7 @@
   }
 
   /* ---------- analysis ---------- */
-  function analyze(d) {
+  function analyze(d, opts) {
     var html = d.html || '';
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var base = d.final_url || d.url, u = null;
@@ -774,6 +790,79 @@
     if (!R.tech.some(function (t) { return /Analytics|Tag Manager|Clarity|Hotjar|Pixel/.test(t); })) add('info', 'Technical', 'No analytics or tag manager detected', 'Install GA4 or GTM to measure traffic.');
     if (!R.verify.length) add('info', 'Technical', 'No search-engine verification meta tag', 'Fine if verified via DNS; otherwise add Google Search Console verification.');
 
+    /* --- Focus keyword (optional, entered by the user) --- */
+    R.focus = null;
+    var fk = String((opts && opts.kw) || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    var fkW = fk.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || [];
+    if (fk && fkW.length) {
+      var fkPhrase = fkW.join(' ');
+      var has = function (s) { s = ' ' + String(s || '').toLowerCase().replace(/[^\p{L}\p{N}'’-]+/gu, ' ') + ' '; return s.indexOf(' ' + fkPhrase + ' ') > -1; };
+      var hasAll = function (s) { s = String(s || '').toLowerCase(); return fkW.every(function (w) { return s.indexOf(w) > -1; }); };
+      var slug = fkW.join('-');
+      var bodyStr = ' ' + lw.join(' ') + ' ', occ = 0, pos = 0;
+      while (fkPhrase && (pos = bodyStr.indexOf(' ' + fkPhrase + ' ', pos)) > -1) { occ++; pos += fkPhrase.length + 1; }
+      var dens = wc ? occ * fkW.length / wc * 100 : 0;
+      var subH = outline.filter(function (o) { return o.lv === 2 || o.lv === 3; });
+      var altHit = I.list.filter(function (im) { return im.alt && has(im.alt); }).length;
+      var titleIdx = title.toLowerCase().indexOf(fkPhrase);
+      var F = [
+        ['Title', has(title) ? 'pass' : hasAll(title) ? 'warn' : 'fail', has(title) ? 'Exact phrase in title' : hasAll(title) ? 'All words in title, not as an exact phrase' : 'Not in the title'],
+        ['Title start', titleIdx > -1 && titleIdx <= Math.max(10, title.length / 3) ? 'pass' : 'warn', titleIdx > -1 ? 'Starts at character ' + (titleIdx + 1) : 'Put it near the start of the title'],
+        ['Meta description', has(desc) ? 'pass' : 'fail', has(desc) ? 'Used in the description (Google bolds it in results)' : 'Not in the meta description'],
+        ['H1', has(h1Text) ? 'pass' : hasAll(h1Text) ? 'warn' : 'fail', has(h1Text) ? 'In the H1' : 'Not in the H1'],
+        ['Subheadings', subH.some(function (o) { return has(o.text); }) ? 'pass' : 'warn', subH.filter(function (o) { return has(o.text); }).length + ' of ' + subH.length + ' H2/H3 headings'],
+        ['URL', u && (u.pathname.toLowerCase().indexOf(slug) > -1 || decodeURIComponent(u.pathname).toLowerCase().indexOf(slug) > -1) ? 'pass' : (u && u.pathname.length <= 1 ? 'info' : 'warn'), u && u.pathname.length <= 1 ? 'Home page: URL check skipped' : 'Slug: ' + slug],
+        ['Opening text', bodyStr.slice(0, (' ' + lw.slice(0, 100).join(' ') + ' ').length).indexOf(' ' + fkPhrase + ' ') > -1 ? 'pass' : 'warn', 'Checked in the first 100 words'],
+        ['Image alt text', altHit ? 'pass' : (I.total ? 'warn' : 'info'), altHit + ' of ' + I.total + ' images'],
+        ['Density', !occ ? 'fail' : dens > 3 ? 'warn' : dens < 0.3 && wc > 300 ? 'warn' : 'pass', occ + ' uses · ' + dens.toFixed(2) + '% of words (aim for about 0.5–2.5%)'],
+        ['Social title', has(S['og:title'] || '') ? 'pass' : 'info', S['og:title'] ? 'og:title ' + (has(S['og:title']) ? 'contains' : 'does not contain') + ' it' : 'No og:title']
+      ];
+      var fS = F.filter(function (x) { return x[1] !== 'info'; });
+      R.focus = { kw: fkPhrase, rows: F, count: occ, density: dens, score: fS.length ? Math.round(fS.reduce(function (a, x) { return a + (x[1] === 'pass' ? 1 : x[1] === 'warn' ? 0.5 : 0); }, 0) / fS.length * 100) : 0 };
+      F.forEach(function (x) { if (x[1] !== 'info') add(x[1], 'Content', 'Focus keyword "' + cut(fkPhrase, 40) + '": ' + x[0].toLowerCase() + (x[1] === 'pass' ? ' ✓' : ''), x[2]); });
+    }
+
+    /* --- AI search readiness --- */
+    var rGroups = robotsGroups((d.robots && d.robots.content) || '');
+    var pagePath = u ? u.pathname + u.search : '/';
+    function botAllowed(agent) {
+      if (!d.robots) return null;
+      var g = rGroups.filter(function (x) { return x.agents.indexOf(agent) > -1; });
+      var named = g.length > 0;
+      if (!named) g = rGroups.filter(function (x) { return x.agents.indexOf('*') > -1; });
+      var rules = g.reduce(function (a, x) { return a.concat(x.rules); }, []);
+      return { ok: robotsAllows(rules, pagePath), named: named };
+    }
+    var AIB = [
+      ['oai-searchbot', 'OpenAI', 'ChatGPT search results', 'search'], ['chatgpt-user', 'OpenAI', 'ChatGPT browsing for a user', 'user'], ['gptbot', 'OpenAI', 'Model training', 'train'],
+      ['claude-searchbot', 'Anthropic', 'Claude search results', 'search'], ['claude-user', 'Anthropic', 'Claude fetching for a user', 'user'], ['claudebot', 'Anthropic', 'Model training', 'train'],
+      ['perplexitybot', 'Perplexity', 'Perplexity search results', 'search'], ['perplexity-user', 'Perplexity', 'Perplexity fetching for a user', 'user'],
+      ['googlebot', 'Google', 'Search and AI Overviews', 'search'], ['google-extended', 'Google', 'Gemini training (does not affect Search)', 'train'],
+      ['bingbot', 'Microsoft', 'Bing and Copilot answers', 'search'], ['applebot', 'Apple', 'Siri and Spotlight', 'search'], ['applebot-extended', 'Apple', 'Apple model training', 'train'],
+      ['meta-externalagent', 'Meta', 'Meta AI training', 'train'], ['amazonbot', 'Amazon', 'Alexa answers', 'search'], ['ccbot', 'Common Crawl', 'Open dataset used by many models', 'train'], ['bytespider', 'ByteDance', 'Model training', 'train']
+    ].map(function (b) { var a = botAllowed(b[0]); return { agent: b[0], owner: b[1], use: b[2], kind: b[3], ok: a ? a.ok : null, named: a ? a.named : false }; });
+    var llms = d.llms_txt || null;
+    var qHeads = outline.filter(function (o) { return o.lv > 1 && /\?\s*$/.test(o.text); }).length;
+    var lists = doc.body ? doc.body.querySelectorAll('ul li,ol li').length : 0, tables = doc.querySelectorAll('table').length;
+    var author = getMeta('author') || getMeta('article:author') || (nodes.filter(function (n) { return n.author; })[0] || {}).author;
+    var dated = getMeta('article:modified_time') || getMeta('article:published_time') || (nodes.filter(function (n) { return n.dateModified || n.datePublished; })[0] || {}).dateModified || (nodes.filter(function (n) { return n.datePublished; })[0] || {}).datePublished || (doc.querySelector('time[datetime]') ? doc.querySelector('time[datetime]').getAttribute('datetime') : '');
+    var jsShell = wc < 80 && R.tech.some(function (t) { return /Next\.js|Nuxt|Gatsby|Angular|Vue/.test(t); });
+    R.ai = { bots: AIB, llms: llms, qHeads: qHeads, lists: lists, tables: tables, author: author ? (typeof author === 'object' ? (author.name || ([].concat(author)[0] || {}).name || 'set') : String(author)) : '', dated: dated || '', jsShell: jsShell, faq: types.indexOf('FAQPage') > -1, org: types.some(function (t) { return /Organization|LocalBusiness|Corporation|Person/.test(t); }) };
+    var blockedSearch = AIB.filter(function (b) { return b.kind === 'search' && b.ok === false; });
+    var blockedTrain = AIB.filter(function (b) { return b.kind === 'train' && b.ok === false; });
+    if (!d.robots) add('info', 'AI search', 'AI crawler access not checked', 'robots.txt was not available.');
+    else if (blockedSearch.length) add('warn', 'AI search', 'robots.txt blocks AI search crawlers: ' + blockedSearch.map(function (b) { return b.agent; }).join(', '), 'Blocked crawlers cannot cite or link this page in their answers.');
+    else add('pass', 'AI search', 'AI search crawlers can access this page', 'ChatGPT, Claude, Perplexity, Google, Bing and others.');
+    if (blockedTrain.length) add('info', 'AI search', 'AI training crawlers blocked: ' + blockedTrain.map(function (b) { return b.agent; }).join(', '), 'A deliberate choice for many sites; it does not affect search visibility.');
+    if (llms) { if (llms.found) add('pass', 'AI search', 'llms.txt found' + (llms.title ? ': ' + cut(llms.title, 50) : ''), llms.links + ' linked pages'); else add('info', 'AI search', 'No llms.txt file', 'An optional /llms.txt gives AI tools a markdown map of your key pages. Few AI systems read it yet.'); }
+    if (jsShell) add('fail', 'AI search', 'Content is not in the HTML', 'Only ' + wc + ' words in the server response. Most AI crawlers do not run JavaScript; render content on the server.');
+    if (R.ai.org) add('pass', 'AI search', 'Entity schema present (Organization / Person)'); else add('warn', 'AI search', 'No Organization or Person schema', 'Tells AI systems who is behind the content.');
+    if (R.ai.author) add('pass', 'AI search', 'Author identified: ' + cut(R.ai.author, 50)); else add('info', 'AI search', 'No author signal', 'Add an author meta tag or author in Article schema for E-E-A-T.');
+    if (R.ai.dated) add('pass', 'AI search', 'Publish or update date found (' + String(R.ai.dated).slice(0, 10) + ')'); else add('info', 'AI search', 'No publish or update date', 'AI answers favour content that shows it is current.');
+    if (qHeads || R.ai.faq) add('pass', 'AI search', (qHeads ? qHeads + ' question-style heading(s)' : '') + (qHeads && R.ai.faq ? ' and ' : '') + (R.ai.faq ? 'FAQ schema' : ''), 'Question headings with direct answers are easy for AI tools to quote.');
+    else if (wc > 400) add('info', 'AI search', 'No question-style headings or FAQ', 'Headings phrased as questions, each followed by a short direct answer, get quoted more often.');
+    if (wc > 600 && !lists && !tables) add('info', 'AI search', 'No lists or tables', 'Structured lists and tables are easier for AI tools to extract.');
+
     /* --- AdSense readiness (separate from the SEO score) --- */
     var AC = [], pages = {};
     function ad(sev, title, detail) { AC.push({ sev: sev, title: title, detail: detail || '' }); }
@@ -849,7 +938,7 @@
     R.checks = C.sort(function (a, b) { return order[a.sev] - order[b.sev]; });
     R.count = { pass: 0, warn: 0, fail: 0, info: 0 };
     C.forEach(function (c) { R.count[c.sev]++; });
-    var weight = { Crawling: 0, Meta: 1, Content: 2, Security: 3, Performance: 4, 'Structured data': 5, Links: 6, Images: 7, Mobile: 8, Technical: 9, Social: 10, Accessibility: 11 };
+    var weight = { Crawling: 0, Meta: 1, Content: 2, Security: 3, Performance: 4, 'Structured data': 5, Links: 6, Images: 7, Mobile: 8, Technical: 9, Social: 10, Accessibility: 11, 'AI search': 12 };
     R.fix = C.filter(function (c) { return c.sev === 'fail' || c.sev === 'warn'; }).sort(function (a, b) { return order[a.sev] - order[b.sev] || weight[a.cat] - weight[b.cat]; }).slice(0, 8);
     return R;
   }
@@ -1001,10 +1090,10 @@
       '<div><p class="sxa-url">' + linkCell(R.url) + '</p>' +
       '<div class="sxa-stats"><span>Status <b>' + esc(d.status || '—') + '</b></span><span>Response <b>' + (d.time_ms != null ? d.time_ms + ' ms' : '—') + '</b></span>' + (d.ttfb_ms != null ? '<span>TTFB <b>' + d.ttfb_ms + ' ms</b></span>' : '') + '<span>HTML <b>' + bytes(d.size) + '</b></span><span>Words <b>' + R.wc + '</b></span><span>Read time <b>' + R.readTime + ' min</b></span></div>' +
       '<div class="sxa-pills"><span class="sxa-pill is-fail">' + c.fail + ' errors</span><span class="sxa-pill is-warn">' + c.warn + ' warnings</span><span class="sxa-pill is-pass">' + c.pass + ' passed</span><span class="sxa-pill">' + c.info + ' notes</span></div>' +
-      '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
+      '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="csv">Download CSV</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="share">Copy share link</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
       '</div><div>' + donut([{ label: 'Errors', value: c.fail, color: SEVC.fail }, { label: 'Warnings', value: c.warn, color: SEVC.warn }, { label: 'Passed', value: c.pass, color: SEVC.pass }, { label: 'Notes', value: c.info, color: SEVC.info }], String(R.checks.length), 'checks') + '</div></div></section>';
 
-    var nav = [['glance', 'Overview'], ['scores', 'Scores'], ['fix', 'Fix first'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
+    var nav = [['glance', 'Overview'], ['scores', 'Scores'], ['fix', 'Fix first']].concat(R.focus ? [['focus', 'Focus keyword']] : []).concat([['ai', 'AI search'], ['compare', 'Compare'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']]);
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
       '<span class="sxa-view" role="group" aria-label="Layout"><button type="button" data-layout="report" aria-pressed="true">Report</button><button type="button" data-layout="dash" aria-pressed="false">Dashboard</button><button type="button" data-layout="tabs" aria-pressed="false">Tabs</button><i></i><button type="button" data-dark aria-pressed="false" title="Dark mode">Dark mode</button></span></nav>';
 
@@ -1017,6 +1106,28 @@
       return '<div class="sxa-cat-row"><div><b>' + esc(k.name) + '</b><span>' + (k.score == null ? 'n/a' : k.score + '%') + '</span></div><div class="sxa-meter"><i style="width:' + s + '%;background:' + scoreColor(s) + '"></i></div></div>';
     }).join('') + '</div>') +
       card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
+
+    if (R.focus) {
+      var FO = R.focus, fIcon = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
+      h += card('focus', 'Focus keyword: “' + esc(FO.kw) + '”', '<div class="sxa-kpis">' + kpi('<span style="color:' + scoreColor(FO.score) + '">' + FO.score + '%</span>', 'Keyword score') + kpi(FO.count, 'Uses on page') + kpi(FO.density.toFixed(2) + '%', 'Density') + kpi(FO.rows.filter(function (x) { return x[1] === 'pass'; }).length + ' / ' + FO.rows.length, 'Checks passed') + '</div>' +
+        '<ul class="sxa-list">' + FO.rows.map(function (x) { return '<li class="sxa-item is-' + x[1] + '"><span class="sxa-ico" aria-hidden="true">' + fIcon[x[1]] + '</span><div><div class="sxa-it">' + esc(x[0]) + '</div><div class="sxa-id">' + esc(x[2]) + '</div></div><span class="sxa-cat">Keyword</span></li>'; }).join('') + '</ul>' +
+        '<p class="sxa-p">Exact-phrase matching, case-insensitive. Use one main keyword per page and write for readers first.</p>');
+    }
+
+    var AI = R.ai, aiS = R.cats.filter(function (k) { return k.name === 'AI search'; })[0];
+    var botCell = function (b) { return b.ok == null ? '<span class="sxa-len" style="margin:0">unknown</span>' : b.ok ? '<span class="sxa-yes">✓ allowed</span>' : '<span class="sxa-no">✕ blocked</span>'; };
+    h += card('ai', 'AI search readiness (ChatGPT, Claude, Perplexity, Google AI)', '<div class="sxa-kpis">' + kpi('<span style="color:' + scoreColor(aiS && aiS.score != null ? aiS.score : 0) + '">' + (aiS && aiS.score != null ? aiS.score + '%' : '—') + '</span>', 'AI readiness') +
+      kpi(AI.bots.filter(function (b) { return b.kind !== 'train' && b.ok !== false; }).length + ' / ' + AI.bots.filter(function (b) { return b.kind !== 'train'; }).length, 'Search bots allowed') +
+      kpi(AI.bots.filter(function (b) { return b.kind === 'train' && b.ok === false; }).length, 'Training bots blocked') +
+      kpi(AI.llms ? (AI.llms.found ? 'Found' : 'None') : '—', 'llms.txt') + kpi(AI.qHeads, 'Question headings') + kpi(AI.lists + AI.tables, 'List items + tables') + '</div>' +
+      '<div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Crawler</th><th>Company</th><th>Used for</th><th>This page</th></tr></thead><tbody>' +
+      AI.bots.map(function (b) { return '<tr><td><b>' + esc(b.agent) + '</b>' + (b.named ? ' <span class="sxa-len">own rule</span>' : '') + '</td><td>' + esc(b.owner) + '</td><td>' + esc(b.use) + '</td><td>' + botCell(b) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+      '<div class="sxa-scroll"><table class="sxa-tbl" style="margin-top:12px"><tbody>' + row('Author', AI.author ? esc(AI.author) : val('')) + row('Published / updated', AI.dated ? esc(String(AI.dated).slice(0, 10)) : val('')) + row('Entity schema', yn(AI.org)) + row('FAQ schema', yn(AI.faq)) +
+      row('llms.txt', AI.llms ? (AI.llms.found ? 'Found' + (AI.llms.title ? ': ' + esc(AI.llms.title) : '') + ' · ' + AI.llms.links + ' links' : 'Not found') : 'Not checked by this endpoint') + '</tbody></table></div>' +
+      (AI.llms && AI.llms.found ? '<details><summary>llms.txt</summary><pre class="sxa-pre">' + esc(AI.llms.content) + '</pre></details>' : '') +
+      '<p class="sxa-p">Based on robots.txt rules for this URL. Firewalls and CDNs (for example Cloudflare\'s AI bot blocking) can still block crawlers that robots.txt allows.</p>');
+
+    h += card('compare', 'Compare with a competitor', '<form class="sxa-form sxa-cmp-form" novalidate style="margin-bottom:10px"><input class="sxa-input sxa-cmp-in" type="text" inputmode="url" placeholder="competitor.com/page" aria-label="Competitor URL" spellcheck="false"><button class="sxa-btn" type="submit">Compare</button></form><div class="sxa-cmp"><p class="sxa-p" style="margin:0">Enter a competing page that ranks for the same search to see the two side by side' + (R.focus ? ', including the focus keyword' : '') + '.</p></div>');
 
     h += card('sitecrawl', 'Site crawl: site-wide issues', '<div class="sxa-crawl"><p class="sxa-p"><span class="sxa-spin"></span>Crawling up to 30 pages of the site and checking links. This takes 20–50 seconds…</p></div>');
     h += card('speed', 'PageSpeed &amp; Core Web Vitals (Google data)', '<div class="sxa-psi"><p class="sxa-p"><span class="sxa-spin"></span>Waiting to run Google Lighthouse…</p></div>');
@@ -1043,7 +1154,12 @@
 
     var serpUrl = R.url.replace(/^https?:\/\//, '').replace(/\/$/, '').split('/').join(' › ');
     function serp(cls, tl, dl) { return '<div class="sxa-serp ' + cls + '"><div class="sxa-serp-url">' + esc(cut(serpUrl, 70)) + '</div><div class="sxa-serp-t">' + esc(cut(R.title || R.url, tl)) + '</div><div class="sxa-serp-d">' + esc(cut(R.desc || 'No meta description: Google will pick text from the page.', dl)) + '</div></div>'; }
-    h += card('serp', 'Google preview', '<div class="sxa-serps"><div><div class="sxa-h4" style="margin-top:0">Desktop</div>' + serp('', 60, 160) + '</div><div><div class="sxa-h4" style="margin-top:0">Mobile</div>' + serp('sxa-serp--m', 55, 120) + '</div></div>');
+    h += card('serp', 'Google preview &amp; snippet editor', '<div class="sxa-serps"><div><div class="sxa-h4" style="margin-top:0">Desktop</div>' + serp('', 60, 160) + '</div><div><div class="sxa-h4" style="margin-top:0">Mobile</div>' + serp('sxa-serp--m', 55, 120) + '</div></div>' +
+      '<div class="sxa-serp-ed"><div class="sxa-h4">Try a new title and description</div>' +
+      '<label class="sxa-lbl">Title <span data-px="t"></span><input class="sxa-input" type="text" data-serp="t" value="' + esc(R.title) + '"></label><div class="sxa-meter"><i data-pm="t"></i></div>' +
+      '<label class="sxa-lbl">Meta description <span data-px="d"></span><textarea class="sxa-input" rows="3" data-serp="d">' + esc(R.desc || '') + '</textarea></label><div class="sxa-meter"><i data-pm="d"></i></div>' +
+      '<div class="sxa-actions" style="margin-top:10px"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="tags">Copy HTML tags</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="serpreset">Reset</button></div>' +
+      '<p class="sxa-p">Widths are measured in pixels like Google does (about 600 px for titles, 920 px for descriptions on desktop). Edits stay in your browser; update the page in your CMS.</p></div>');
 
     h += card('checks', 'All checks (' + R.checks.length + ')', '<div class="sxa-tabs" role="tablist">' +
       ['all', 'fail', 'warn', 'pass', 'info'].map(function (k, i) {
@@ -1169,6 +1285,7 @@
     out.innerHTML = h;
     out.hidden = false;
     calcAds(out.querySelector('.sxa-ads-calc'));
+    serpEdit(out, R);
   }
 
   var DBN = { us: 'United States', uk: 'United Kingdom', ca: 'Canada', au: 'Australia', de: 'Germany', fr: 'France', es: 'Spain', it: 'Italy', in: 'India', pk: 'Pakistan', ae: 'UAE', sa: 'Saudi Arabia', br: 'Brazil', mx: 'Mexico', nl: 'Netherlands', tr: 'Turkey', jp: 'Japan', ru: 'Russia', za: 'South Africa', ng: 'Nigeria', bd: 'Bangladesh', eg: 'Egypt', pl: 'Poland', se: 'Sweden', ch: 'Switzerland', be: 'Belgium', at: 'Austria', ie: 'Ireland', nz: 'New Zealand', sg: 'Singapore', my: 'Malaysia', ph: 'Philippines', id: 'Indonesia', vn: 'Vietnam', th: 'Thailand', ar: 'Argentina', co: 'Colombia', cl: 'Chile', dk: 'Denmark', no: 'Norway', fi: 'Finland', pt: 'Portugal', gr: 'Greece', il: 'Israel', hk: 'Hong Kong', kr: 'South Korea', tw: 'Taiwan' };
@@ -1327,6 +1444,7 @@
     h += '<details><summary>All crawled pages (' + c.pages.length + ')</summary><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Page</th><th>Status</th><th>Time</th><th>Words</th><th>Title</th><th>Desc</th><th>H1</th><th>Depth</th></tr></thead><tbody>' +
       c.pages.map(function (p) { var bad = function (b) { return b ? ' style="color:var(--sxa-fail);font-weight:600"' : ''; }; return '<tr><td>' + urlCell(p.url) + '</td><td' + bad(!(p.status >= 200 && p.status < 400)) + '>' + esc(p.status || p.error || '—') + '</td><td' + bad(p.ms > 1500) + '>' + p.ms + ' ms</td><td' + bad(p.html && p.words < 300) + '>' + (p.words != null ? p.words : '—') + '</td><td' + bad(p.html && (!p.title || p.title.length > 60)) + '>' + (p.title != null ? p.title.length : '—') + '</td><td' + bad(p.html && !p.desc) + '>' + (p.desc != null ? (p.desc ? p.desc.length : 0) : '—') + '</td><td' + bad(p.html && p.h1Count !== 1) + '>' + (p.h1Count != null ? p.h1Count : '—') + '</td><td>' + p.depth + '</td></tr>'; }).join('') +
       '</tbody></table></div></details>';
+    h += '<div class="sxa-actions" style="margin-top:12px"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="crawlcsv">Download crawl CSV</button></div>';
     return h;
   }
   async function loadCrawl(root, out, R) {
@@ -1403,6 +1521,62 @@
     }
   }
 
+  /* ---------- snippet editor ---------- */
+  function pxW(t, font) { var c = pxW.c || (pxW.c = document.createElement('canvas').getContext('2d')); c.font = font; return c.measureText(t).width; }
+  function pxCut(t, font, max) { if (pxW(t, font) <= max) return t; while (t && pxW(t + '…', font) > max) t = t.slice(0, -1); return t.trim() + '…'; }
+  function serpEdit(out, R) {
+    var ed = out.querySelector('.sxa-serp-ed'); if (!ed) return;
+    var LIM = { t: [20, '20px Arial', 300, 600], d: [14, '14px Arial', 400, 920] };
+    function upd() {
+      var t = ed.querySelector('[data-serp="t"]').value, dsc = ed.querySelector('[data-serp="d"]').value, cards = out.querySelectorAll('.sxa-serp');
+      ['t', 'd'].forEach(function (k) {
+        var v = k === 't' ? t : dsc, L = LIM[k], w = Math.round(pxW(v, L[1]));
+        var col = !v ? 'var(--sxa-fail)' : w > L[3] ? 'var(--sxa-fail)' : w < L[2] ? 'var(--sxa-warn)' : 'var(--sxa-pass)';
+        var m = ed.querySelector('[data-pm="' + k + '"]'); m.style.width = Math.min(100, w / L[3] * 100) + '%'; m.style.background = col;
+        ed.querySelector('[data-px="' + k + '"]').innerHTML = '<b style="color:' + col + '">' + w + ' / ' + L[3] + ' px</b> · ' + v.length + ' chars';
+      });
+      if (cards[0]) { cards[0].querySelector('.sxa-serp-t').textContent = pxCut(t || R.url, '20px Arial', 600); cards[0].querySelector('.sxa-serp-d').textContent = pxCut(dsc || 'No meta description: Google will pick text from the page.', '14px Arial', 920); }
+      if (cards[1]) { cards[1].querySelector('.sxa-serp-t').textContent = cut(t || R.url, 55); cards[1].querySelector('.sxa-serp-d').textContent = cut(dsc || 'No meta description: Google will pick text from the page.', 120); }
+    }
+    ed.addEventListener('input', upd);
+    ed.sxaReset = function () { ed.querySelector('[data-serp="t"]').value = R.title || ''; ed.querySelector('[data-serp="d"]').value = R.desc || ''; upd(); };
+    upd();
+  }
+
+  /* ---------- competitor comparison ---------- */
+  function compareHTML(A, B) {
+    var cs = function (R, n) { var k = R.cats.filter(function (c) { return c.name === n; })[0]; return k && k.score != null ? k.score : null; };
+    var rows = [
+      ['SEO score', A.score, B.score, 'hi'], ['Errors', A.count.fail, B.count.fail, 'lo'], ['Warnings', A.count.warn, B.count.warn, 'lo']
+    ];
+    if (A.focus && B.focus) rows.push(['Focus keyword score', A.focus.score, B.focus.score, 'hi'], ['Focus keyword uses', A.focus.count, B.focus.count, null]);
+    rows = rows.concat([
+      ['Title length', (A.title || '').length, (B.title || '').length, null], ['Description length', (A.desc || '').length, (B.desc || '').length, null],
+      ['Words', A.wc, B.wc, 'hi'], ['H1 headings', A.hc.h1, B.hc.h1, null], ['H2 headings', A.hc.h2, B.hc.h2, 'hi'],
+      ['Internal links', A.links.internal.length, B.links.internal.length, 'hi'], ['External links', A.links.external.length, B.links.external.length, null],
+      ['Images', A.imgs.total, B.imgs.total, null], ['Images missing alt', A.imgs.noAlt.length, B.imgs.noAlt.length, 'lo'],
+      ['Schema types', A.schema.types.length, B.schema.types.length, 'hi'],
+      ['Response time (ms)', A.data.time_ms, B.data.time_ms, 'lo'], ['HTML size (KB)', Math.round((A.data.size || 0) / 1024), Math.round((B.data.size || 0) / 1024), 'lo'], ['DOM elements', A.res.dom, B.res.dom, 'lo']
+    ]);
+    CATS.forEach(function (n) { var a = cs(A, n), b = cs(B, n); if (a != null || b != null) rows.push([n + ' score', a, b, 'hi']); });
+    var cell = function (v, w) { return '<td' + (w ? ' class="sxa-win"' : '') + '>' + (v == null ? '—' : esc(v)) + '</td>'; };
+    var h = '<div class="sxa-scroll"><table class="sxa-tbl sxa-cmp-t"><thead><tr><th>Metric</th><th>' + esc(cut(A.host, 30)) + ' (you)</th><th>' + esc(cut(B.host, 30)) + '</th></tr></thead><tbody>' +
+      rows.map(function (r) { var a = r[1], b = r[2], wa = false, wb = false; if (r[3] && a != null && b != null && a !== b) { wa = r[3] === 'hi' ? a > b : a < b; wb = !wa; } return '<tr><th>' + esc(r[0]) + '</th>' + cell(a, wa) + cell(b, wb) + '</tr>'; }).join('') +
+      '<tr><th>Title</th><td>' + esc(A.title || '—') + '</td><td>' + esc(B.title || '—') + '</td></tr><tr><th>Description</th><td>' + esc(A.desc || '—') + '</td><td>' + esc(B.desc || '—') + '</td></tr>' +
+      '<tr><th>H1</th><td>' + esc(A.h1 || '—') + '</td><td>' + esc(B.h1 || '—') + '</td></tr><tr><th>Schema</th><td>' + esc(A.schema.types.join(', ') || '—') + '</td><td>' + esc(B.schema.types.join(', ') || '—') + '</td></tr>' +
+      '</tbody></table></div>';
+    var mine = {}; A.kw.concat(A.bi).forEach(function (k) { mine[k[0]] = 1; });
+    var Atext = ' ' + (A.title + ' ' + A.h1 + ' ' + A.outline.map(function (o) { return o.text; }).join(' ')).toLowerCase() + ' ';
+    var gap = B.kw.concat(B.bi).filter(function (k) { return !mine[k[0]] && Atext.indexOf(k[0]) < 0; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, 20);
+    h += '<div class="sxa-h4">Terms the competitor uses that your page does not (' + gap.length + ')</div>' + (gap.length ? '<div class="sxa-chips">' + gap.map(function (k) { return '<span class="sxa-chip">' + esc(k[0]) + ' · ' + k[1] + '</span>'; }).join('') + '</div><p class="sxa-p">Content gaps: consider covering the relevant ones if they match what searchers need.</p>' : '<p class="sxa-p" style="margin:0">None of their frequent terms are missing from your page.</p>');
+    var aW = rows.filter(function (r) { return r[3] && r[1] != null && r[2] != null && r[1] !== r[2] && (r[3] === 'hi' ? r[1] > r[2] : r[1] < r[2]); }).length;
+    var bW = rows.filter(function (r) { return r[3] && r[1] != null && r[2] != null && r[1] !== r[2] && !(r[3] === 'hi' ? r[1] > r[2] : r[1] < r[2]); }).length;
+    return '<div class="sxa-kpis">' + kpi(aW, 'Metrics you lead') + kpi(bW, 'Metrics they lead') + kpi('<span style="color:' + scoreColor(A.score) + '">' + A.score + '</span> vs <span style="color:' + scoreColor(B.score) + '">' + B.score + '</span>', 'SEO score') + '</div>' + h;
+  }
+
+  /* ---------- CSV ---------- */
+  function csv(rows) { return '﻿' + rows.map(function (r) { return r.map(function (v) { v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n'); }
+
   function reportText(R) {
     var lines = ['SEO report: ' + R.url, 'Date: ' + new Date().toLocaleString(), 'Score: ' + R.score + '/100', 'Errors: ' + R.count.fail + ' | Warnings: ' + R.count.warn + ' | Passed: ' + R.count.pass + ' | Notes: ' + R.count.info, ''];
     lines.push('CATEGORY SCORES'); R.cats.forEach(function (k) { lines.push('  ' + k.name + ': ' + (k.score == null ? 'n/a' : k.score + '%')); });
@@ -1410,6 +1584,8 @@
     lines.push('', 'Title: ' + (R.title || '(missing)'), 'Description: ' + (R.desc || '(missing)'), 'H1: ' + (R.h1 || '(missing)'), 'Canonical: ' + (R.canonical || '(missing)'), 'Words: ' + R.wc + (R.read ? ' | Flesch ' + R.read.score + ' (' + R.read.label + ')' : ''), '');
     var lab = { fail: 'ERROR', warn: 'WARNING', pass: 'PASS', info: 'NOTE' };
     lines.push('ALL CHECKS'); R.checks.forEach(function (c) { lines.push('[' + lab[c.sev] + '] ' + c.cat + ': ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); });
+    if (R.focus) { lines.push('', 'FOCUS KEYWORD: "' + R.focus.kw + '" score ' + R.focus.score + '%, ' + R.focus.count + ' uses, density ' + R.focus.density.toFixed(2) + '%'); R.focus.rows.forEach(function (x) { lines.push('  [' + lab[x[1]] + '] ' + x[0] + ': ' + x[2]); }); }
+    if (R.ai) { lines.push('', 'AI SEARCH CRAWLERS'); R.ai.bots.forEach(function (b) { lines.push('  ' + b.agent + ' (' + b.owner + ', ' + b.use + '): ' + (b.ok == null ? 'unknown' : b.ok ? 'allowed' : 'BLOCKED')); }); lines.push('  llms.txt: ' + (R.ai.llms ? (R.ai.llms.found ? 'found' : 'not found') : 'not checked')); }
     if (R.kw.length) { lines.push('', 'TOP KEYWORDS'); R.kw.forEach(function (k) { lines.push('  ' + k[0] + ': ' + k[1]); }); }
     if (R.crawl && R.crawl.summary) { lines.push('', 'SITE CRAWL: ' + R.crawl.crawled + ' pages, health ' + R.crawl.summary.health + '%, ' + R.crawl.summary.errors + ' errors, ' + R.crawl.summary.warnings + ' warnings'); R.crawl.summary.issues.forEach(function (x) { lines.push('  [' + lab[x.sev] + '] ' + x.title + ': ' + x.count); }); R.crawl.broken.slice(0, 30).forEach(function (b) { lines.push('    broken ' + (b.status || b.error) + ' ' + b.url + (b.sources[0] ? ' (on ' + b.sources[0] + ')' : '')); }); }
     if (R.psi) Object.keys(R.psi).forEach(function (s) { var P = R.psi[s]; lines.push('', 'PAGESPEED (' + s + '): ' + Object.keys(P.scores).map(function (k) { return k + ' ' + P.scores[k]; }).join(', ') + (P.field ? ' | field: ' + P.field : '') + (P.originField ? ' | site field: ' + P.originField : '')); });
@@ -1434,6 +1610,32 @@
       endpoint = root.hasAttribute('data-endpoint') ? root.getAttribute('data-endpoint') : '/wp-json/sxa/v1/fetch', last = null;
 
     function say(t, err) { msg.className = 'sxa-msg' + (err ? ' is-err' : ''); msg.innerHTML = t; }
+    var kwIn = root.querySelector('.sxa-kw');
+    if (!kwIn) { kwIn = document.createElement('input'); kwIn.className = 'sxa-input sxa-kw'; kwIn.type = 'text'; kwIn.placeholder = 'Focus keyword (optional)'; kwIn.setAttribute('aria-label', 'Focus keyword'); kwIn.spellcheck = false; form.insertBefore(kwIn, btn); }
+    var recent = document.createElement('div'); recent.className = 'sxa-recent'; msg.parentNode.insertBefore(recent, msg.nextSibling);
+    function hist(v) { try { if (v) localStorage.setItem('sxaHist', JSON.stringify(v)); return JSON.parse(localStorage.getItem('sxaHist') || '[]'); } catch (e) { return []; } }
+    function drawHist() {
+      var H = hist();
+      recent.hidden = !H.length;
+      recent.innerHTML = H.length ? 'Recent: ' + H.map(function (x, i) { return '<button type="button" data-h="' + i + '" title="' + esc(x.u + (x.k ? ' · ' + x.k : '') + ' · ' + new Date(x.t).toLocaleString()) + '">' + esc(cut(x.u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), 40)) + (x.k ? ' · ' + esc(cut(x.k, 20)) : '') + '<b style="color:' + scoreColor(x.s) + '">' + x.s + '</b></button>'; }).join('') + '<button type="button" class="sxa-clear" data-hclear>Clear</button>' : '';
+    }
+    drawHist();
+    recent.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-hclear')) { try { localStorage.removeItem('sxaHist'); } catch (er) {} drawHist(); return; }
+      var x = hist()[+b.getAttribute('data-h')]; if (!x) return;
+      input.value = x.u; kwIn.value = x.k || '';
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
+    async function fetchPage(url) {
+      var data = null, lastErr = null, eps = endpoint.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      for (var i = 0; i < eps.length && !data; i++) {
+        try { data = await viaServer(eps[i], url); } catch (er) { lastErr = er; }
+      }
+      if (!data) throw lastErr || new Error('No analyzer endpoint is reachable.');
+      if (!data.html) throw new Error('The page returned no HTML (status ' + (data.status || 'unknown') + ').');
+      return data;
+    }
     var tip = document.createElement('div'); tip.className = 'sxa-tip'; tip.setAttribute('aria-hidden', 'true'); root.appendChild(tip);
     out.addEventListener('mousemove', function (e) {
       var el = e.target.closest && e.target.closest('[data-tip]');
@@ -1454,14 +1656,11 @@
       btn.disabled = true; out.hidden = true;
       say('<span class="sxa-spin"></span>Fetching and analyzing ' + esc(url) + '…');
       try {
-        var data = null, lastErr = null, eps = endpoint.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-        for (var i = 0; i < eps.length && !data; i++) {
-          try { data = await viaServer(eps[i], url); } catch (er) { lastErr = er; }
-        }
-        if (!data) throw lastErr || new Error('No analyzer endpoint is reachable.');
-        if (!data.html) throw new Error('The page returned no HTML (status ' + (data.status || 'unknown') + ').');
-        last = analyze(data);
+        var data = await fetchPage(url), kw = kwIn.value.trim();
+        last = analyze(data, { kw: kw });
         render(out, last);
+        var H = hist().filter(function (x) { return !(x.u === url && (x.k || '') === kw); });
+        H.unshift({ u: url, k: kw, s: last.score, t: Date.now() }); hist(H.slice(0, 8)); drawHist();
         var pref = root.getAttribute('data-layout-default') || 'report'; try { pref = localStorage.getItem('sxaLayout') || pref; } catch (e) {}
         setLayout(root, out, pref);
         var dk = out.querySelector('[data-dark]'); if (dk) dk.setAttribute('aria-pressed', String(root.classList.contains('is-dark')));
@@ -1473,6 +1672,19 @@
       } catch (err) {
         say(esc(err.message || 'Could not analyze this URL.') + ' Check the URL and that the site is reachable.', true);
       } finally { btn.disabled = false; }
+    });
+
+    out.addEventListener('submit', async function (e) {
+      var f = e.target.closest && e.target.closest('.sxa-cmp-form'); if (!f || !last) return;
+      e.preventDefault();
+      var ci = f.querySelector('.sxa-cmp-in'), cb = f.querySelector('.sxa-btn'), box = out.querySelector('.sxa-cmp');
+      var cu = normUrl(ci.value);
+      if (!cu) { box.innerHTML = '<p class="sxa-p" style="margin:0;color:var(--sxa-fail)">Enter a valid competitor URL.</p>'; return; }
+      ci.value = cu; cb.disabled = true;
+      box.innerHTML = '<p class="sxa-p" style="margin:0"><span class="sxa-spin"></span>Fetching and analyzing ' + esc(cu) + '…</p>';
+      try { var other = analyze(await fetchPage(cu), { kw: last.focus ? last.focus.kw : '' }); last.compare = other; box.innerHTML = compareHTML(last, other); }
+      catch (er) { box.innerHTML = '<p class="sxa-p" style="margin:0;color:var(--sxa-fail)">' + esc(er.message || 'Could not analyze this URL.') + '</p>'; }
+      finally { cb.disabled = false; }
     });
 
     out.addEventListener('input', function (e) { var bx = e.target.closest && e.target.closest('.sxa-ads-calc'); if (bx) calcAds(bx); });
@@ -1497,6 +1709,17 @@
         var j = {}; Object.keys(last).forEach(function (k) { if (k !== 'data') j[k] = last[k]; });
         j.response = { status: last.data.status, final_url: last.data.final_url, time_ms: last.data.time_ms, ttfb_ms: last.data.ttfb_ms, size: last.data.size, headers: last.data.headers, sitemaps: last.data.sitemaps, sitemap_info: last.data.sitemap_info, redirect_chain: last.data.redirect_chain };
         download('seo-report-' + host + '.json', JSON.stringify(j, null, 2), 'application/json');
+      } else if (t.getAttribute('data-sxa') === 'csv') {
+        download('seo-checks-' + host + '.csv', csv([['Severity', 'Category', 'Check', 'Detail']].concat(last.checks.map(function (c) { return [{ fail: 'Error', warn: 'Warning', pass: 'Passed', info: 'Note' }[c.sev], c.cat, c.title, c.detail]; }))), 'text/csv');
+      } else if (t.getAttribute('data-sxa') === 'crawlcsv' && last.crawl) {
+        download('site-crawl-' + host + '.csv', csv([['URL', 'Status', 'Final URL', 'Response ms', 'Words', 'Title', 'Title length', 'Meta description', 'Description length', 'H1 count', 'Depth', 'Canonical', 'Robots', 'Images', 'Images without alt']].concat(last.crawl.pages.map(function (p) { return [p.url, p.status || p.error, p.final, p.ms, p.words, p.title, p.title != null ? p.title.length : '', p.desc, p.desc != null ? p.desc.length : '', p.h1Count, p.depth, p.canonical, p.robots, p.imgs, p.imgsNoAlt]; })).concat([[]], [['Broken link', 'Status', 'Type', 'Linked from']], last.crawl.broken.map(function (b) { return [b.url, b.status || b.error, b.type, (b.sources || []).join(' ')]; }))), 'text/csv');
+      } else if (t.getAttribute('data-sxa') === 'share' || t.getAttribute('data-sxa') === 'tags') {
+        var lbl = t.textContent, txt2;
+        if (t.getAttribute('data-sxa') === 'share') txt2 = location.origin + location.pathname + '?seo-url=' + encodeURIComponent(last.url) + (last.focus ? '&seo-kw=' + encodeURIComponent(last.focus.kw) : '');
+        else { var ed = out.querySelector('.sxa-serp-ed'); txt2 = '<title>' + esc(ed.querySelector('[data-serp="t"]').value) + '</title>\n<meta name="description" content="' + esc(ed.querySelector('[data-serp="d"]').value) + '">'; }
+        if (navigator.clipboard) navigator.clipboard.writeText(txt2).then(function () { t.textContent = 'Copied'; setTimeout(function () { t.textContent = lbl; }, 1500); }, function () {});
+      } else if (t.getAttribute('data-sxa') === 'serpreset') {
+        var ed2 = out.querySelector('.sxa-serp-ed'); if (ed2 && ed2.sxaReset) ed2.sxaReset();
       } else if (t.getAttribute('data-sxa') === 'print') {
         arr(out.querySelectorAll('details')).forEach(function (dd) { dd.open = true; });
         window.print();
@@ -1507,7 +1730,8 @@
       }
     });
 
-    var q = new URLSearchParams(location.search).get('seo-url');
+    var qs = new URLSearchParams(location.search), q = qs.get('seo-url');
+    if (qs.get('seo-kw')) kwIn.value = qs.get('seo-kw');
     if (q) { input.value = q; form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
   }
 

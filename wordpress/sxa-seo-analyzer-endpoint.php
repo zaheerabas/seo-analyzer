@@ -125,14 +125,50 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 
 	$sitemap_info = null;
 	if ( ! empty( $sitemaps ) ) {
-		$smr = wp_safe_remote_get( $sitemaps[0], $small + array( 'limit_response_size' => 5 * MB_IN_BYTES ) );
-		if ( ! is_wp_error( $smr ) && 200 === (int) wp_remote_retrieve_response_code( $smr ) ) {
-			$x            = (string) wp_remote_retrieve_body( $smr );
+		$first = sxa_read_sitemap( $sitemaps[0], $small, 5 * MB_IN_BYTES );
+		if ( $first ) {
+			$url_count = $first['index'] ? 0 : count( $first['locs'] );
+			$mods      = $first['index'] ? array() : $first['mods'];
+			$read      = 0;
+			if ( $first['index'] ) {
+				foreach ( array_slice( $first['locs'], 0, 10 ) as $kid ) {
+					$k = sxa_read_sitemap( $kid, $small, 3 * MB_IN_BYTES );
+					if ( $k ) {
+						$read++;
+						$url_count += count( $k['locs'] );
+						$mods       = array_merge( $mods, $k['mods'] );
+					}
+				}
+				if ( empty( $mods ) ) {
+					$mods = $first['mods'];
+				}
+			}
+			$now   = time();
+			$times = array_filter( array_map( 'strtotime', $mods ), function ( $t ) use ( $now ) { return $t && $t <= $now + 86400; } );
 			$sitemap_info = array(
-				'url'   => $sitemaps[0],
-				'type'  => preg_match( '/<sitemapindex/i', $x ) ? 'index' : 'urlset',
-				'count' => preg_match_all( '/<loc>/i', $x ),
+				'url'            => $sitemaps[0],
+				'type'           => $first['index'] ? 'index' : 'urlset',
+				'count'          => count( $first['locs'] ),
+				'url_count'      => $url_count,
+				'children_total' => $first['index'] ? count( $first['locs'] ) : 0,
+				'children_read'  => $read,
+				'newest'         => $times ? gmdate( 'c', max( $times ) ) : null,
+				'oldest'         => $times ? gmdate( 'c', min( $times ) ) : null,
+				'recent30'       => count( array_filter( $times, function ( $t ) use ( $now ) { return $now - $t < 30 * 86400; } ) ),
+				'recent90'       => count( array_filter( $times, function ( $t ) use ( $now ) { return $now - $t < 90 * 86400; } ) ),
 			);
+		}
+	}
+
+	$ads_txt = array( 'found' => false );
+	$ar      = wp_safe_remote_get( $origin . '/ads.txt', $small + array( 'limit_response_size' => 256 * KB_IN_BYTES ) );
+	if ( ! is_wp_error( $ar ) && 200 === (int) wp_remote_retrieve_response_code( $ar ) ) {
+		$at = (string) wp_remote_retrieve_body( $ar );
+		if ( '' !== trim( $at ) && ! preg_match( '/<html/i', $at ) ) {
+			$lines = array_values( array_filter( array_map( function ( $l ) { return trim( preg_replace( '/#.*/', '', $l ) ); }, preg_split( '/\r?\n/', $at ) ) ) );
+			$g     = array_values( array_filter( $lines, function ( $l ) { return (bool) preg_match( '/^google\.com\s*,/i', $l ); } ) );
+			$pubs  = array_slice( array_values( array_unique( array_map( function ( $l ) { $p = explode( ',', $l ); return isset( $p[1] ) ? trim( $p[1] ) : ''; }, $g ) ) ), 0, 5 );
+			$ads_txt = array( 'found' => true, 'lines' => count( $lines ), 'google' => ! empty( $g ), 'pubs' => $pubs, 'content' => substr( $at, 0, 5000 ) );
 		}
 	}
 
@@ -148,10 +184,22 @@ function sxa_fetch_handler( WP_REST_Request $req ) {
 		'headers'   => $out,
 		'html'      => $body,
 		'robots'    => $robots,
+		'ads_txt'   => $ads_txt,
 		'sitemaps'  => $sitemaps,
 	) );
 	$response->header( 'Cache-Control', 'no-store' );
 	return $response;
+}
+
+function sxa_read_sitemap( $url, $args, $max ) {
+	$r = wp_safe_remote_get( $url, $args + array( 'limit_response_size' => $max ) );
+	if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) {
+		return null;
+	}
+	$x = (string) wp_remote_retrieve_body( $r );
+	preg_match_all( '/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)/i', $x, $l );
+	preg_match_all( '/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i', $x, $m );
+	return array( 'index' => (bool) preg_match( '/<sitemapindex/i', $x ), 'locs' => $l[1], 'mods' => $m[1] );
 }
 
 function sxa_to_utf8( $s, $content_type ) {

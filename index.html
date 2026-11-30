@@ -8,7 +8,7 @@
 <style>body{margin:0;background:#f1f5f9;padding:40px 16px}</style>
 </head>
 <body>
-<div class="sxa" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
+<div class="sxa" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
     <h2 class="sxa-title">SEO Analyzer</h2>
     <p class="sxa-sub">Enter a page URL to audit its on-page SEO, content, links, images, structured data, performance, security, accessibility and crawlability.</p>
@@ -1134,18 +1134,24 @@
     var box = out.querySelector('.sxa-psi'); if (!box) return;
     strategy = strategy || 'mobile';
     box.innerHTML = '<p class="sxa-p"><span class="sxa-spin"></span>Running Google Lighthouse (' + strategy + '). This takes 15–40 seconds…</p>';
-    var q = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' + encodeURIComponent(R.url) + '&strategy=' + strategy + '&category=performance&category=seo&category=accessibility&category=best-practices';
-    var key = (out.closest('.sxa') || document).getAttribute && (out.closest('.sxa') || {}).getAttribute ? out.closest('.sxa').getAttribute('data-psi-key') : '';
-    if (key) q += '&key=' + encodeURIComponent(key);
+    var root = out.closest('.sxa'), proxy = root ? root.getAttribute('data-psi') : '';
+    var key = root ? root.getAttribute('data-psi-key') : '';
+    var direct = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' + encodeURIComponent(R.url) + '&strategy=' + strategy + '&category=performance&category=seo&category=accessibility&category=best-practices' + (key ? '&key=' + encodeURIComponent(key) : '');
+    var tries = (proxy && !key ? [proxy + '?url=' + encodeURIComponent(R.url) + '&strategy=' + strategy] : []).concat([direct]);
     try {
-      var r = await fetch(q), j = await r.json();
-      if (!r.ok) throw new Error((j.error && j.error.message) || ('Request failed (' + r.status + ')'));
+      var r, j, err;
+      for (var ti = 0; ti < tries.length; ti++) {
+        try { r = await fetch(tries[ti]); j = await r.json(); } catch (fe) { err = fe; r = null; continue; }
+        if (r.ok) break;
+        err = new Error((j.error && j.error.message) || ('Request failed (' + r.status + ')'));
+      }
+      if (!r || !r.ok) throw err || new Error('Request failed');
       R.psi = R.psi || {}; R.psi[strategy] = { scores: Object.keys((j.lighthouseResult || {}).categories || {}).reduce(function (o, k) { o[k] = Math.round(j.lighthouseResult.categories[k].score * 100); return o; }, {}), field: j.loadingExperience && j.loadingExperience.overall_category, originField: j.originLoadingExperience && j.originLoadingExperience.overall_category };
       box.innerHTML = psiHTML(j, strategy);
       var tc = out.querySelector('.sxa-traffic-crux');
       if (tc) tc.textContent = j.originLoadingExperience && j.originLoadingExperience.metrics ? 'Yes: the site has enough real Chrome visitors to appear in Google\'s CrUX dataset.' : 'No: too few real Chrome visitors to appear in Google\'s CrUX dataset.';
     } catch (e) {
-      box.innerHTML = '<p class="sxa-p">PageSpeed test could not run: ' + esc(e.message) + '. Google limits keyless requests; try again in a minute, or <a href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(R.url) + '" target="_blank" rel="noopener">open PageSpeed Insights</a>. <button type="button" class="sxa-btn sxa-btn--ghost" data-psi="' + strategy + '" style="height:32px;margin-left:6px">Retry</button></p>';
+      box.innerHTML = '<p class="sxa-p">PageSpeed test could not run: ' + esc(e.message) + (/quota/i.test(e.message) ? '. Google\'s free keyless quota is used up for today; adding a free PSI_API_KEY removes this limit. Meanwhile' : '. Try again in a minute, or') + ' <a href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(R.url) + '" target="_blank" rel="noopener">open PageSpeed Insights</a>. <button type="button" class="sxa-btn sxa-btn--ghost" data-psi="' + strategy + '" style="height:32px;margin-left:6px">Retry</button></p>';
     }
   }
 

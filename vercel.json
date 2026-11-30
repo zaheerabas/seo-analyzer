@@ -1,7 +1,16 @@
 {
   "functions": {
-    "api/crawl.js": { "maxDuration": 60 },
-    "api/fetch.js": { "maxDuration": 30 },
-    "api/traffic.js": { "maxDuration": 30 }
+    "api/crawl.js": {
+      "maxDuration": 60
+    },
+    "api/fetch.js": {
+      "maxDuration": 30
+    },
+    "api/traffic.js": {
+      "maxDuration": 30
+    },
+    "api/psi.js": {
+      "maxDuration": 60
+    }
   }
 }

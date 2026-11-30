@@ -681,6 +681,69 @@
     if (!R.tech.some(function (t) { return /Analytics|Tag Manager|Clarity|Hotjar|Pixel/.test(t); })) add('info', 'Technical', 'No analytics or tag manager detected', 'Install GA4 or GTM to measure traffic.');
     if (!R.verify.length) add('info', 'Technical', 'No search-engine verification meta tag', 'Fine if verified via DNS; otherwise add Google Search Console verification.');
 
+    /* --- AdSense readiness (separate from the SEO score) --- */
+    var AC = [], pages = {};
+    function ad(sev, title, detail) { AC.push({ sev: sev, title: title, detail: detail || '' }); }
+    var PG = {
+      privacy: [/privac/i, /privacy/i], about: [/\/(about|about-us|company|who-we-are|our-story)(\/|$)/i, /^about\b/i], contact: [/\/contact/i, /^contact/i],
+      terms: [/terms|conditions|\/tos(\/|$)/i, /terms|conditions/i], disclaimer: [/disclaimer/i, /disclaimer/i], cookie: [/cookie/i, /cookie/i]
+    };
+    L.internal.forEach(function (l) {
+      var p = ''; try { p = new URL(l.href).pathname; } catch (e) {}
+      Object.keys(PG).forEach(function (k) { if (!pages[k] && (PG[k][0].test(p) || PG[k][1].test((l.text || '').trim()))) pages[k] = l.href; });
+    });
+    var si = d.sitemap_info || null;
+    var nUrls = si ? (si.url_count != null ? si.url_count : si.count) : null;
+    var pubM = html.match(/ca-pub-\d{10,20}/) || [];
+    var adsMeta = getMeta('google-adsense-account');
+    var hasAdsCode = /pagead2\.googlesyndication\.com|adsbygoogle/i.test(html) || !!adsMeta;
+    var nets = [['Ezoic', /ezoic/i], ['Mediavine', /mediavine/i], ['Raptive / AdThrive', /adthrive|raptive/i], ['Media.net', /contextual\.media\.net/i], ['Amazon ads', /amazon-adsystem/i], ['PropellerAds', /propellerads|propu\.sh/i], ['Adsterra', /adsterra/i], ['Monetag', /monetag/i], ['Infolinks', /infolinks/i], ['Taboola', /taboola/i], ['Outbrain', /outbrain/i]].filter(function (n) { return n[1].test(html); }).map(function (n) { return n[0]; });
+    var BAD = ['casino', 'gambling', 'betting', 'sportsbook', 'poker', 'porn', 'xxx', 'escort', 'nude', 'viagra', 'cialis', 'cannabis', 'marijuana', 'cbd oil', 'cocaine', 'firearms', 'ammunition', 'keygen', 'crack download', 'torrent', 'mod apk', 'free movie download', 'essay writing service', 'fake id', 'hacking tool', 'replica'];
+    var lt = ' ' + text.toLowerCase() + ' ';
+    var badHits = BAD.filter(function (w) { return new RegExp('[^a-z]' + w.replace(/ /g, '\\s+') + '[^a-z]').test(lt); });
+    var mp = robotsGroups((d.robots && d.robots.content) || '').filter(function (g) { return g.agents.indexOf('mediapartners-google') > -1 || g.agents.indexOf('*') > -1; });
+    var blocksAds = mp.some(function (g) { return g.rules.some(function (r) { return !r.allow && r.path === '/'; }); });
+    var freeHost = /\.(blogspot|wordpress|wixsite|weebly|github|netlify|vercel|webflow)\.(com|io|app)$/i.test(pageHost);
+    var store = R.tech.some(function (t) { return /WooCommerce|Shopify|Magento/.test(t); }) || R.schema.types.indexOf('Product') > -1;
+
+    if (st >= 200 && st < 300) ad('pass', 'Page is reachable (HTTP ' + st + ')'); else ad('fail', 'Page returns HTTP ' + (st || '?'), 'The AdSense crawler must be able to load your pages.');
+    if (isHttps) ad('pass', 'Site uses HTTPS'); else ad('fail', 'Site is not on HTTPS', 'Install SSL before applying.');
+    if (freeHost) ad('warn', 'Site is on a hosting subdomain (' + pageHost + ')', 'Apply with your own domain, or through the platform\'s own AdSense integration if it has one.');
+    if (pages.privacy) ad('pass', 'Privacy policy page linked'); else ad('fail', 'No privacy policy link found', 'AdSense requires a privacy policy that explains cookies and third-party ad serving by Google.');
+    if (pages.about) ad('pass', 'About page linked'); else ad('warn', 'No About page link found', 'Reviewers look for who runs the site.');
+    if (pages.contact) ad('pass', 'Contact page linked'); else ad('warn', 'No Contact page link found', 'Show a way to reach the site owner.');
+    if (!pages.terms && !pages.disclaimer) ad('info', 'No Terms or Disclaimer page found', 'Not required, but common on approved sites.');
+    if (!pages.cookie && !/cookie/i.test(html.slice(0, 400000))) ad('warn', 'No cookie consent or cookie notice found', 'Visitors from the EEA, UK and Switzerland need a Google-certified consent banner (CMP).');
+    if (nUrls == null) ad('info', 'Could not count the site\'s pages', 'No readable XML sitemap. Add one so Google can find all content.');
+    else if (nUrls < 15) ad('fail', 'Only ' + nUrls + ' URLs in the sitemap', 'Google publishes no minimum, but sites with very few pages are usually rejected for "low value content". Aim for 20–30+ substantial original pages.');
+    else if (nUrls < 30) ad('warn', nUrls + ' URLs in the sitemap', 'Borderline. More original, useful pages improve the odds.');
+    else ad('pass', nUrls + ' URLs in the sitemap' + (si && si.children_total > si.children_read ? ' (first ' + si.children_read + ' of ' + si.children_total + ' sitemaps counted)' : ''));
+    if (wc < 300) ad('warn', 'This page has only ' + wc + ' words', 'Thin pages are the most common rejection reason ("low value content").'); else ad('pass', 'This page has ' + wc + ' words of text');
+    if (si && si.recent30) ad('pass', si.recent30 + ' page(s) updated in the last 30 days');
+    else if (si && si.newest) ad('warn', 'No pages updated in the last 30 days', 'Last sitemap update: ' + si.newest.slice(0, 10) + '. Regular new content helps approval.');
+    if (doc.querySelector('nav,[role="navigation"]') || L.internal.length >= 10) ad('pass', 'Clear site navigation'); else ad('warn', 'Weak navigation', 'Reviewers need a menu that leads to your main sections.');
+    if (viewport) ad('pass', 'Mobile-friendly viewport'); else ad('fail', 'No mobile viewport', 'Most ad impressions are on phones.');
+    if (/lorem ipsum|coming soon|under construction/i.test(text)) ad('fail', 'Placeholder or "coming soon" content', 'Remove unfinished sections before applying.');
+    if (badHits.length) ad('warn', 'Possible restricted topics: ' + badHits.join(', '), 'Check the AdSense Program and Publisher policies; these topics are banned or restricted.');
+    else ad('pass', 'No obviously restricted topics found on this page');
+    if (blocksAds) ad('fail', 'robots.txt blocks Google\'s ad crawler', 'Allow Mediapartners-Google or Google cannot review the site.');
+    var at = d.ads_txt;
+    if (!at) ad('info', 'ads.txt not checked', 'Your analyzer endpoint does not report ads.txt yet.');
+    else if (at.found && at.google) ad('pass', 'ads.txt lists Google' + (at.pubs.length ? ' (' + at.pubs.join(', ') + ')' : ''));
+    else if (at.found) ad('warn', 'ads.txt exists but has no google.com line', 'Add: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0');
+    else ad(hasAdsCode ? 'warn' : 'info', 'No ads.txt file', 'After approval add /ads.txt with: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0');
+    if (hasAdsCode) ad('pass', 'AdSense code or verification tag found' + (pubM[0] ? ' (' + pubM[0] + ')' : adsMeta ? ' (' + adsMeta + ')' : ''));
+    else ad('info', 'No AdSense code on this page', 'When applying, paste the AdSense code or meta tag into the <head> of every page.');
+    if (nets.length) ad('info', 'Other ad networks detected: ' + nets.join(', '), 'Allowed alongside AdSense, but keep ad density low.');
+    if (R.tech.some(function (t) { return /Analytics|Tag Manager/.test(t); })) ad('pass', 'Analytics installed'); else ad('info', 'No Google Analytics found', 'Not required, but you will want real pageview data to judge earnings.');
+    if (store) ad('info', 'This looks like a store or product site', 'AdSense ads can send buyers to competitors. Many B2B and e-commerce sites only show ads on a blog or guides section.');
+    var aOrd = { fail: 0, warn: 1, pass: 2, info: 3 };
+    AC.sort(function (a, b) { return aOrd[a.sev] - aOrd[b.sev]; });
+    var aS = AC.filter(function (c) { return c.sev !== 'info'; });
+    var aScore = aS.length ? Math.round(aS.reduce(function (a, c) { return a + (c.sev === 'pass' ? 1 : c.sev === 'warn' ? 0.5 : 0); }, 0) / aS.length * 100) : 0;
+    var aFails = AC.filter(function (c) { return c.sev === 'fail'; }).length;
+    R.ads = { checks: AC, score: aScore, verdict: aFails ? 'Not ready yet' : aScore >= 85 ? 'Looks ready to apply' : 'Fix the warnings first', pages: pages, urls: nUrls, recent30: si ? si.recent30 : null, newest: si ? si.newest : null, adsTxt: at, hasCode: hasAdsCode, pub: pubM[0] || adsMeta || null, networks: nets, store: store };
+
     /* --- Score --- */
     function scoreOf(list) {
       var s = list.filter(function (c) { return c.sev !== 'info'; });
@@ -723,7 +786,7 @@
       '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
       '</div></div></section>';
 
-    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['traffic', 'Traffic'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
+    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
 
     h += '<div class="sxa-grid2">' + card('scores', 'Category scores', '<div class="sxa-cats">' + R.cats.map(function (k) {
@@ -733,6 +796,25 @@
       card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
 
     h += card('traffic', 'Traffic &amp; popularity', '<div class="sxa-traffic"><p class="sxa-p"><span class="sxa-spin"></span>Loading traffic data…</p></div>');
+
+    var AD = R.ads;
+    var adIcon = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
+    var adFix = AD.checks.filter(function (x) { return x.sev === 'fail' || x.sev === 'warn'; });
+    var pgRow = function (k, label, need) { return row(label, AD.pages[k] ? '<span class="sxa-yes">✓</span> ' + linkCell(AD.pages[k]) : '<span class="sxa-no">✕</span> <span class="sxa-len" style="margin:0">' + need + '</span>'); };
+    h += card('adsense', 'Google AdSense readiness',
+      '<div class="sxa-kpis">' + kpi('<span style="color:' + scoreColor(AD.score) + '">' + AD.score + '%</span>', 'Readiness') + kpi(esc(AD.verdict), 'Verdict') + kpi(AD.urls == null ? '—' : AD.urls, 'URLs in sitemap') + kpi(AD.recent30 == null ? '—' : AD.recent30, 'Updated last 30 days') + kpi('<span class="sxa-ads-age">…</span>', 'Domain age') + kpi(AD.adsTxt ? (AD.adsTxt.found ? (AD.adsTxt.google ? 'Google ✓' : 'No Google line') : 'Missing') : '—', 'ads.txt') + kpi(AD.hasCode ? 'Found' : 'None', 'AdSense code') + '</div>' +
+      '<p class="sxa-p" style="margin:0 0 6px">This checks what Google\'s reviewers look for. It cannot see your AdSense account, and passing it does not guarantee approval.</p>' +
+      '<div class="sxa-grid2"><div><div class="sxa-h4">Fix before applying (' + adFix.length + ')</div>' + (adFix.length ? '<ol class="sxa-fix">' + adFix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(x.detail) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">Nothing blocking found.</p>') + '</div>' +
+      '<div><div class="sxa-h4">Required &amp; recommended pages</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + pgRow('privacy', 'Privacy policy', 'Required') + pgRow('about', 'About', 'Recommended') + pgRow('contact', 'Contact', 'Recommended') + pgRow('terms', 'Terms', 'Optional') + pgRow('disclaimer', 'Disclaimer', 'Optional') + pgRow('cookie', 'Cookie policy', 'Needed for EU/UK visitors') + '</tbody></table></div></div></div>' +
+      '<details><summary>All AdSense checks (' + AD.checks.length + ')</summary><ul class="sxa-list" style="margin-top:8px">' + AD.checks.map(function (x) { return '<li class="sxa-item is-' + x.sev + '"><span class="sxa-ico" aria-hidden="true">' + adIcon[x.sev] + '</span><div><div class="sxa-it">' + esc(x.title) + '</div>' + (x.detail ? '<div class="sxa-id">' + esc(x.detail) + '</div>' : '') + '</div><span class="sxa-cat">AdSense</span></li>'; }).join('') + '</ul></details>' +
+      '<div class="sxa-h4">How long approval takes</div>' +
+      '<ol class="sxa-fix"><li><b>Sign up and finish account setup</b><small>Add payment details and verify your name, address and phone. Google does not start the site review until these tasks are done.</small></li><li><b>Connect the site</b><small>Paste the AdSense code, meta tag or ads.txt line into every page, then click "Request review".</small></li><li><b>Site review: usually a few days, sometimes 2–4 weeks</b><small>Google\'s stated timeline. Reviews stall when the code is not on pages that get regular visits, or when the crawler is blocked.</small></li><li><b>If rejected</b><small>Fix the reason shown in AdSense (most often "low value content" or "site down or unavailable"), then request review again.</small></li><li><b>After approval</b><small>Publish ads.txt, set up a consent message for EU/UK visitors, then place ads (Auto ads is the quickest start).</small></li></ol>' +
+      '<div class="sxa-h4">Earnings estimator</div><div class="sxa-ads-calc">' +
+      '<div class="sxa-form" style="flex-wrap:wrap;gap:12px;margin-bottom:12px"><label style="flex:1;min-width:180px;font-size:13px;color:var(--sxa-muted)">Monthly pageviews<input class="sxa-input" type="number" min="0" step="100" data-k="pv" value="10000" style="margin-top:4px;height:42px"></label><label style="flex:1;min-width:180px;font-size:13px;color:var(--sxa-muted)">Page RPM, USD per 1,000 pageviews<input class="sxa-input" type="number" min="0" step="0.1" data-k="rpm" value="2" style="margin-top:4px;height:42px"></label></div>' +
+      '<p class="sxa-p sxa-ads-pvnote" style="margin:-6px 0 10px">Enter your real monthly pageviews from Google Analytics.</p>' +
+      '<div class="sxa-kpis">' + kpi('<span data-o="day">—</span>', 'Per day') + kpi('<span data-o="month">—</span>', 'Per month') + kpi('<span data-o="year">—</span>', 'Per year') + kpi('<span data-o="payout">—</span>', 'Months to US$100 payout') + '</div>' +
+      '<div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Scenario</th><th>Page RPM</th><th>Per month</th><th>Per year</th></tr></thead><tbody data-o="scen"></tbody></table></div>' +
+      '<p class="sxa-p">RPM figures are illustrative assumptions, not Google data. Real RPM depends on topic, visitor country, device, ad layout and season; AdSense shows your actual page RPM once ads run. Google pays out once your balance reaches the payment threshold (US$100 in most countries).</p></div>');
 
     var serpUrl = R.url.replace(/^https?:\/\//, '').replace(/\/$/, '').split('/').join(' › ');
     function serp(cls, tl, dl) { return '<div class="sxa-serp ' + cls + '"><div class="sxa-serp-url">' + esc(cut(serpUrl, 70)) + '</div><div class="sxa-serp-t">' + esc(cut(R.title || R.url, tl)) + '</div><div class="sxa-serp-d">' + esc(cut(R.desc || 'No meta description: Google will pick text from the page.', dl)) + '</div></div>'; }
@@ -856,6 +938,7 @@
 
     out.innerHTML = h;
     out.hidden = false;
+    calcAds(out.querySelector('.sxa-ads-calc'));
   }
 
   var DBN = { us: 'United States', uk: 'United Kingdom', ca: 'Canada', au: 'Australia', de: 'Germany', fr: 'France', es: 'Spain', it: 'Italy', in: 'India', pk: 'Pakistan', ae: 'UAE', sa: 'Saudi Arabia', br: 'Brazil', mx: 'Mexico', nl: 'Netherlands', tr: 'Turkey', jp: 'Japan', ru: 'Russia', za: 'South Africa', ng: 'Nigeria', bd: 'Bangladesh', eg: 'Egypt', pl: 'Poland', se: 'Sweden', ch: 'Switzerland', be: 'Belgium', at: 'Austria', ie: 'Ireland', nz: 'New Zealand', sg: 'Singapore', my: 'Malaysia', ph: 'Philippines', id: 'Indonesia', vn: 'Vietnam', th: 'Thailand', ar: 'Argentina', co: 'Colombia', cl: 'Chile', dk: 'Denmark', no: 'Norway', fi: 'Finland', pt: 'Portugal', gr: 'Greece', il: 'Israel', hk: 'Hong Kong', kr: 'South Korea', tw: 'Taiwan' };
@@ -925,7 +1008,21 @@
       if (!r.ok) throw new Error(j.message || ('Request failed (' + r.status + ')'));
       R.traffic = j;
       box.innerHTML = trafficHTML(j, R);
-    } catch (e) { box.innerHTML = '<p class="sxa-p">Could not load traffic data: ' + esc(e.message) + '</p>'; }
+      var ageEl = out.querySelector('.sxa-ads-age');
+      if (ageEl) ageEl.textContent = (j.rdap && j.rdap.created && ageOf(j.rdap.created)) || (j.wayback && j.wayback.first ? ageOf(j.wayback.first) + '+' : '—');
+      var pvEl = out.querySelector('.sxa-ads-calc [data-k="pv"]');
+      if (pvEl && j.semrush && j.semrush.total && j.semrush.total.traffic) { pvEl.value = Math.round(j.semrush.total.traffic * 1.5); var nt = out.querySelector('.sxa-ads-pvnote'); if (nt) nt.textContent = 'Pre-filled from Semrush organic visits × 1.5 pages per visit. Replace with your Google Analytics pageviews for accuracy.'; calcAds(out.querySelector('.sxa-ads-calc')); }
+    } catch (e) { box.innerHTML = '<p class="sxa-p">Could not load traffic data: ' + esc(e.message) + '</p>'; var ae = out.querySelector('.sxa-ads-age'); if (ae) ae.textContent = '—'; }
+  }
+
+  function calcAds(box) {
+    if (!box) return;
+    var pv = Math.max(0, +(box.querySelector('[data-k="pv"]') || {}).value || 0), rpm = Math.max(0, +(box.querySelector('[data-k="rpm"]') || {}).value || 0);
+    var m = pv / 1000 * rpm, money = function (v) { return '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2)); };
+    var set = function (k, v) { var el = box.querySelector('[data-o="' + k + '"]'); if (el) el.textContent = v; };
+    set('day', money(m / 30.4)); set('month', money(m)); set('year', money(m * 12)); set('payout', m > 0 ? String(Math.ceil(100 / m)) : '—');
+    var sc = box.querySelector('[data-o="scen"]');
+    if (sc) sc.innerHTML = [['Low-paying topic or traffic mostly from lower-income countries', 0.5], ['Typical general content', 2], ['Good niche, mostly US/UK/EU traffic', 5], ['High-paying niche (finance, insurance, B2B, legal)', 12]].map(function (s) { var mm = pv / 1000 * s[1]; return '<tr><td>' + s[0] + '</td><td>$' + s[1] + '</td><td>' + money(mm) + '</td><td>' + money(mm * 12) + '</td></tr>'; }).join('');
   }
 
   function reportText(R) {
@@ -937,6 +1034,7 @@
     lines.push('ALL CHECKS'); R.checks.forEach(function (c) { lines.push('[' + lab[c.sev] + '] ' + c.cat + ': ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); });
     if (R.kw.length) { lines.push('', 'TOP KEYWORDS'); R.kw.forEach(function (k) { lines.push('  ' + k[0] + ': ' + k[1]); }); }
     if (R.traffic) { var TT = R.traffic; lines.push('', 'TRAFFIC & POPULARITY', '  Tranco rank: ' + (TT.tranco && TT.tranco.rank ? '#' + TT.tranco.rank : 'not in top 1M'), '  Registered: ' + ((TT.rdap && TT.rdap.created) || 'unknown'), '  First archived: ' + ((TT.wayback && TT.wayback.first) || 'unknown')); if (TT.semrush && TT.semrush.total) { lines.push('  Organic visits/month (Semrush est.): ' + TT.semrush.total.traffic, '  Ranking keywords: ' + TT.semrush.total.keywords); (TT.semrush.countries || []).slice(0, 8).forEach(function (c) { lines.push('    ' + c.db + ': ' + c.traffic + ' visits'); }); } }
+    if (R.ads) { lines.push('', 'ADSENSE READINESS: ' + R.ads.score + '% (' + R.ads.verdict + ')'); R.ads.checks.forEach(function (c) { if (c.sev !== 'pass') lines.push('  [' + lab[c.sev] + '] ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); }); }
     if (R.tech.length) lines.push('', 'TECHNOLOGY: ' + R.tech.join(', '));
     return lines.join('\n');
   }
@@ -980,6 +1078,8 @@
         say(esc(err.message || 'Could not analyze this URL.') + ' Check the URL and that the site is reachable.', true);
       } finally { btn.disabled = false; }
     });
+
+    out.addEventListener('input', function (e) { var bx = e.target.closest && e.target.closest('.sxa-ads-calc'); if (bx) calcAds(bx); });
 
     out.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || !last) return;

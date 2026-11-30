@@ -88,13 +88,31 @@ async function sxaFetch(input) {
   const origin = new URL(main.url).origin;
 
   const robots = { found: false, content: '' };
-  try {
-    const r = await get(origin + '/robots.txt', { max: 512 * 1024, timeout: 8000, accept: 'text/plain,*/*' });
-    if (r.res.status === 200) {
-      const t = decode(r.buf, r.res.headers.get('content-type'));
-      if (t.trim() && !/<html/i.test(t)) { robots.found = true; robots.content = t.slice(0, 20000); }
-    }
-  } catch (e) {}
+  let ads_txt = { found: false };
+  await Promise.all([
+    (async () => {
+      try {
+        const r = await get(origin + '/robots.txt', { max: 512 * 1024, timeout: 8000, accept: 'text/plain,*/*' });
+        if (r.res.status === 200) {
+          const t = decode(r.buf, r.res.headers.get('content-type'));
+          if (t.trim() && !/<html/i.test(t)) { robots.found = true; robots.content = t.slice(0, 20000); }
+        }
+      } catch (e) {}
+    })(),
+    (async () => {
+      try {
+        const r = await get(origin + '/ads.txt', { max: 256 * 1024, timeout: 8000, accept: 'text/plain,*/*' });
+        if (r.res.status === 200) {
+          const t = decode(r.buf, r.res.headers.get('content-type'));
+          if (t.trim() && !/<html/i.test(t)) {
+            const lines = t.split(/\r?\n/).map((l) => l.replace(/#.*/, '').trim()).filter(Boolean);
+            const g = lines.filter((l) => /^google\.com\s*,/i.test(l));
+            ads_txt = { found: true, lines: lines.length, google: g.length > 0, pubs: Array.from(new Set(g.map((l) => (l.split(',')[1] || '').trim()))).slice(0, 5), content: t.slice(0, 5000) };
+          }
+        }
+      } catch (e) {}
+    })()
+  ]);
 
   let sitemaps = Array.from(new Set(Array.from(robots.content.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim), (m) => m[1])));
   if (!sitemaps.length) {
@@ -107,19 +125,37 @@ async function sxaFetch(input) {
   }
 
   let sitemap_info = null;
+  async function readSitemap(su, max, timeout) {
+    const r = await get(su, { max: max, timeout: timeout, accept: 'application/xml,text/xml,*/*' });
+    if (r.res.status !== 200) return null;
+    const x = decode(r.buf, r.res.headers.get('content-type'));
+    return { isIndex: /<sitemapindex/i.test(x), locs: Array.from(x.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)/gi), (m) => m[1]), lastmods: Array.from(x.matchAll(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/gi), (m) => m[1]) };
+  }
   if (sitemaps.length) {
     try {
-      const r = await get(sitemaps[0], { max: 5 * 1024 * 1024, timeout: 8000, accept: 'application/xml,text/xml,*/*' });
-      if (r.res.status === 200) {
-        let x = decode(r.buf, r.res.headers.get('content-type'));
-        if (/gzip/i.test(r.res.headers.get('content-type') || '') || sitemaps[0].endsWith('.gz')) x = '';
-        const isIndex = /<sitemapindex/i.test(x);
-        sitemap_info = { url: sitemaps[0], type: isIndex ? 'index' : 'urlset', count: (x.match(/<loc>/gi) || []).length, truncated: r.buf.length >= 5 * 1024 * 1024 };
+      const first = await readSitemap(sitemaps[0], 5 * 1024 * 1024, 8000);
+      if (first) {
+        let urlCount = first.isIndex ? 0 : first.locs.length, mods = first.isIndex ? [] : first.lastmods.slice(), sampled = 0;
+        if (first.isIndex) {
+          const kids = first.locs.slice(0, 10);
+          const res = await Promise.allSettled(kids.map((k) => readSitemap(k, 3 * 1024 * 1024, 6000)));
+          res.forEach((x) => { if (x.status === 'fulfilled' && x.value) { sampled++; urlCount += x.value.locs.length; mods = mods.concat(x.value.lastmods); } });
+          if (!mods.length) mods = first.lastmods.slice();
+        }
+        const now = Date.now(), times = mods.map((m) => Date.parse(m)).filter((t) => !isNaN(t) && t <= now + 864e5);
+        sitemap_info = {
+          url: sitemaps[0], type: first.isIndex ? 'index' : 'urlset', count: first.locs.length,
+          url_count: urlCount, children_total: first.isIndex ? first.locs.length : 0, children_read: sampled,
+          newest: times.length ? new Date(Math.max.apply(null, times)).toISOString() : null,
+          oldest: times.length ? new Date(Math.min.apply(null, times)).toISOString() : null,
+          recent30: times.filter((t) => now - t < 30 * 864e5).length,
+          recent90: times.filter((t) => now - t < 90 * 864e5).length
+        };
       }
     } catch (e) {}
   }
 
-  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, sitemaps, sitemap_info };
+  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, ads_txt, sitemaps, sitemap_info };
 }
 
 module.exports = async function handler(req, res) {

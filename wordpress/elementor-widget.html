@@ -649,7 +649,7 @@
         add('pass', 'Crawling', 'robots.txt found');
         if (u && !robotsAllows(rules, u.pathname + u.search)) add('fail', 'Crawling', 'robots.txt blocks this URL', 'Googlebot is disallowed from crawling this page.');
         if (rules.some(function (r) { return !r.allow && r.path === '/'; })) add('fail', 'Crawling', 'robots.txt disallows the whole site', 'Disallow: / for Googlebot or *.');
-        if (/\/wp-content\/|\.css|\.js/i.test(rules.filter(function (r) { return !r.allow; }).map(function (r) { return r.path; }).join(' '))) add('warn', 'Crawling', 'robots.txt may block CSS/JS files', 'Google needs CSS/JS to render pages.');
+        if (rules.some(function (r) { return !r.allow && /^\/wp-(content|includes)\/?\*?$|^\/wp-content\/(themes|plugins)\/?\*?$|\.css|\.js(\$|$)/i.test(r.path); })) add('warn', 'Crawling', 'robots.txt may block CSS/JS files', 'Google needs CSS/JS to render pages.');
         if (!R.robotsInfo.sitemaps) add('info', 'Crawling', 'robots.txt does not reference a sitemap', 'Add "Sitemap: https://…/sitemap.xml".');
       } else add('warn', 'Crawling', 'robots.txt not found', 'Add one at the site root and reference your sitemap in it.');
     }

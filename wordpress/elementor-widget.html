@@ -1,5 +1,5 @@
-<!-- SXA SEO Analyzer — Elementor HTML widget. Needs sxa-seo-analyzer-endpoint.php on the same WordPress site. -->
-<div class="sxa" data-endpoint="/wp-json/sxa/v1/fetch">
+<!-- SXA SEO Analyzer — Elementor HTML widget. Uses the WordPress endpoint (sxa-seo-analyzer-endpoint.php) if installed, otherwise the Vercel fetcher. -->
+<div class="sxa" data-endpoint="/wp-json/sxa/v1/fetch,https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
     <h2 class="sxa-title">SEO Analyzer</h2>
     <p class="sxa-sub">Enter a page URL to check its meta tags, headings, content, links, images, social tags and technical setup.</p>
@@ -556,7 +556,11 @@
       btn.disabled = true; out.hidden = true;
       say('<span class="sxa-spin"></span>Fetching and analyzing ' + esc(url) + '…');
       try {
-        var data = endpoint ? await viaServer(endpoint, url) : null;
+        var data = null, lastErr = null, eps = endpoint.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        for (var i = 0; i < eps.length && !data; i++) {
+          try { data = await viaServer(eps[i], url); } catch (er) { lastErr = er; }
+        }
+        if (!data && lastErr) throw lastErr;
         if (!data) data = await viaProxy(url);
         if (!data.html) throw new Error('The page returned no HTML (status ' + (data.status || 'unknown') + ').');
         last = analyze(data);

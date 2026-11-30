@@ -1,5 +1,5 @@
 <!-- SXA SEO Analyzer — Elementor HTML widget. Uses the WordPress endpoint (sxa-seo-analyzer-endpoint.php) if installed, otherwise the Vercel fetcher. -->
-<div class="sxa" data-endpoint="/wp-json/sxa/v1/fetch,https://seo-analyzer-nine-iota.vercel.app/api/fetch">
+<div class="sxa" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="/wp-json/sxa/v1/fetch,https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
     <h2 class="sxa-title">SEO Analyzer</h2>
     <p class="sxa-sub">Enter a page URL to audit its on-page SEO, content, links, images, structured data, performance, security, accessibility and crawlability.</p>
@@ -112,6 +112,7 @@
 .sxa .sxa-p{font-size:14px;color:var(--sxa-muted);margin:8px 0 0}
 .sxa a{color:var(--sxa-acc);text-decoration:none;word-break:break-all}
 .sxa a:hover{text-decoration:underline}
+.sxa .sxa-spark{width:100%;height:auto;display:block;background:var(--sxa-soft);border:1px solid var(--sxa-line);border-radius:10px;margin-top:6px}
 @media (max-width:720px){
   .sxa .sxa-head,.sxa .sxa-card{padding:18px}
   .sxa .sxa-form{flex-direction:column}
@@ -713,7 +714,7 @@
       '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
       '</div></div></section>';
 
-    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
+    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['traffic', 'Traffic'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
 
     h += '<div class="sxa-grid2">' + card('scores', 'Category scores', '<div class="sxa-cats">' + R.cats.map(function (k) {
@@ -721,6 +722,8 @@
       return '<div class="sxa-cat-row"><div><b>' + esc(k.name) + '</b><span>' + (k.score == null ? 'n/a' : k.score + '%') + '</span></div><div class="sxa-meter"><i style="width:' + s + '%;background:' + scoreColor(s) + '"></i></div></div>';
     }).join('') + '</div>') +
       card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
+
+    h += card('traffic', 'Traffic &amp; popularity', '<div class="sxa-traffic"><p class="sxa-p"><span class="sxa-spin"></span>Loading traffic data…</p></div>');
 
     var serpUrl = R.url.replace(/^https?:\/\//, '').replace(/\/$/, '').split('/').join(' › ');
     function serp(cls, tl, dl) { return '<div class="sxa-serp ' + cls + '"><div class="sxa-serp-url">' + esc(cut(serpUrl, 70)) + '</div><div class="sxa-serp-t">' + esc(cut(R.title || R.url, tl)) + '</div><div class="sxa-serp-d">' + esc(cut(R.desc || 'No meta description: Google will pick text from the page.', dl)) + '</div></div>'; }
@@ -846,6 +849,76 @@
     out.hidden = false;
   }
 
+  var DBN = { us: 'United States', uk: 'United Kingdom', ca: 'Canada', au: 'Australia', de: 'Germany', fr: 'France', es: 'Spain', it: 'Italy', in: 'India', pk: 'Pakistan', ae: 'UAE', sa: 'Saudi Arabia', br: 'Brazil', mx: 'Mexico', nl: 'Netherlands', tr: 'Turkey', jp: 'Japan', ru: 'Russia', za: 'South Africa', ng: 'Nigeria', bd: 'Bangladesh', eg: 'Egypt', pl: 'Poland', se: 'Sweden', ch: 'Switzerland', be: 'Belgium', at: 'Austria', ie: 'Ireland', nz: 'New Zealand', sg: 'Singapore', my: 'Malaysia', ph: 'Philippines', id: 'Indonesia', vn: 'Vietnam', th: 'Thailand', ar: 'Argentina', co: 'Colombia', cl: 'Chile', dk: 'Denmark', no: 'Norway', fi: 'Finland', pt: 'Portugal', gr: 'Greece', il: 'Israel', hk: 'Hong Kong', kr: 'South Korea', tw: 'Taiwan' };
+  function fmtN(n) { if (n == null || isNaN(n)) return '—'; n = +n; if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B'; if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M'; if (n >= 1e4) return Math.round(n / 1e3) + 'K'; if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K'; return String(Math.round(n)); }
+  function fmtD(s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? esc(s) : d.toISOString().slice(0, 10); }
+  function ageOf(s) { var d = new Date(s); if (!s || isNaN(d)) return null; var y = (Date.now() - d) / 31557600000; return y >= 1 ? y.toFixed(1) + ' years' : Math.max(1, Math.round(y * 12)) + ' months'; }
+  function spark(vals, labels, invert, fmt) {
+    if (!vals || vals.length < 2) return '';
+    var W = 560, Hh = 130, P = 26, min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max === min) { max += 1; min -= 1; }
+    var pts = vals.map(function (v, i) {
+      var x = P + i * (W - 2 * P) / (vals.length - 1);
+      var f = (v - min) / (max - min);
+      return [x, invert ? P + f * (Hh - 2 * P) : Hh - P - f * (Hh - 2 * P)];
+    });
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    return '<svg class="sxa-spark" viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Trend chart">' +
+      '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + (Hh - P) + '" y2="' + (Hh - P) + '" stroke="#e2e8f0"/>' +
+      '<path d="' + line + '" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+      pts.map(function (p, i) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="#1d4ed8"><title>' + esc(labels[i]) + ': ' + esc(fmt(vals[i])) + '</title></circle>'; }).join('') +
+      '<text x="' + P + '" y="14" font-size="11" fill="#64748b">Best: ' + esc(fmt(invert ? min : max)) + '</text>' +
+      '<text x="' + (W - P) + '" y="14" font-size="11" fill="#64748b" text-anchor="end">Latest: ' + esc(fmt(vals[vals.length - 1])) + '</text>' +
+      '<text x="' + P + '" y="' + (Hh - 8) + '" font-size="11" fill="#64748b">' + esc(labels[0]) + '</text>' +
+      '<text x="' + (W - P) + '" y="' + (Hh - 8) + '" font-size="11" fill="#64748b" text-anchor="end">' + esc(labels[labels.length - 1]) + '</text></svg>';
+  }
+  function trafficHTML(t, R) {
+    var tr = t.tranco || {}, rd = t.rdap || {}, wb = t.wayback || {}, sm = t.semrush;
+    var band = !tr.available ? ['Unknown', 'The Tranco ranking service did not respond.'] : !tr.rank ? ['Low', 'Not in the Tranco top 1 million sites. Normal for niche B2B, export and local business sites; their traffic is usually a few hundred to a few thousand visits a month.'] : tr.rank <= 1000 ? ['Very high', 'One of the 1,000 most popular sites in the world.'] : tr.rank <= 10000 ? ['High', 'A top 10,000 site worldwide.'] : tr.rank <= 100000 ? ['Medium-high', 'A top 100,000 site worldwide.'] : ['Medium', 'A top 1 million site worldwide.'];
+    var firstArch = wb.first || null;
+    var h = '<div class="sxa-kpis">';
+    if (sm && sm.total) h += kpi(fmtN(sm.total.traffic), 'Organic visits / month (est.)') + kpi(fmtN(sm.total.keywords), 'Ranking keywords') + kpi(fmtN(sm.total.paidTraffic), 'Paid visits / month (est.)') + kpi('$' + fmtN(sm.total.cost), 'Organic traffic value / mo');
+    h += kpi(tr.rank ? '#' + fmtN(tr.rank) : '—', 'Tranco global rank') + kpi(esc(band[0]), 'Popularity') + kpi(rd.created ? ageOf(rd.created) : (firstArch ? ageOf(firstArch) + '+' : '—'), 'Domain age') + kpi(firstArch ? firstArch.slice(0, 4) : '—', 'First archived') + '</div>';
+    h += '<p class="sxa-p" style="margin:0 0 6px">' + esc(band[1]) + '</p>';
+    if (sm && sm.countries && sm.countries.length) {
+      var mx = sm.countries[0].traffic || 1;
+      h += '<div class="sxa-h4">Organic traffic by country (Semrush estimate)</div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Country</th><th>Visits / mo</th><th>Keywords</th><th>Share</th><th></th></tr></thead><tbody>' +
+        sm.countries.slice(0, 12).map(function (c) { return '<tr><td>' + esc(DBN[c.db] || String(c.db).toUpperCase()) + '</td><td>' + fmtN(c.traffic) + '</td><td>' + fmtN(c.keywords) + '</td><td>' + (sm.total.traffic ? (c.traffic / sm.total.traffic * 100).toFixed(1) + '%' : '—') + '</td><td><div class="sxa-bar"><i style="width:' + Math.round(c.traffic / mx * 100) + '%"></i></div></td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    if (sm && sm.history && sm.history.length > 1) h += '<div class="sxa-h4">Organic visits per month, ' + esc(DBN[sm.db] || sm.db) + '</div>' + spark(sm.history.map(function (x) { return x.traffic; }), sm.history.map(function (x) { return x.date; }), false, fmtN);
+    if (sm && sm.keywords && sm.keywords.length) h += '<div class="sxa-h4">Top traffic keywords, ' + esc(DBN[sm.db] || sm.db) + '</div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Keyword</th><th>Position</th><th>Volume</th><th>Traffic share</th><th>Landing page</th></tr></thead><tbody>' +
+      sm.keywords.map(function (k) { return '<tr><td>' + esc(k.keyword) + '</td><td>' + esc(k.position) + '</td><td>' + fmtN(k.volume) + '</td><td>' + esc(k.trafficPct) + '%</td><td>' + (k.url ? linkCell(k.url) : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (sm && sm.error) h += '<div class="sxa-note">Semrush: ' + esc(sm.error) + '</div>';
+    if (!t.semrush_enabled) h += '<div class="sxa-note">Monthly visit estimates, traffic by country, the traffic trend and top keywords need a Semrush API key. Add <b>SEMRUSH_API_KEY</b> in Vercel → Project → Settings → Environment Variables and redeploy. The free sources below show popularity, age and history.</div>';
+    else if (sm && !sm.total && !sm.error) h += '<p class="sxa-p">Semrush has no organic traffic data for this domain (very low search visibility).</p>';
+    if (tr.history && tr.history.length > 1) h += '<div class="sxa-h4">Tranco global rank, last ' + tr.history.length + ' days (higher line = more popular)</div>' + spark(tr.history.map(function (x) { return x.rank; }), tr.history.map(function (x) { return x.date; }), true, function (v) { return '#' + fmtN(v); });
+    var an = (R.tech || []).filter(function (x) { return /Analytics|Tag Manager|Clarity|Hotjar|Pixel|Insight|HubSpot|Google Ads/.test(x); });
+    h += '<div class="sxa-grid2" style="margin-top:14px"><div><div class="sxa-h4" style="margin-top:0">Domain</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
+      row('Domain', esc(t.domain)) +
+      row('Registered', rd.created ? fmtD(rd.created) + ' <span class="sxa-len">' + ageOf(rd.created) + ' ago</span>' : (rd.available === false ? '<span class="sxa-len">Registry does not publish RDAP data</span>' : '—')) +
+      row('Expires', fmtD(rd.expires)) + row('Last updated', fmtD(rd.updated)) + row('Registrar', rd.registrar ? esc(rd.registrar) : '—') +
+      row('Name servers', rd.nameservers && rd.nameservers.length ? rd.nameservers.map(esc).join('<br>') : '—') + '</tbody></table></div></div>' +
+      '<div><div class="sxa-h4" style="margin-top:0">History &amp; tracking</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
+      row('First archived', firstArch ? fmtD(firstArch) : '—') + row('Latest archive', wb.last ? fmtD(wb.last) : '—') +
+      row('Years with archives', wb.years && wb.years.length ? wb.years.length + ' (' + esc(wb.years[0]) + '–' + esc(wb.years[wb.years.length - 1]) + ')' : '—') +
+      row('Analytics on site', an.length ? esc(an.join(', ')) : '<span class="sxa-empty">None detected</span>') + '</tbody></table></div>' +
+      '<p class="sxa-p"><a href="https://web.archive.org/web/*/' + esc(t.domain) + '" target="_blank" rel="noopener">Wayback Machine history</a> · <a href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(R.url) + '" target="_blank" rel="noopener">PageSpeed Insights</a></p></div></div>';
+    h += '<p class="sxa-p">Third-party traffic figures are estimates based on search rankings and panel data. Exact visits only come from the site\'s own Google Analytics or Search Console.</p>';
+    return h;
+  }
+  async function loadTraffic(root, out, R) {
+    var box = out.querySelector('.sxa-traffic'); if (!box) return;
+    var ep = root.getAttribute('data-traffic');
+    if (!ep) { box.innerHTML = '<p class="sxa-p">Traffic data is not configured.</p>'; return; }
+    try {
+      var r = await fetch(ep + (ep.indexOf('?') > -1 ? '&' : '?') + 'domain=' + encodeURIComponent(new URL(R.url).hostname));
+      var j = await r.json();
+      if (!r.ok) throw new Error(j.message || ('Request failed (' + r.status + ')'));
+      R.traffic = j;
+      box.innerHTML = trafficHTML(j, R);
+    } catch (e) { box.innerHTML = '<p class="sxa-p">Could not load traffic data: ' + esc(e.message) + '</p>'; }
+  }
+
   function reportText(R) {
     var lines = ['SEO report: ' + R.url, 'Date: ' + new Date().toLocaleString(), 'Score: ' + R.score + '/100', 'Errors: ' + R.count.fail + ' | Warnings: ' + R.count.warn + ' | Passed: ' + R.count.pass + ' | Notes: ' + R.count.info, ''];
     lines.push('CATEGORY SCORES'); R.cats.forEach(function (k) { lines.push('  ' + k.name + ': ' + (k.score == null ? 'n/a' : k.score + '%')); });
@@ -854,6 +927,7 @@
     var lab = { fail: 'ERROR', warn: 'WARNING', pass: 'PASS', info: 'NOTE' };
     lines.push('ALL CHECKS'); R.checks.forEach(function (c) { lines.push('[' + lab[c.sev] + '] ' + c.cat + ': ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); });
     if (R.kw.length) { lines.push('', 'TOP KEYWORDS'); R.kw.forEach(function (k) { lines.push('  ' + k[0] + ': ' + k[1]); }); }
+    if (R.traffic) { var TT = R.traffic; lines.push('', 'TRAFFIC & POPULARITY', '  Tranco rank: ' + (TT.tranco && TT.tranco.rank ? '#' + TT.tranco.rank : 'not in top 1M'), '  Registered: ' + ((TT.rdap && TT.rdap.created) || 'unknown'), '  First archived: ' + ((TT.wayback && TT.wayback.first) || 'unknown')); if (TT.semrush && TT.semrush.total) { lines.push('  Organic visits/month (Semrush est.): ' + TT.semrush.total.traffic, '  Ranking keywords: ' + TT.semrush.total.keywords); (TT.semrush.countries || []).slice(0, 8).forEach(function (c) { lines.push('    ' + c.db + ': ' + c.traffic + ' visits'); }); } }
     if (R.tech.length) lines.push('', 'TECHNOLOGY: ' + R.tech.join(', '));
     return lines.join('\n');
   }
@@ -890,6 +964,7 @@
         if (!data.html) throw new Error('The page returned no HTML (status ' + (data.status || 'unknown') + ').');
         last = analyze(data);
         render(out, last);
+        loadTraffic(root, out, last);
         say('');
         out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {

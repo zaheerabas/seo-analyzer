@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/crawl.js": { "maxDuration": 60 },
+    "api/fetch.js": { "maxDuration": 30 },
+    "api/traffic.js": { "maxDuration": 30 }
+  }
+}

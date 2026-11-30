@@ -8,7 +8,7 @@
 <style>body{margin:0;background:#f1f5f9;padding:40px 16px}</style>
 </head>
 <body>
-<div class="sxa" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
+<div class="sxa" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
     <h2 class="sxa-title">SEO Analyzer</h2>
     <p class="sxa-sub">Enter a page URL to audit its on-page SEO, content, links, images, structured data, performance, security, accessibility and crawlability.</p>
@@ -786,7 +786,7 @@
       '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
       '</div></div></section>';
 
-    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
+    var nav = [['scores', 'Scores'], ['fix', 'Fix first'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']];
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
 
     h += '<div class="sxa-grid2">' + card('scores', 'Category scores', '<div class="sxa-cats">' + R.cats.map(function (k) {
@@ -795,6 +795,8 @@
     }).join('') + '</div>') +
       card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
 
+    h += card('sitecrawl', 'Site crawl: site-wide issues', '<div class="sxa-crawl"><p class="sxa-p"><span class="sxa-spin"></span>Crawling up to 30 pages of the site and checking links. This takes 20–50 seconds…</p></div>');
+    h += card('speed', 'PageSpeed &amp; Core Web Vitals (Google data)', '<div class="sxa-psi"><p class="sxa-p"><span class="sxa-spin"></span>Waiting to run Google Lighthouse…</p></div>');
     h += card('traffic', 'Traffic &amp; popularity', '<div class="sxa-traffic"><p class="sxa-p"><span class="sxa-spin"></span>Loading traffic data…</p></div>');
 
     var AD = R.ads;
@@ -1001,7 +1003,7 @@
       '<div><div class="sxa-h4" style="margin-top:0">History &amp; tracking</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
       row('First archived', firstArch ? fmtD(firstArch) : '—') + row('Latest archive', wb.last ? fmtD(wb.last) : '—') +
       row('Years with archives', wb.years && wb.years.length ? wb.years.length + ' (' + esc(wb.years[0]) + '–' + esc(wb.years[wb.years.length - 1]) + ')' : '—') +
-      row('Analytics on site', an.length ? esc(an.join(', ')) : '<span class="sxa-empty">None detected</span>') + '</tbody></table></div>' +
+      row('Analytics on site', an.length ? esc(an.join(', ')) : '<span class="sxa-empty">None detected</span>') + row('In Google CrUX (real Chrome users)', '<span class="sxa-traffic-crux">Checking via PageSpeed…</span>') + '</tbody></table></div>' +
       '<p class="sxa-p"><a href="https://web.archive.org/web/*/' + esc(t.domain) + '" target="_blank" rel="noopener">Wayback Machine history</a> · <a href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(R.url) + '" target="_blank" rel="noopener">PageSpeed Insights</a></p></div></div>';
     h += '<p class="sxa-p">Third-party traffic figures are estimates based on search rankings and panel data. Exact visits only come from the site\'s own Google Analytics or Search Console.</p>';
     return h;
@@ -1034,6 +1036,119 @@
     if (sc) sc.innerHTML = [['Low-paying topic or traffic mostly from lower-income countries', 0.5], ['Typical general content', 2], ['Good niche, mostly US/UK/EU traffic', 5], ['High-paying niche (finance, insurance, B2B, legal)', 12]].map(function (s) { var mm = pv / 1000 * s[1]; return '<tr><td>' + s[0] + '</td><td>$' + s[1] + '</td><td>' + money(mm) + '</td><td>' + money(mm * 12) + '</td></tr>'; }).join('');
   }
 
+  function pathOf(u) { try { var x = new URL(u); return (x.pathname + x.search) || '/'; } catch (e) { return u; } }
+  function urlCell(u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow" title="' + esc(u) + '">' + esc(cut(pathOf(u), 70)) + '</a>'; }
+  function crawlHTML(c) {
+    var ok = c.pages.filter(function (p) { return p.html && p.status >= 200 && p.status < 300; });
+    var by = function (k) { var m = {}; ok.forEach(function (p) { var v = (p[k] || '').trim().toLowerCase(); if (v) (m[v] = m[v] || []).push(p.url); }); return Object.keys(m).filter(function (v) { return m[v].length > 1; }).map(function (v) { return { value: v, urls: m[v] }; }); };
+    var dupT = by('title'), dupD = by('desc');
+    var dupH = (function () { var m = {}; ok.forEach(function (p) { var v = (p.h1 && p.h1[0] || '').trim().toLowerCase(); if (v) (m[v] = m[v] || []).push(p.url); }); return Object.keys(m).filter(function (v) { return m[v].length > 1; }).map(function (v) { return { value: v, urls: m[v] }; }); })();
+    var blocked = c.broken.filter(function (b) { return b.status === 401 || b.status === 403 || b.status === 429; });
+    var unver = c.broken.filter(function (b) { return b.type === 'external' && !b.status; });
+    var broken = c.broken.filter(function (b) { return blocked.indexOf(b) < 0 && unver.indexOf(b) < 0; });
+    var I = [
+      ['fail', 'Broken links / pages (4xx, 5xx, unreachable)', broken.map(function (b) { return { url: b.url, note: (b.status || b.error) + (b.type === 'external' ? ' · external' : '') + (b.sources.length ? ' · linked from ' + pathOf(b.sources[0]) : '') }; })],
+      ['fail', 'Pages set to noindex', ok.filter(function (p) { return /noindex/.test(p.robots || ''); })],
+      ['fail', 'Missing title', ok.filter(function (p) { return !p.title; })],
+      ['warn', 'Duplicate titles', [].concat.apply([], dupT.map(function (g) { return g.urls.map(function (u) { return { url: u, note: '"' + cut(g.value, 60) + '" ×' + g.urls.length }; }); }))],
+      ['warn', 'Missing meta description', ok.filter(function (p) { return !p.desc; })],
+      ['warn', 'Duplicate meta descriptions', [].concat.apply([], dupD.map(function (g) { return g.urls.map(function (u) { return { url: u, note: '×' + g.urls.length + ' pages' }; }); }))],
+      ['warn', 'Missing H1', ok.filter(function (p) { return !p.h1Count; })],
+      ['warn', 'Multiple H1s', ok.filter(function (p) { return p.h1Count > 1; }).map(function (p) { return { url: p.url, note: p.h1Count + ' H1s' }; })],
+      ['info', 'Duplicate H1 text', [].concat.apply([], dupH.map(function (g) { return g.urls.map(function (u) { return { url: u, note: '"' + cut(g.value, 50) + '"' }; }); }))],
+      ['warn', 'Thin content (under 300 words)', ok.filter(function (p) { return p.words < 300; }).map(function (p) { return { url: p.url, note: p.words + ' words' }; })],
+      ['warn', 'Title too long (over 60 chars)', ok.filter(function (p) { return p.title && p.title.length > 60; }).map(function (p) { return { url: p.url, note: p.title.length + ' chars' }; })],
+      ['info', 'Title too short (under 30 chars)', ok.filter(function (p) { return p.title && p.title.length < 30; }).map(function (p) { return { url: p.url, note: p.title.length + ' chars' }; })],
+      ['info', 'Description over 160 chars', ok.filter(function (p) { return p.desc && p.desc.length > 160; }).map(function (p) { return { url: p.url, note: p.desc.length + ' chars' }; })],
+      ['warn', 'Slow pages (over 1.5 s)', c.pages.filter(function (p) { return p.ms > 1500; }).map(function (p) { return { url: p.url, note: p.ms + ' ms' }; })],
+      ['warn', 'Redirecting URLs linked internally', c.pages.filter(function (p) { return p.redirects; }).map(function (p) { return { url: p.url, note: '→ ' + pathOf(p.final) }; })],
+      ['info', 'Canonical points elsewhere', ok.filter(function (p) { return p.canonical && p.canonical.replace(/\/$/, '') !== p.final.replace(/\/$/, ''); }).map(function (p) { return { url: p.url, note: '→ ' + pathOf(p.canonical) }; })],
+      ['warn', 'Images without alt text', ok.filter(function (p) { return p.imgsNoAlt; }).map(function (p) { return { url: p.url, note: p.imgsNoAlt + ' of ' + p.imgs }; })],
+      ['info', 'No structured data', ok.filter(function (p) { return !p.schema || !p.schema.length; })],
+      ['info', 'Blocked by the server (401/403/429)', blocked.map(function (b) { return { url: b.url, note: String(b.status) }; })],
+      ['info', 'External links that timed out or refused the checker (verify manually)', unver.map(function (b) { return { url: b.url, note: (b.error || 'Unreachable') + (b.sources[0] ? ' · on ' + pathOf(b.sources[0]) : '') }; })]
+    ].map(function (x) { return { sev: x[0], title: x[1], items: x[2].map(function (i) { return i.url ? i : { url: i.url || i, note: '' }; }).map(function (i) { return typeof i === 'string' ? { url: i, note: '' } : (i.note == null ? { url: i.url, note: '' } : i); }) }; }).filter(function (x) { return x.items.length; });
+    var crit = {}; I.forEach(function (x) { if (x.sev !== 'info') x.items.forEach(function (i) { crit[i.url] = 1; }); });
+    var healthy = ok.filter(function (p) { return !crit[p.url]; }).length;
+    var health = c.pages.length ? Math.round(healthy / c.pages.length * 100) : 0;
+    var avg = function (k, list) { list = list || ok; return list.length ? Math.round(list.reduce(function (a, p) { return a + (p[k] || 0); }, 0) / list.length) : 0; };
+    var errs = I.filter(function (x) { return x.sev === 'fail'; }).reduce(function (a, x) { return a + x.items.length; }, 0), warns = I.filter(function (x) { return x.sev === 'warn'; }).reduce(function (a, x) { return a + x.items.length; }, 0);
+    c.summary = { health: health, errors: errs, warnings: warns, issues: I.map(function (x) { return { sev: x.sev, title: x.title, count: x.items.length }; }) };
+    var h = '<div class="sxa-kpis">' + kpi('<span style="color:' + scoreColor(health) + '">' + health + '%</span>', 'Site health') + kpi(c.crawled, 'Pages crawled') + kpi(c.discovered, 'URLs discovered') + kpi(errs, 'Errors') + kpi(warns, 'Warnings') + kpi(broken.length, 'Broken links') + kpi(avg('ms', c.pages) + ' ms', 'Avg response') + kpi(avg('words'), 'Avg words / page') + kpi((c.ms / 1000).toFixed(1) + ' s', 'Crawl time') + '</div>';
+    h += '<p class="sxa-p" style="margin:0 0 8px">Crawled ' + c.crawled + ' pages by following internal links from the start URL (limit ' + c.limit + '), and checked ' + c.linksChecked + ' link targets. Site health is the share of crawled pages with no errors or warnings.</p>';
+    if (!I.length) h += '<p class="sxa-p">No site-wide issues found in the crawled pages.</p>';
+    else h += '<ul class="sxa-list">' + I.map(function (x) {
+      return '<li class="sxa-item is-' + x.sev + '" style="display:block"><details style="border:0;padding:0;margin:0"><summary style="display:flex;gap:10px;align-items:center"><span class="sxa-ico" aria-hidden="true" style="flex:none;margin:0;background:var(--sxa-' + (x.sev === 'fail' ? 'fail' : x.sev === 'warn' ? 'warn' : 'info') + ')">' + (x.sev === 'fail' ? '✕' : x.sev === 'warn' ? '!' : 'i') + '</span><span class="sxa-it" style="flex:1">' + esc(x.title) + '</span><span class="sxa-pill">' + x.items.length + '</span></summary>' +
+        '<div class="sxa-scroll"><table class="sxa-tbl" style="margin-top:8px"><tbody>' + x.items.slice(0, 100).map(function (i) { return '<tr><td>' + urlCell(i.url) + '</td><td>' + esc(i.note || '') + '</td></tr>'; }).join('') + '</tbody></table></div></details></li>';
+    }).join('') + '</ul>';
+    h += '<details><summary>All crawled pages (' + c.pages.length + ')</summary><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Page</th><th>Status</th><th>Time</th><th>Words</th><th>Title</th><th>Desc</th><th>H1</th><th>Depth</th></tr></thead><tbody>' +
+      c.pages.map(function (p) { var bad = function (b) { return b ? ' style="color:var(--sxa-fail);font-weight:600"' : ''; }; return '<tr><td>' + urlCell(p.url) + '</td><td' + bad(!(p.status >= 200 && p.status < 400)) + '>' + esc(p.status || p.error || '—') + '</td><td' + bad(p.ms > 1500) + '>' + p.ms + ' ms</td><td' + bad(p.html && p.words < 300) + '>' + (p.words != null ? p.words : '—') + '</td><td' + bad(p.html && (!p.title || p.title.length > 60)) + '>' + (p.title != null ? p.title.length : '—') + '</td><td' + bad(p.html && !p.desc) + '>' + (p.desc != null ? (p.desc ? p.desc.length : 0) : '—') + '</td><td' + bad(p.html && p.h1Count !== 1) + '>' + (p.h1Count != null ? p.h1Count : '—') + '</td><td>' + p.depth + '</td></tr>'; }).join('') +
+      '</tbody></table></div></details>';
+    return h;
+  }
+  async function loadCrawl(root, out, R) {
+    var box = out.querySelector('.sxa-crawl'); if (!box) return;
+    var ep = root.getAttribute('data-crawl');
+    if (!ep) { box.innerHTML = '<p class="sxa-p">Site crawl is not configured.</p>'; return; }
+    try {
+      var r = await fetch(ep + (ep.indexOf('?') > -1 ? '&' : '?') + 'limit=30&url=' + encodeURIComponent(R.url));
+      var j = await r.json();
+      if (!r.ok) throw new Error(j.message || ('Request failed (' + r.status + ')'));
+      box.innerHTML = crawlHTML(j);
+      R.crawl = j;
+    } catch (e) { box.innerHTML = '<p class="sxa-p">Site crawl failed: ' + esc(e.message) + '</p>'; }
+  }
+  var PSI_M = [['first-contentful-paint', 'First Contentful Paint'], ['largest-contentful-paint', 'Largest Contentful Paint'], ['total-blocking-time', 'Total Blocking Time'], ['cumulative-layout-shift', 'Cumulative Layout Shift'], ['speed-index', 'Speed Index'], ['interactive', 'Time to Interactive']];
+  var CRUX_M = [['LARGEST_CONTENTFUL_PAINT_MS', 'LCP', function (v) { return (v / 1000).toFixed(1) + ' s'; }], ['INTERACTION_TO_NEXT_PAINT', 'INP', function (v) { return v + ' ms'; }], ['CUMULATIVE_LAYOUT_SHIFT_SCORE', 'CLS', function (v) { return (v / 100).toFixed(2); }], ['FIRST_CONTENTFUL_PAINT_MS', 'FCP', function (v) { return (v / 1000).toFixed(1) + ' s'; }], ['EXPERIMENTAL_TIME_TO_FIRST_BYTE', 'TTFB', function (v) { return (v / 1000).toFixed(2) + ' s'; }]];
+  function catColor(c) { return c === 'FAST' ? 'var(--sxa-pass)' : c === 'AVERAGE' ? 'var(--sxa-warn)' : c === 'SLOW' ? 'var(--sxa-fail)' : 'var(--sxa-muted)'; }
+  function cruxTable(le, label) {
+    if (!le || !le.metrics || !Object.keys(le.metrics).length) return '<p class="sxa-p"><b>' + label + ':</b> not enough real-user Chrome data. Google only reports field data for pages and sites with meaningful Chrome traffic.</p>';
+    return '<div class="sxa-h4">' + label + ' <span class="sxa-pill" style="color:' + catColor(le.overall_category) + '">' + esc((le.overall_category || '').toLowerCase() || 'n/a') + '</span></div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Metric</th><th>75th percentile</th><th>Rating</th><th>Good / Needs work / Poor</th></tr></thead><tbody>' +
+      CRUX_M.filter(function (m) { return le.metrics[m[0]]; }).map(function (m) {
+        var x = le.metrics[m[0]], d = x.distributions || [];
+        var seg = d.map(function (s, i) { return '<i style="display:inline-block;height:100%;width:' + Math.round((s.proportion || 0) * 100) + '%;background:' + ['var(--sxa-pass)', 'var(--sxa-warn)', 'var(--sxa-fail)'][i] + '"></i>'; }).join('');
+        return '<tr><td><b>' + m[1] + '</b></td><td>' + m[2](x.percentile) + '</td><td style="color:' + catColor(x.category) + ';font-weight:600">' + esc((x.category || '').toLowerCase()) + '</td><td><div class="sxa-bar" style="display:flex;height:10px">' + seg + '</div><span class="sxa-len" style="margin:0">' + d.map(function (s) { return Math.round((s.proportion || 0) * 100) + '%'; }).join(' / ') + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function psiHTML(j, strategy) {
+    var lh = j.lighthouseResult || {}, cats = lh.categories || {}, A = lh.audits || {};
+    var sc = function (k) { return cats[k] && cats[k].score != null ? Math.round(cats[k].score * 100) : null; };
+    var h = '<div class="sxa-kpis">' + [['performance', 'Performance'], ['seo', 'SEO'], ['accessibility', 'Accessibility'], ['best-practices', 'Best practices']].map(function (k) { var v = sc(k[0]); return kpi(v == null ? '—' : '<span style="color:' + scoreColor(v) + '">' + v + '</span>', k[1] + ' (' + strategy + ')'); }).join('') + '</div>';
+    h += '<div class="sxa-grid2"><div><div class="sxa-h4" style="margin-top:0">Lab metrics (Lighthouse, ' + strategy + ')</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + PSI_M.filter(function (m) { return A[m[0]]; }).map(function (m) { var a = A[m[0]], s = a.score == null ? null : Math.round(a.score * 100); return row(m[1], '<b style="color:' + (s == null ? 'inherit' : scoreColor(s)) + '">' + esc(a.displayValue || '—') + '</b>'); }).join('') + '</tbody></table></div></div>';
+    h += '<div>' + cruxTable(j.loadingExperience && j.loadingExperience.id === j.id ? j.loadingExperience : (j.loadingExperience && j.loadingExperience.origin_fallback ? null : j.loadingExperience), 'Real users: this page') + cruxTable(j.originLoadingExperience, 'Real users: whole site') + '</div></div>';
+    var opps = Object.keys(A).map(function (k) { var a = A[k]; a._id = k; return a; }).filter(function (a) {
+      if (a.score == null || a.score >= 0.9 || a.scoreDisplayMode === 'informative' || a.scoreDisplayMode === 'notApplicable') return false;
+      var s = (a.details && a.details.overallSavingsMs) || (a.metricSavings && (a.metricSavings.LCP || a.metricSavings.FCP || a.metricSavings.TBT)) || 0;
+      a._save = s; return s > 0 || (a.details && a.details.type === 'opportunity');
+    }).sort(function (a, b) { return b._save - a._save; }).slice(0, 10);
+    if (opps.length) h += '<div class="sxa-h4">Speed opportunities</div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Fix</th><th>Est. saving</th><th>Detail</th></tr></thead><tbody>' + opps.map(function (a) { return '<tr><td><b>' + esc(a.title) + '</b></td><td>' + (a._save ? (a._save >= 1000 ? (a._save / 1000).toFixed(1) + ' s' : Math.round(a._save) + ' ms') : '—') + '</td><td>' + esc(a.displayValue || '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var diag = ['dom-size', 'bootup-time', 'mainthread-work-breakdown', 'third-party-summary', 'font-display', 'uses-long-cache-ttl', 'total-byte-weight', 'largest-contentful-paint-element', 'layout-shift-elements', 'unsized-images', 'lcp-lazy-loaded', 'non-composited-animations'].filter(function (k) { return A[k] && A[k].score != null && A[k].score < 0.9; });
+    if (diag.length) h += '<div class="sxa-h4">Diagnostics</div><ul class="sxa-fix">' + diag.map(function (k) { return '<li><b>' + esc(A[k].title) + '</b>' + (A[k].displayValue ? '<small>' + esc(A[k].displayValue) + '</small>' : '') + '</li>'; }).join('') + '</ul>';
+    var failGroup = function (cat) { return ((cats[cat] && cats[cat].auditRefs) || []).map(function (r) { return A[r.id]; }).filter(function (a) { return a && a.score !== null && a.score < 1 && a.scoreDisplayMode !== 'manual' && a.scoreDisplayMode !== 'notApplicable' && a.scoreDisplayMode !== 'informative'; }); };
+    var seoF = failGroup('seo'), a11yF = failGroup('accessibility'), bpF = failGroup('best-practices');
+    if (seoF.length || a11yF.length || bpF.length) h += '<details><summary>Failed Lighthouse audits (' + (seoF.length + a11yF.length + bpF.length) + ')</summary>' + [['SEO', seoF], ['Accessibility', a11yF], ['Best practices', bpF]].filter(function (g) { return g[1].length; }).map(function (g) { return '<div class="sxa-h4">' + g[0] + '</div><ul class="sxa-fix">' + g[1].map(function (a) { return '<li><b>' + esc(a.title) + '</b>' + (a.displayValue ? '<small>' + esc(a.displayValue) + '</small>' : '') + '</li>'; }).join('') + '</ul>'; }).join('') + '</details>';
+    h += '<p class="sxa-p">Data from Google PageSpeed Insights (Lighthouse ' + esc(lh.lighthouseVersion || '') + ', ' + esc((lh.fetchTime || '').slice(0, 16).replace('T', ' ')) + ' UTC). Field data is the last 28 days of real Chrome users. <button type="button" class="sxa-btn sxa-btn--ghost" data-psi="' + (strategy === 'mobile' ? 'desktop' : 'mobile') + '" style="height:32px;margin-left:6px">Run ' + (strategy === 'mobile' ? 'desktop' : 'mobile') + ' test</button></p>';
+    return h;
+  }
+  async function loadPSI(out, R, strategy) {
+    var box = out.querySelector('.sxa-psi'); if (!box) return;
+    strategy = strategy || 'mobile';
+    box.innerHTML = '<p class="sxa-p"><span class="sxa-spin"></span>Running Google Lighthouse (' + strategy + '). This takes 15–40 seconds…</p>';
+    var q = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' + encodeURIComponent(R.url) + '&strategy=' + strategy + '&category=performance&category=seo&category=accessibility&category=best-practices';
+    var key = (out.closest('.sxa') || document).getAttribute && (out.closest('.sxa') || {}).getAttribute ? out.closest('.sxa').getAttribute('data-psi-key') : '';
+    if (key) q += '&key=' + encodeURIComponent(key);
+    try {
+      var r = await fetch(q), j = await r.json();
+      if (!r.ok) throw new Error((j.error && j.error.message) || ('Request failed (' + r.status + ')'));
+      R.psi = R.psi || {}; R.psi[strategy] = { scores: Object.keys((j.lighthouseResult || {}).categories || {}).reduce(function (o, k) { o[k] = Math.round(j.lighthouseResult.categories[k].score * 100); return o; }, {}), field: j.loadingExperience && j.loadingExperience.overall_category, originField: j.originLoadingExperience && j.originLoadingExperience.overall_category };
+      box.innerHTML = psiHTML(j, strategy);
+      var tc = out.querySelector('.sxa-traffic-crux');
+      if (tc) tc.textContent = j.originLoadingExperience && j.originLoadingExperience.metrics ? 'Yes: the site has enough real Chrome visitors to appear in Google\'s CrUX dataset.' : 'No: too few real Chrome visitors to appear in Google\'s CrUX dataset.';
+    } catch (e) {
+      box.innerHTML = '<p class="sxa-p">PageSpeed test could not run: ' + esc(e.message) + '. Google limits keyless requests; try again in a minute, or <a href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(R.url) + '" target="_blank" rel="noopener">open PageSpeed Insights</a>. <button type="button" class="sxa-btn sxa-btn--ghost" data-psi="' + strategy + '" style="height:32px;margin-left:6px">Retry</button></p>';
+    }
+  }
+
   function reportText(R) {
     var lines = ['SEO report: ' + R.url, 'Date: ' + new Date().toLocaleString(), 'Score: ' + R.score + '/100', 'Errors: ' + R.count.fail + ' | Warnings: ' + R.count.warn + ' | Passed: ' + R.count.pass + ' | Notes: ' + R.count.info, ''];
     lines.push('CATEGORY SCORES'); R.cats.forEach(function (k) { lines.push('  ' + k.name + ': ' + (k.score == null ? 'n/a' : k.score + '%')); });
@@ -1042,6 +1157,8 @@
     var lab = { fail: 'ERROR', warn: 'WARNING', pass: 'PASS', info: 'NOTE' };
     lines.push('ALL CHECKS'); R.checks.forEach(function (c) { lines.push('[' + lab[c.sev] + '] ' + c.cat + ': ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); });
     if (R.kw.length) { lines.push('', 'TOP KEYWORDS'); R.kw.forEach(function (k) { lines.push('  ' + k[0] + ': ' + k[1]); }); }
+    if (R.crawl && R.crawl.summary) { lines.push('', 'SITE CRAWL: ' + R.crawl.crawled + ' pages, health ' + R.crawl.summary.health + '%, ' + R.crawl.summary.errors + ' errors, ' + R.crawl.summary.warnings + ' warnings'); R.crawl.summary.issues.forEach(function (x) { lines.push('  [' + lab[x.sev] + '] ' + x.title + ': ' + x.count); }); R.crawl.broken.slice(0, 30).forEach(function (b) { lines.push('    broken ' + (b.status || b.error) + ' ' + b.url + (b.sources[0] ? ' (on ' + b.sources[0] + ')' : '')); }); }
+    if (R.psi) Object.keys(R.psi).forEach(function (s) { var P = R.psi[s]; lines.push('', 'PAGESPEED (' + s + '): ' + Object.keys(P.scores).map(function (k) { return k + ' ' + P.scores[k]; }).join(', ') + (P.field ? ' | field: ' + P.field : '') + (P.originField ? ' | site field: ' + P.originField : '')); });
     if (R.traffic) { var TT = R.traffic; lines.push('', 'TRAFFIC & POPULARITY', '  Tranco rank: ' + (TT.tranco && TT.tranco.rank ? '#' + TT.tranco.rank : 'not in top 1M'), '  Registered: ' + ((TT.rdap && TT.rdap.created) || 'unknown'), '  First archived: ' + ((TT.wayback && TT.wayback.first) || 'unknown')); if (TT.semrush && TT.semrush.total) { lines.push('  Organic visits/month (Semrush est.): ' + TT.semrush.total.traffic, '  Ranking keywords: ' + TT.semrush.total.keywords); (TT.semrush.countries || []).slice(0, 8).forEach(function (c) { lines.push('    ' + c.db + ': ' + c.traffic + ' visits'); }); } }
     if (R.ads) { lines.push('', 'ADSENSE READINESS: ' + R.ads.score + '% (' + R.ads.verdict + ')'); R.ads.checks.forEach(function (c) { if (c.sev !== 'pass') lines.push('  [' + lab[c.sev] + '] ' + c.title + (c.detail ? ' (' + c.detail + ')' : '')); }); }
     if (R.tech.length) lines.push('', 'TECHNOLOGY: ' + R.tech.join(', '));
@@ -1081,6 +1198,8 @@
         last = analyze(data);
         render(out, last);
         loadTraffic(root, out, last);
+        loadCrawl(root, out, last);
+        loadPSI(out, last, 'mobile');
         say('');
         out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
@@ -1093,6 +1212,7 @@
     out.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || !last) return;
       var host = new URL(last.url).hostname;
+      if (t.hasAttribute('data-psi')) { loadPSI(out, last, t.getAttribute('data-psi')); return; }
       if (t.hasAttribute('data-go')) {
         var sec = out.querySelector('[data-sec="' + t.getAttribute('data-go') + '"]');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });

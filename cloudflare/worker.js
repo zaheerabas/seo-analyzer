@@ -94,6 +94,14 @@ async function sxaFetch(input) {
       if (t.trim() && !/<html/i.test(t)) { robots.found = true; robots.content = t.slice(0, 20000); }
     }
   } catch (e) {}
+  let llms_txt = { found: false };
+  try {
+    const r = await get(origin + '/llms.txt', { max: 256 * 1024, timeout: 8000, accept: 'text/plain,text/markdown,*/*' });
+    if (r.res.status === 200) {
+      const t = decode(r.buf, r.res.headers.get('content-type'));
+      if (t.trim() && !/<html/i.test(t)) llms_txt = { found: true, size: r.buf.length, title: ((t.match(/^#\s+(.+)$/m) || [])[1] || '').trim(), links: (t.match(/\]\(https?:[^)]+\)/g) || []).length, content: t.slice(0, 3000) };
+    }
+  } catch (e) {}
 
   let sitemaps = Array.from(new Set(Array.from(robots.content.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim), (m) => m[1])));
   if (!sitemaps.length) {
@@ -118,7 +126,7 @@ async function sxaFetch(input) {
     } catch (e) {}
   }
 
-  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, sitemaps, sitemap_info };
+  return { url: u.href, final_url: main.url, status: main.res.status, time_ms: ms, ttfb_ms: main.ttfb, size: main.buf.length, redirects: main.hops, redirect_chain: main.chain, headers, html, robots, llms_txt, sitemaps, sitemap_info };
 }
 
 export default {

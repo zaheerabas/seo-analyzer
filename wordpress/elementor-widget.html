@@ -1513,7 +1513,7 @@
   }
 
   /* ---------- snippet editor ---------- */
-  function pxW(t, font) { var c = pxW.c || (pxW.c = document.createElement('canvas').getContext('2d')); c.font = font; return c.measureText(t).width; }
+  function pxW(t, font) { var c = pxW.c; if (c === undefined) { try { c = document.createElement('canvas').getContext('2d'); } catch (e) { c = null; } pxW.c = c; } if (!c) { var m = /(\d+(?:\.\d+)?)px/.exec(font); return String(t).length * (m ? +m[1] : 16) * 0.52; } c.font = font; return c.measureText(t).width; }
   function pxCut(t, font, max) { if (pxW(t, font) <= max) return t; while (t && pxW(t + '…', font) > max) t = t.slice(0, -1); return t.trim() + '…'; }
   function serpEdit(out, R) {
     var ed = out.querySelector('.sxa-serp-ed'); if (!ed) return;

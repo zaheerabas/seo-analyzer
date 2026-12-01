@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="analyze.html" aria-current=page>Analyzer</a></li><li><a href="tools.html">Tools</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li></ul></nav></div></header>
 <main id="main">
-<div class="sxa" data-bleed data-theme="light" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
+<div class="sxa" data-bleed data-theme="light" data-layout-default="tabs" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
     <h1 class="sxa-title">SEO analyzer</h1>
     <p class="sxa-sub">Enter a page address. The report scores the page, crawls up to 30 pages of the site, pulls Google PageSpeed data and lists what to fix first.</p>
@@ -429,6 +429,27 @@
 .sxa[data-theme="light"]:not(.is-dark) .sxa-nav .sxa-view button[aria-pressed="true"],.sxa[data-theme="light"]:not(.is-dark) .sxa-nav button.is-on,.sxa[data-theme="light"]:not(.is-dark) .sxa-nav .sxa-gtabs button[aria-selected="true"]{background:#14213A;color:#fff}
 .sxa[data-theme="light"][data-bleed]:not(.is-dark) .sxa-head{border-width:0 0 1px;background:var(--sxa-soft)}
 .sxa[data-theme="light"][data-bleed]:not(.is-dark) .sxa-nav{border-width:0 0 1px}
+/* ---------- category tiles, fix list, status stat ---------- */
+.sxa .sxa-ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sxa .sxa-ctile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--sxa-ink);background:var(--sxa-bg);border:1px solid var(--sxa-line);border-radius:10px;padding:12px 12px 11px;cursor:pointer;min-width:0;transition:border-color .15s,background .15s}
+.sxa .sxa-ctile:hover{border-color:#B9BFC7;background:var(--sxa-soft)}
+.sxa .sxa-ctn{font-size:13px;font-weight:600;color:var(--sxa-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sxa .sxa-ctile b{font-size:24px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sxa .sxa-cbar{display:flex;width:100%;height:6px;border-radius:3px;overflow:hidden;background:var(--sxa-track);gap:0}
+.sxa .sxa-cbar i{display:block;height:100%}
+.sxa .sxa-cbar i+i{box-shadow:-2px 0 0 var(--sxa-bg)}
+.sxa .sxa-ctile small{font-size:12.5px;color:var(--sxa-muted)}
+.sxa .sxa-fix li b{color:var(--sxa-ink);display:block;font-size:14.5px}
+.sxa .sxa-fx-h{display:flex;gap:8px;align-items:center;margin-bottom:3px}
+.sxa .sxa-sev{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:4px;line-height:1.6}
+.sxa .sxa-sev.is-fail{background:rgba(192,43,55,.1);color:var(--sxa-fail)}
+.sxa .sxa-sev.is-warn{background:rgba(163,95,0,.1);color:var(--sxa-warn)}
+.sxa .sxa-fx-c{font-size:12.5px;color:var(--sxa-muted)}
+.sxa .sxa-fix li::before{background:var(--sxa-soft);color:var(--sxa-ink);border:1px solid var(--sxa-line)}
+.sxa .sxa-bigstat{display:flex;flex-direction:column;justify-content:center;min-height:140px;padding:8px 0}
+.sxa .sxa-bigstat b{font-size:40px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sxa .sxa-bigstat span{color:var(--sxa-muted);font-size:14px;margin-top:4px}
+.sxa .sxa-tab--issues.is-on{background:var(--sxa-ink);color:var(--sxa-bg);border-color:var(--sxa-ink)}
 </style>
 
 <script>
@@ -1230,6 +1251,22 @@
     var rows = Object.keys(per).sort(function (a, b) { return (per[b].fail * 3 + per[b].warn) - (per[a].fail * 3 + per[a].warn); });
     return '<div class="sxa-srows">' + rows.map(function (k) { var o = per[k], t = o.fail + o.warn + o.pass; return '<div class="sxa-srow"><b>' + esc(k) + '</b>' + stack([{ label: k + ' errors', value: o.fail, color: SEVC.fail }, { label: k + ' warnings', value: o.warn, color: SEVC.warn }, { label: k + ' passed', value: o.pass, color: SEVC.pass }], true) + '<em>' + pctOf(o.pass, t) + '% ok</em></div>'; }).join('') + '</div>' + legend([{ label: 'Errors', color: SEVC.fail }, { label: 'Warnings', color: SEVC.warn }, { label: 'Passed', color: SEVC.pass }]);
   }
+  var CATSEC = { 'Meta': 'meta', 'Content': 'content', 'Links': 'links', 'Images': 'images', 'Social': 'social', 'Structured data': 'schema', 'Performance': 'perf', 'Security': 'security', 'Accessibility': 'a11y', 'Crawling': 'crawl', 'AI search': 'ai', 'Technical': 'checks', 'Mobile': 'checks' };
+  function catTiles(R) {
+    var per = {}; R.checks.forEach(function (c) { var o = per[c.cat] = per[c.cat] || { fail: 0, warn: 0, pass: 0 }; if (o[c.sev] != null) o[c.sev]++; });
+    var list = R.cats.slice().sort(function (a, b) { return (a.score == null ? 101 : a.score) - (b.score == null ? 101 : b.score) || (b.fails - a.fails); });
+    return '<div class="sxa-ctiles">' + list.map(function (k) {
+      var o = per[k.name] || { fail: 0, warn: 0, pass: 0 }, t = o.fail + o.warn + o.pass || 1, s = k.score == null ? null : k.score;
+      var note = k.fails ? k.fails + ' error' + (k.fails > 1 ? 's' : '') + (k.warns ? ', ' + k.warns + ' warning' + (k.warns > 1 ? 's' : '') : '') : k.warns ? k.warns + ' warning' + (k.warns > 1 ? 's' : '') : 'All ' + o.pass + ' passed';
+      return '<button type="button" class="sxa-ctile' + (k.fails ? ' has-fail' : k.warns ? ' has-warn' : '') + '" data-go="' + (CATSEC[k.name] || 'checks') + '"><span class="sxa-ctn">' + esc(k.name) + '</span><b style="color:' + (s == null ? 'var(--sxa-muted)' : scoreColor(s)) + '">' + (s == null ? 'n/a' : s + '%') + '</b>' +
+        '<span class="sxa-cbar" aria-hidden="true"><i style="width:' + (o.fail / t * 100) + '%;background:var(--sxa-fail)"></i><i style="width:' + (o.warn / t * 100) + '%;background:var(--sxa-warn)"></i><i style="width:' + (o.pass / t * 100) + '%;background:var(--sxa-pass)"></i></span><small>' + note + '</small></button>';
+    }).join('') + '</div>';
+  }
+  function statusBox(segs, total) {
+    var used = segs.filter(function (x) { return x.value; });
+    if (used.length > 1 || !total) return donut(segs, String(total), 'pages');
+    return '<div class="sxa-bigstat"><b style="color:' + used[0].color + '">' + used[0].value + ' / ' + total + '</b><span>pages returned ' + esc(used[0].label) + '</span></div>';
+  }
   function setG(out, k, html) { var el = out.querySelector('[data-g="' + k + '"]'); if (el) el.innerHTML = html; }
   /* Tabs layout: sections grouped into a few tabs. [id, label, sections, check categories counted in the badge (null = all)] */
   var TGROUPS = [
@@ -1286,9 +1323,9 @@
     var on = out.querySelector('.sxa-tabs .sxa-tab.is-on'), f = on ? on.getAttribute('data-f') : 'all';
     var q = ((out.querySelector('.sxa-csearch') || {}).value || '').trim().toLowerCase(), cat = (out.querySelector('.sxa-ccat') || {}).value || '';
     var items = arr(out.querySelectorAll('.sxa-item')), n = 0;
-    items.forEach(function (li) { var show = (f === 'all' || li.getAttribute('data-sev') === f) && (!cat || li.getAttribute('data-cat') === cat) && (!q || li.textContent.toLowerCase().indexOf(q) > -1); li.hidden = !show; if (show) n++; });
+    items.forEach(function (li) { var sv = li.getAttribute('data-sev'), show = (f === 'all' || sv === f || (f === 'issues' && (sv === 'fail' || sv === 'warn'))) && (!cat || li.getAttribute('data-cat') === cat) && (!q || li.textContent.toLowerCase().indexOf(q) > -1); li.hidden = !show; if (show) n++; });
     var ct = out.querySelector('.sxa-ccount');
-    if (ct) ct.textContent = f === 'all' && !q && !cat ? '' : n ? 'Showing ' + n + ' of ' + items.length + ' checks.' : 'No checks match these filters. Clear the search or pick another category.';
+    if (ct) ct.textContent = f === 'issues' && !q && !cat ? 'Showing the ' + n + ' checks to fix. Select All to see passed checks and notes too.' : f === 'all' && !q && !cat ? '' : n ? 'Showing ' + n + ' of ' + items.length + ' checks.' : 'No checks match these filters. Clear the search or pick another category.';
   }
   function setTab(root, out, sec) { setGroup(root, out, grpOf(sec)); var s = out.querySelector('[data-sec="' + sec + '"]'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   function setLayout(root, out, L) {
@@ -1319,14 +1356,10 @@
       '<span class="sxa-view" role="group" aria-label="Layout"><button type="button" data-layout="report" aria-pressed="true">Report</button><button type="button" data-layout="dash" aria-pressed="false">Dashboard</button><button type="button" data-layout="tabs" aria-pressed="false">Tabs</button><i></i><button type="button" data-dark aria-pressed="false" title="Dark mode">Dark mode</button></span></nav><div class="sxa-subtabs" role="group" aria-label="Jump to a section in this tab"></div>';
 
     var per = R.cats.length ? Math.round(R.cats.reduce(function (a, k) { return a + (k.score == null ? 100 : k.score); }, 0) / R.cats.length) : null;
-    h += card('glance', 'Summary', '<div class="sxa-glance">' + ring(R.score, 'SEO score, this page') + '<div data-g="health">' + ring(null, 'Site health (crawl)', 'Running the site crawl…') + '</div><div data-g="perf">' + ring(null, 'Speed, mobile', 'Waiting for Google Lighthouse…') + '</div><div data-g="lha11y">' + ring(null, 'Accessibility, Lighthouse') + '</div>' + ring(R.ads.score, 'AdSense readiness') + '<div data-g="pop">' + tile('…', 'Global rank') + '</div></div>' +
-      '<div class="sxa-charts">' + chartBox('Checks by category', catStack(R), 'Categories with the most errors come first. Hover a bar for the counts.') + '</div>');
+    h += card('glance', 'Summary', '<div class="sxa-glance">' + ring(R.score, 'SEO score, this page') + '<div data-g="health">' + ring(null, 'Site health (crawl)', 'Running the site crawl…') + '</div><div data-g="perf">' + ring(null, 'Speed, mobile', 'Waiting for Google Lighthouse…') + '</div><div data-g="lha11y">' + ring(null, 'Accessibility, Lighthouse') + '</div>' + ring(R.ads.score, 'AdSense readiness') + '<div data-g="pop">' + tile('…', 'Global rank') + '</div></div>');
 
-    h += '<div class="sxa-grid2">' + card('scores', 'Category scores', '<div class="sxa-cats">' + R.cats.map(function (k) {
-      var s = k.score == null ? 100 : k.score;
-      return '<div class="sxa-cat-row"><div><b>' + esc(k.name) + '</b><span>' + (k.score == null ? 'n/a' : k.score + '%') + '</span></div><div class="sxa-meter"><i style="width:' + s + '%;background:' + scoreColor(s) + '"></i></div></div>';
-    }).join('') + '</div>') +
-      card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><b style="color:' + (x.sev === 'fail' ? 'var(--sxa-fail)' : 'var(--sxa-warn)') + '">' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
+    h += '<div class="sxa-grid2">' + card('scores', 'Scores by category', catTiles(R) + '<p class="sxa-cap">Worst first. Select a category to open its details.</p>') +
+      card('fix', 'Fix these first', R.fix.length ? '<ol class="sxa-fix">' + R.fix.map(function (x) { return '<li><div class="sxa-fx-h"><span class="sxa-sev is-' + x.sev + '">' + (x.sev === 'fail' ? 'Error' : 'Warning') + '</span><span class="sxa-fx-c">' + esc(x.cat) + '</span></div><b>' + esc(x.title) + '</b>' + (x.detail ? '<small>' + esc(cut(x.detail, 160)) + '</small>' : '') + '</li>'; }).join('') + '</ol>' : '<p class="sxa-p">No errors or warnings. Nice work.</p>') + '</div>';
 
     if (R.focus) {
       var FO = R.focus, fIcon = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
@@ -1384,8 +1417,8 @@
 
     var ccats = []; R.checks.forEach(function (x) { if (ccats.indexOf(x.cat) < 0) ccats.push(x.cat); }); ccats.sort();
     h += card('checks', 'All checks (' + R.checks.length + ')', '<div class="sxa-ctools"><div class="sxa-tabs" role="tablist" aria-label="Filter by result">' +
-      ['all', 'fail', 'warn', 'pass', 'info'].map(function (k, i) {
-        var lbl = { all: 'All <b>' + R.checks.length + '</b>', fail: 'Errors <b>' + c.fail + '</b>', warn: 'Warnings <b>' + c.warn + '</b>', pass: 'Passed <b>' + c.pass + '</b>', info: 'Notes <b>' + c.info + '</b>' }[k];
+      ['issues', 'all', 'fail', 'warn', 'pass', 'info'].filter(function (k) { return k !== 'issues' || c.fail + c.warn; }).map(function (k, i) {
+        var lbl = { issues: 'To fix <b>' + (c.fail + c.warn) + '</b>', all: 'All <b>' + R.checks.length + '</b>', fail: 'Errors <b>' + c.fail + '</b>', warn: 'Warnings <b>' + c.warn + '</b>', pass: 'Passed <b>' + c.pass + '</b>', info: 'Notes <b>' + c.info + '</b>' }[k];
         return '<button type="button" role="tab" class="sxa-tab sxa-tab--' + k + (i === 0 ? ' is-on' : '') + '" data-f="' + k + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + lbl + '</button>';
       }).join('') + '</div><div class="sxa-cfind"><input class="sxa-input sxa-csearch" type="search" placeholder="Search checks" aria-label="Search checks"><select class="sxa-input sxa-ccat" aria-label="Category"><option value="">All categories</option>' + ccats.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div></div>' +
       '<p class="sxa-p sxa-ccount" aria-live="polite"></p><ul class="sxa-list">' +
@@ -1655,7 +1688,7 @@
     var depthN = {}; c.pages.forEach(function (p) { depthN[p.depth] = (depthN[p.depth] || 0) + 1; });
     var spd = function (ms) { return ms > 3000 ? 'var(--sxa-fail)' : ms > 1500 ? 'var(--sxa-warn)' : 'var(--sxa-pass)'; };
     h += '<div class="sxa-charts">' +
-      chartBox('HTTP status of crawled pages', donut([{ label: '2xx OK', value: sg.s2, color: SEVC.pass }, { label: '3xx redirect', value: sg.s3, color: 'var(--sxa-c1)' }, { label: '4xx client error', value: sg.s4, color: SEVC.warn }, { label: '5xx / unreachable', value: sg.s5, color: SEVC.fail }], String(c.pages.length), 'pages')) +
+      chartBox('HTTP status of crawled pages', statusBox([{ label: '2xx OK', value: sg.s2, color: SEVC.pass }, { label: '3xx redirect', value: sg.s3, color: 'var(--sxa-c1)' }, { label: '4xx client error', value: sg.s4, color: SEVC.warn }, { label: '5xx / unreachable', value: sg.s5, color: SEVC.fail }], c.pages.length)) +
       chartBox('Issues found across the site', hbars(I.map(function (x) { return { label: x.title.replace(/\s*\(.*\)$/, '').replace(/ that timed out or refused the checker/, ' unverified'), value: x.items.length, color: SEVC[x.sev], tip: x.title + ': ' + x.items.length + ' URL(s)' }; }), 0, true)) +
       chartBox('Slowest pages (response time)', hbars(slow.map(function (p) { return { label: pathOf(p.url), value: p.ms, display: p.ms >= 1000 ? (p.ms / 1000).toFixed(1) + ' s' : p.ms + ' ms', color: spd(p.ms), tip: p.url + ': ' + p.ms + ' ms' }; })), 'Green under 1.5 s, amber 1.5–3 s, red over 3 s.') +
       chartBox('Words vs response time', scatter(ok.map(function (p) { return { x: p.ms, y: p.words || 0, color: crit[p.url] ? SEVC.warn : SEVC.pass, tip: pathOf(p.url) + ': ' + (p.words || 0) + ' words, ' + p.ms + ' ms' + (crit[p.url] ? ' · has issues' : ' · healthy') }; }), 'Response time (ms)', 'Words on page', 1500), 'Each dot is a page. Amber dots have at least one error or warning.') +

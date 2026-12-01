@@ -28,6 +28,8 @@ No sign-up, no API key needed for the core audit. Pages are fetched server-side,
 | **Technical** | Detected stack and tools (WordPress, Elementor, WooCommerce, Shopify, Next.js, Rank Math, Cloudflare, Google Tag Manager, Meta Pixel, Hotjar and more) |
 | **Traffic & popularity** | Tranco rank and history, domain age and registrar (RDAP), Wayback Machine history; with a Semrush key: monthly visits, top countries, trend and top organic keywords |
 | **Earnings estimate** | AdSense revenue scenarios from monthly pageviews and page RPM |
+| **Page weight** | Downloads the scripts, stylesheets, fonts and images the page references and reports total size by type, the largest files, broken files, uncompressed files, short browser caching and third-party share |
+| **Hosting, DNS and SSL** | Server location and network, DNS and email providers, SPF and DMARC, CAA, SSL issuer and expiry, TLS version, HTTP/2, how http/https/www versions redirect, soft-404 behaviour, favicon and security.txt, green hosting |
 | **Site crawl** | Crawls up to 50 pages of the site, reports status codes, depth, load times, content length and broken internal/external links with the pages that link to them |
 
 ## Features
@@ -48,6 +50,7 @@ The front end (`index.html`) is a single static page with no build step and no e
 | `api/crawl.js` → `/api/crawl?url=&limit=` | Breadth-first site crawl, 5–50 pages (default 30), 6 requests in parallel, checks broken links |
 | `api/psi.js` → `/api/psi?url=&strategy=mobile\|desktop` | Google PageSpeed Insights proxy, results cached 6 hours |
 | `api/traffic.js` → `/api/traffic?domain=` | Tranco, RDAP and Wayback data; Semrush when a key is set |
+| `api/deep.js` → `/api/deep?url=` | DNS, SSL certificate, redirects, server location (ipwho.is), green hosting (Green Web Foundation) and page-weight measurements |
 
 All fetchers block private and local addresses (SSRF protection) and identify themselves with the `SXA-SEO-Analyzer/1.0` user agent.
 
@@ -84,6 +87,7 @@ api/fetch.js                            Page + robots/sitemap fetcher
 api/crawl.js                            Site crawler and broken-link checker
 api/psi.js                              PageSpeed Insights proxy
 api/traffic.js                          Traffic and domain data
+api/deep.js                             Hosting, DNS, SSL, redirects and page weight
 cloudflare/worker.js                    Fetcher as a Cloudflare Worker
 wordpress/elementor-widget.html         Elementor HTML widget version
 wordpress/sxa-seo-analyzer-endpoint.php WordPress REST endpoint

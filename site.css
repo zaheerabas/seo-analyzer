@@ -86,3 +86,9 @@ a{color:var(--link);text-underline-offset:3px}
   .foot ul{margin:0}
 }
 @media print{.top,.foot,.toc,.cover{display:none}.doc{display:block}}
+/* follow the analyzer's dark mode */
+body:has(.sxa.is-dark){background:#0F1114;color-scheme:dark}
+body:has(.sxa.is-dark) .cover{background:#16191E;border-color:#2B3037}
+body:has(.sxa.is-dark) .cover h2,body:has(.sxa.is-dark) .cover dt{color:#E6E8EB}
+body:has(.sxa.is-dark) .cover>p,body:has(.sxa.is-dark) .cover dd{color:#9AA3AD}
+body:has(.sxa.is-dark) .cover a{color:#7EA8F8}

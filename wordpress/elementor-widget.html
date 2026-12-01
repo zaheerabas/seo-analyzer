@@ -382,7 +382,13 @@
   .sxa .sxa-card{break-inside:avoid;border-color:#ccc;box-shadow:none}
   .sxa details{display:block}
   .sxa .sxa-item{display:grid!important}
-}</style>
+}
+/* ---------- edge to edge (add data-bleed to .sxa) ---------- */
+.sxa[data-bleed]{--sxa-gut:clamp(14px,4vw,56px)}
+.sxa[data-bleed] .sxa-head{border-radius:0;border-left:0;border-right:0;padding-left:var(--sxa-gut);padding-right:var(--sxa-gut)}
+.sxa[data-bleed] .sxa-out{padding:0 var(--sxa-gut)}
+.sxa[data-bleed] .sxa-nav{border-radius:0;border-left:0;border-right:0;margin-left:calc(-1 * var(--sxa-gut));margin-right:calc(-1 * var(--sxa-gut));padding-left:calc(var(--sxa-gut) - 8px);padding-right:calc(var(--sxa-gut) - 8px);top:0}
+</style>
 
 <script>
 (function () {

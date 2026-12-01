@@ -1742,7 +1742,7 @@
     h += findList(weightFindings(w));
     if (w.largest.length) h += '<div class="sxa-h4">Largest files</div>' + hbars(w.largest.map(function (x) { var p = x.url.split('?')[0].split('/').pop() || x.url; if (p.length < 8) { try { var uo = new URL(x.url); p = uo.hostname.replace(/^www\./, '') + uo.pathname; } catch (e) {} } return { label: p, value: x.transfer || 0, display: bytes(x.transfer), color: { script: 'var(--sxa-c1)', css: 'var(--sxa-c2)', image: 'var(--sxa-c3)', font: 'var(--sxa-c4)' }[x.kind] || 'var(--sxa-info)', tip: x.url + ' · ' + (x.type || x.kind) + ' · ' + bytes(x.transfer) + (x.size && x.size !== x.transfer ? ' (' + bytes(x.size) + ' unpacked)' : '') }; }));
     if (w.thirdParty.hosts.length) h += '<details><summary>Third-party hosts (' + w.thirdParty.hosts.length + ')</summary><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + w.thirdParty.hosts.map(function (x) { return '<tr><th>' + esc(x[0]) + '</th><td>' + bytes(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
-    h += '<p class="sxa-p">Measured by downloading the files the HTML references (up to 70, images capped at 30). Files added later by JavaScript are not included, so the real total is usually higher. Sizes are what travels over the network.</p>';
+    h += '<p class="sxa-p">Measured by downloading the files the HTML references (up to 70, images capped at 30). Files added later by JavaScript are not included, so the real total is usually higher. Sizes are network (compressed) sizes where the server reports them, otherwise the unpacked size, so compressed scripts can read high.</p>';
     return h;
   }
   async function loadDeep(root, out, R) {

@@ -285,6 +285,50 @@
   .sxa .sxa-cat{display:none}
   .sxa .sxa-tbl th{width:40%}
 }
+.sxa .sxa-out>*,.sxa .sxa-grid2>*{min-width:0}
+.sxa .sxa-view button{white-space:nowrap}
+.sxa .sxa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sxa .sxa-gtabs,.sxa .sxa-subtabs,.sxa .sxa-tabnav{display:none}
+.sxa[data-layout="tabs"] .sxa-nav>[data-go]{display:none}
+.sxa[data-layout="tabs"] .sxa-nav{flex-wrap:nowrap;align-items:center}
+.sxa[data-layout="tabs"] .sxa-gtabs{display:flex;flex-wrap:wrap;gap:3px;flex:1 1 auto;min-width:0}
+.sxa .sxa-gtabs::-webkit-scrollbar{display:none}
+.sxa .sxa-nav .sxa-gtabs button{flex:none;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 13px;font-size:14px}
+.sxa .sxa-nav .sxa-gtabs button[aria-selected="true"]{background:var(--sxa-mark);color:var(--sxa-band)}
+.sxa .sxa-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+.sxa .sxa-badge.is-fail{background:var(--sxa-fail);color:#fff}
+.sxa .sxa-badge.is-warn{background:#F2A93B;color:#1C1852}
+.sxa .sxa-badge.is-pass{background:rgba(60,203,142,.22);color:#7EE2B8}
+.sxa .sxa-gtabs [aria-selected="true"] .sxa-badge.is-pass{background:rgba(28,24,82,.12);color:var(--sxa-band)}
+.sxa[data-layout="tabs"] .sxa-subtabs:not(:empty){display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 0}
+.sxa .sxa-subtabs button{border:1px solid var(--sxa-line);background:var(--sxa-bg);color:var(--sxa-ink);border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2;margin:0;text-transform:none}
+.sxa .sxa-subtabs button:hover{border-color:var(--sxa-acc);color:var(--sxa-acc)}
+.sxa[data-layout="tabs"] .sxa-tabnav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0 8px}
+.sxa .sxa-pg{font-size:13px;color:var(--sxa-muted);white-space:nowrap}
+.sxa[data-layout="tabs"] .sxa-out>[data-sec].is-active,.sxa[data-layout="tabs"] .sxa-grid2>[data-sec].is-active{animation:sxa-in .2s ease-out}
+@keyframes sxa-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sxa .sxa-ctools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sxa .sxa-ctools .sxa-tabs{margin:0}
+.sxa .sxa-tab b{font-weight:750;margin-left:4px;font-variant-numeric:tabular-nums;opacity:.85}
+.sxa .sxa-tab--fail b{color:var(--sxa-fail)}.sxa .sxa-tab--warn b{color:var(--sxa-warn)}.sxa .sxa-tab--pass b{color:var(--sxa-pass)}
+.sxa .sxa-tab.is-on b{color:inherit;opacity:1}
+.sxa .sxa-tab[aria-selected]{position:relative}
+.sxa .sxa-cfind{display:flex;gap:8px;flex:1 1 320px;max-width:460px}
+.sxa .sxa-cfind .sxa-input{height:38px;font-size:14px}
+.sxa .sxa-cfind .sxa-ccat{flex:0 0 150px;padding:0 8px;cursor:pointer}
+.sxa .sxa-ccount{margin:6px 0 4px;min-height:0}
+.sxa .sxa-ccount:empty{display:none}
+.sxa.is-dark .sxa-nav .sxa-gtabs button[aria-selected="true"]{background:var(--sxa-mark);color:#0E0D2B}
+@media (max-width:720px){
+  .sxa[data-layout="tabs"] .sxa-gtabs{flex:none;flex-wrap:nowrap}
+  .sxa[data-layout="tabs"] .sxa-subtabs:not(:empty){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
+  .sxa .sxa-subtabs button{flex:none;white-space:nowrap}
+  .sxa[data-layout="tabs"] .sxa-tabnav{flex-wrap:wrap}
+  .sxa[data-layout="tabs"] .sxa-tabnav .sxa-btn{width:auto;flex:1 1 auto}
+  .sxa[data-layout="tabs"] .sxa-pg{order:-1;width:100%;text-align:center}
+  .sxa .sxa-cfind{max-width:none;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.sxa[data-layout="tabs"] [data-sec].is-active{animation:none}}
 /* ---------- responsive refinements ---------- */
 .sxa .sxa-scroll>.sxa-tbl:has(thead){min-width:560px}
 .sxa .sxa-scroll{-webkit-overflow-scrolling:touch}
@@ -362,7 +406,7 @@
   .sxa .sxa-nav button,.sxa .sxa-tab,.sxa .sxa-btn--ghost{min-height:40px}
 }
 @media print{
-  .sxa .sxa-head,.sxa .sxa-actions,.sxa .sxa-nav,.sxa .sxa-tabs,.sxa .sxa-tip,.sxa .sxa-cmp-form,.sxa .sxa-serp-ed{display:none}
+  .sxa .sxa-subtabs,.sxa .sxa-tabnav,.sxa .sxa-ctools,.sxa .sxa-head,.sxa .sxa-actions,.sxa .sxa-nav,.sxa .sxa-tabs,.sxa .sxa-tip,.sxa .sxa-cmp-form,.sxa .sxa-serp-ed{display:none}
   .sxa[data-layout] .sxa-out [data-sec]{display:block!important}
   .sxa .sxa-card{break-inside:avoid;border-color:#ccc;box-shadow:none}
   .sxa details{display:block}
@@ -1187,17 +1231,72 @@
     return '<div class="sxa-srows">' + rows.map(function (k) { var o = per[k], t = o.fail + o.warn + o.pass; return '<div class="sxa-srow"><b>' + esc(k) + '</b>' + stack([{ label: k + ' errors', value: o.fail, color: SEVC.fail }, { label: k + ' warnings', value: o.warn, color: SEVC.warn }, { label: k + ' passed', value: o.pass, color: SEVC.pass }], true) + '<em>' + pctOf(o.pass, t) + '% ok</em></div>'; }).join('') + '</div>' + legend([{ label: 'Errors', color: SEVC.fail }, { label: 'Warnings', color: SEVC.warn }, { label: 'Passed', color: SEVC.pass }]);
   }
   function setG(out, k, html) { var el = out.querySelector('[data-g="' + k + '"]'); if (el) el.innerHTML = html; }
-  var GRP = { content: ['content', 'headings', 'place'], social: ['social', 'contact'] };
-  function setTab(out, id) {
-    arr(out.querySelectorAll('[data-sec]')).forEach(function (s) { var k = s.getAttribute('data-sec'); s.classList.toggle('is-active', k === id || (GRP[id] || []).indexOf(k) > -1); });
-    arr(out.querySelectorAll('.sxa-nav [data-go]')).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-go') === id); });
+  /* Tabs layout: sections grouped into a few tabs. [id, label, sections, check categories counted in the badge (null = all)] */
+  var TGROUPS = [
+    ['overview', 'Overview', ['glance', 'scores', 'fix', 'focus'], []],
+    ['onpage', 'On-page', ['serp', 'meta', 'content', 'headings', 'place', 'links', 'images', 'social', 'contact', 'schema'], ['Meta', 'Content', 'Links', 'Images', 'Social', 'Structured data', 'Focus keyword']],
+    ['technical', 'Technical', ['perf', 'security', 'a11y', 'crawl', 'tech'], ['Technical', 'Security', 'Crawling', 'Mobile', 'Performance', 'Accessibility']],
+    ['site', 'Site & speed', ['sitecrawl', 'speed', 'traffic'], []],
+    ['ai', 'AI search', ['ai'], ['AI search']],
+    ['compare', 'Compare', ['compare'], []],
+    ['adsense', 'AdSense', ['adsense'], []],
+    ['checks', 'All checks', ['checks'], null]
+  ];
+  function grpOf(sec) { for (var i = 0; i < TGROUPS.length; i++) if (TGROUPS[i][2].indexOf(sec) > -1) return TGROUPS[i][0]; return 'overview'; }
+  function tabBadge(R, g) {
+    var cats = g[3]; if (cats && !cats.length) return '';
+    var f = 0, w = 0;
+    R.checks.forEach(function (c) { if (!cats || cats.indexOf(c.cat) > -1) { if (c.sev === 'fail') f++; else if (c.sev === 'warn') w++; } });
+    var lbl = f || w ? (f ? f + ' error' + (f > 1 ? 's' : '') : '') + (f && w ? ', ' : '') + (w ? w + ' warning' + (w > 1 ? 's' : '') : '') : 'no issues';
+    return '<span class="sxa-badge ' + (f ? 'is-fail' : w ? 'is-warn' : 'is-pass') + '" title="' + lbl + '"><span class="sxa-sr">, ' + lbl + '</span><span aria-hidden="true">' + (f + w || '✓') + '</span></span>';
   }
+  function visGroups(out) { return TGROUPS.filter(function (g) { return out.querySelector('[data-gt="' + g[0] + '"]'); }); }
+  function setGroup(root, out, id, focusTab) {
+    var vis = visGroups(out); if (!vis.length) return;
+    var g = vis.filter(function (x) { return x[0] === id; })[0] || vis[0];
+    root.setAttribute('data-tab', g[0]);
+    arr(out.querySelectorAll('[data-gt]')).forEach(function (b) {
+      var on = b.getAttribute('data-gt') === g[0];
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      if (on) { if (focusTab) b.focus(); var bar = b.parentNode; if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2); }
+    });
+    var ids = [], secs = [];
+    arr(out.querySelectorAll('[data-sec]')).forEach(function (s) {
+      var k = s.getAttribute('data-sec'), on = g[2].indexOf(k) > -1;
+      if (!s.id) s.id = 'sxa-p-' + k;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', 'sxa-t-' + g[0]);
+      if (on) { ids.push(s.id); secs.push(s); }
+    });
+    var tb = out.querySelector('[data-gt="' + g[0] + '"]'); if (tb) tb.setAttribute('aria-controls', ids.join(' '));
+    var sub = out.querySelector('.sxa-subtabs');
+    if (sub) sub.innerHTML = secs.length > 1 ? secs.map(function (s) { var t = (s.querySelector('.sxa-h3') || {}).textContent || ''; return '<button type="button" data-jump="' + s.getAttribute('data-sec') + '">' + esc(t.replace(/\s*\(.*$/, '')) + '</button>'; }).join('') : '';
+    var pg = out.querySelector('.sxa-tabnav'), i = vis.indexOf(g);
+    if (pg) pg.innerHTML = (i > 0 ? '<button type="button" class="sxa-btn sxa-btn--ghost" data-gt-go="' + vis[i - 1][0] + '"><span aria-hidden="true">‹</span> ' + esc(vis[i - 1][1]) + '</button>' : '<span></span>') +
+      '<span class="sxa-pg">Tab ' + (i + 1) + ' of ' + vis.length + '</span>' +
+      (i < vis.length - 1 ? '<button type="button" class="sxa-btn" data-gt-go="' + vis[i + 1][0] + '">Next: ' + esc(vis[i + 1][1]) + ' <span aria-hidden="true">›</span></button>' : '<span></span>');
+    try { localStorage.setItem('sxaTab', g[0]); } catch (e) {}
+  }
+  function tabTop(root, out) {
+    var nav = out.querySelector('.sxa-nav'); if (!nav) return;
+    var y = out.getBoundingClientRect().top + window.pageYOffset - 12;
+    if (window.pageYOffset > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function filterChecks(out) {
+    var on = out.querySelector('.sxa-tabs .sxa-tab.is-on'), f = on ? on.getAttribute('data-f') : 'all';
+    var q = ((out.querySelector('.sxa-csearch') || {}).value || '').trim().toLowerCase(), cat = (out.querySelector('.sxa-ccat') || {}).value || '';
+    var items = arr(out.querySelectorAll('.sxa-item')), n = 0;
+    items.forEach(function (li) { var show = (f === 'all' || li.getAttribute('data-sev') === f) && (!cat || li.getAttribute('data-cat') === cat) && (!q || li.textContent.toLowerCase().indexOf(q) > -1); li.hidden = !show; if (show) n++; });
+    var ct = out.querySelector('.sxa-ccount');
+    if (ct) ct.textContent = f === 'all' && !q && !cat ? '' : n ? 'Showing ' + n + ' of ' + items.length + ' checks.' : 'No checks match these filters. Clear the search or pick another category.';
+  }
+  function setTab(root, out, sec) { setGroup(root, out, grpOf(sec)); var s = out.querySelector('[data-sec="' + sec + '"]'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   function setLayout(root, out, L) {
     if (['report', 'dash', 'tabs'].indexOf(L) < 0) L = 'report';
     root.setAttribute('data-layout', L);
     arr(out.querySelectorAll('[data-layout]')).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-layout') === L)); });
-    if (L === 'tabs') { var on = out.querySelector('.sxa-nav [data-go].is-on'); setTab(out, on ? on.getAttribute('data-go') : 'glance'); }
-    else arr(out.querySelectorAll('.sxa-nav [data-go]')).forEach(function (b) { b.classList.remove('is-on'); });
+    if (L === 'tabs') { var t = root.getAttribute('data-tab'); if (!t) { try { t = localStorage.getItem('sxaTab'); } catch (e) {} } setGroup(root, out, t || 'overview'); }
+    else arr(out.querySelectorAll('[data-sec]')).forEach(function (s) { s.removeAttribute('role'); s.removeAttribute('aria-labelledby'); });
     try { localStorage.setItem('sxaLayout', L); } catch (e) {}
   }
 
@@ -1216,7 +1315,8 @@
 
     var nav = [['glance', 'Overview'], ['scores', 'Scores'], ['fix', 'Fix first']].concat(R.focus ? [['focus', 'Focus keyword']] : []).concat([['ai', 'AI search'], ['compare', 'Compare'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']]);
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
-      '<span class="sxa-view" role="group" aria-label="Layout"><button type="button" data-layout="report" aria-pressed="true">Report</button><button type="button" data-layout="dash" aria-pressed="false">Dashboard</button><button type="button" data-layout="tabs" aria-pressed="false">Tabs</button><i></i><button type="button" data-dark aria-pressed="false" title="Dark mode">Dark mode</button></span></nav>';
+      '<div class="sxa-gtabs" role="tablist" aria-label="Report tabs">' + TGROUPS.filter(function (g) { return g[2].some(function (s) { return s !== 'focus' || R.focus; }); }).map(function (g) { return '<button type="button" role="tab" id="sxa-t-' + g[0] + '" data-gt="' + g[0] + '" aria-selected="false" tabindex="-1">' + esc(g[1]) + tabBadge(R, g) + '</button>'; }).join('') + '</div>' +
+      '<span class="sxa-view" role="group" aria-label="Layout"><button type="button" data-layout="report" aria-pressed="true">Report</button><button type="button" data-layout="dash" aria-pressed="false">Dashboard</button><button type="button" data-layout="tabs" aria-pressed="false">Tabs</button><i></i><button type="button" data-dark aria-pressed="false" title="Dark mode">Dark mode</button></span></nav><div class="sxa-subtabs" role="group" aria-label="Jump to a section in this tab"></div>';
 
     var per = R.cats.length ? Math.round(R.cats.reduce(function (a, k) { return a + (k.score == null ? 100 : k.score); }, 0) / R.cats.length) : null;
     h += card('glance', 'At a glance', '<div class="sxa-glance">' + ring(R.score, 'SEO score, this page') + '<div data-g="health">' + ring(null, 'Site health (crawl)', 'Running the site crawl…') + '</div><div data-g="perf">' + ring(null, 'Speed, mobile', 'Waiting for Google Lighthouse…') + '</div><div data-g="lha11y">' + ring(null, 'Accessibility, Lighthouse') + '</div>' + ring(R.ads.score, 'AdSense readiness') + '<div data-g="pop">' + tile('…', 'Global rank') + '</div></div>' +
@@ -1282,13 +1382,15 @@
       '<div class="sxa-actions" style="margin-top:10px"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="tags">Copy HTML tags</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="serpreset">Reset</button></div>' +
       '<p class="sxa-p">Widths are measured in pixels like Google does (about 600 px for titles, 920 px for descriptions on desktop). Edits stay in your browser; update the page in your CMS.</p></div>');
 
-    h += card('checks', 'All checks (' + R.checks.length + ')', '<div class="sxa-tabs" role="tablist">' +
+    var ccats = []; R.checks.forEach(function (x) { if (ccats.indexOf(x.cat) < 0) ccats.push(x.cat); }); ccats.sort();
+    h += card('checks', 'All checks (' + R.checks.length + ')', '<div class="sxa-ctools"><div class="sxa-tabs" role="tablist" aria-label="Filter by result">' +
       ['all', 'fail', 'warn', 'pass', 'info'].map(function (k, i) {
-        var lbl = { all: 'All (' + R.checks.length + ')', fail: 'Errors (' + c.fail + ')', warn: 'Warnings (' + c.warn + ')', pass: 'Passed (' + c.pass + ')', info: 'Notes (' + c.info + ')' }[k];
-        return '<button type="button" class="sxa-tab' + (i === 0 ? ' is-on' : '') + '" data-f="' + k + '">' + lbl + '</button>';
-      }).join('') + '</div><ul class="sxa-list">' +
+        var lbl = { all: 'All <b>' + R.checks.length + '</b>', fail: 'Errors <b>' + c.fail + '</b>', warn: 'Warnings <b>' + c.warn + '</b>', pass: 'Passed <b>' + c.pass + '</b>', info: 'Notes <b>' + c.info + '</b>' }[k];
+        return '<button type="button" role="tab" class="sxa-tab sxa-tab--' + k + (i === 0 ? ' is-on' : '') + '" data-f="' + k + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + lbl + '</button>';
+      }).join('') + '</div><div class="sxa-cfind"><input class="sxa-input sxa-csearch" type="search" placeholder="Search checks" aria-label="Search checks"><select class="sxa-input sxa-ccat" aria-label="Category"><option value="">All categories</option>' + ccats.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div></div>' +
+      '<p class="sxa-p sxa-ccount" aria-live="polite"></p><ul class="sxa-list">' +
       R.checks.map(function (x) {
-        return '<li class="sxa-item is-' + x.sev + '" data-sev="' + x.sev + '"><span class="sxa-ico" aria-hidden="true">' + icon[x.sev] + '</span><div><div class="sxa-it">' + esc(x.title) + '</div>' + (x.detail ? '<div class="sxa-id">' + esc(x.detail) + '</div>' : '') + '</div><span class="sxa-cat">' + esc(x.cat) + '</span></li>';
+        return '<li class="sxa-item is-' + x.sev + '" data-sev="' + x.sev + '" data-cat="' + esc(x.cat) + '"><span class="sxa-ico" aria-hidden="true">' + icon[x.sev] + '</span><div><div class="sxa-it">' + esc(x.title) + '</div>' + (x.detail ? '<div class="sxa-id">' + esc(x.detail) + '</div>' : '') + '</div><span class="sxa-cat">' + esc(x.cat) + '</span></li>';
       }).join('') + '</ul>');
 
     h += card('meta', 'Meta tags', '<div class="sxa-bullets">' + bullet('Title length', (R.title || '').length, 30, 60, 100, ' chars') + bullet('Description length', (R.desc || '').length, 70, 160, 220, ' chars') + bullet('H1 length', (R.h1 || '').length, 20, 70, 120, ' chars') + bullet('URL length', R.url.length, 10, 75, 150, ' chars') + '</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
@@ -1403,6 +1505,7 @@
     h += card('tech', 'Technology detected', (R.tech.length ? '<div class="sxa-chips">' + R.tech.map(function (t) { return '<span class="sxa-chip">' + esc(t) + '</span>'; }).join('') + '</div>' : '<p class="sxa-p">Nothing recognised.</p>') +
       (hk.length ? '<details><summary>Response headers (' + hk.length + ')</summary><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + hk.map(function (k) { return row(k, esc(hd[k])); }).join('') + '</tbody></table></div></details>' : ''));
 
+    h += '<div class="sxa-tabnav" role="navigation" aria-label="Previous and next tab"></div>';
     out.innerHTML = h;
     out.hidden = false;
     calcAds(out.querySelector('.sxa-ads-calc'));
@@ -1808,7 +1911,31 @@
       finally { cb.disabled = false; }
     });
 
-    out.addEventListener('input', function (e) { var bx = e.target.closest && e.target.closest('.sxa-ads-calc'); if (bx) calcAds(bx); });
+    out.addEventListener('input', function (e) { var bx = e.target.closest && e.target.closest('.sxa-ads-calc'); if (bx) calcAds(bx); if (e.target.classList && (e.target.classList.contains('sxa-csearch') || e.target.classList.contains('sxa-ccat'))) filterChecks(out); });
+    out.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('sxa-ccat')) filterChecks(out); });
+    out.addEventListener('keydown', function (e) {
+      var t = e.target; if (!t.getAttribute) return;
+      var tabs = t.hasAttribute('data-gt') ? arr(out.querySelectorAll('[data-gt]')) : t.classList.contains('sxa-tab') ? arr(t.parentNode.querySelectorAll('.sxa-tab')) : null;
+      if (!tabs) return;
+      var i = tabs.indexOf(t), n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n == null) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length;
+      if (t.hasAttribute('data-gt')) setGroup(root, out, tabs[n].getAttribute('data-gt'), true);
+      else { tabs[n].focus(); tabs[n].click(); }
+    });
+    var sw = null;
+    out.addEventListener('touchstart', function (e) {
+      if (root.getAttribute('data-layout') !== 'tabs' || e.touches.length !== 1) { sw = null; return; }
+      if (e.target.closest('.sxa-nav,.sxa-subtabs,.sxa-scroll,.sxa-tabs,input,textarea,select,.sxa-serp-ed')) { sw = null; return; }
+      sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    }, { passive: true });
+    out.addEventListener('touchend', function (e) {
+      if (!sw) return; var dx = e.changedTouches[0].clientX - sw.x, dy = e.changedTouches[0].clientY - sw.y, dt = Date.now() - sw.t; sw = null;
+      if (Math.abs(dx) < 80 || Math.abs(dy) > Math.abs(dx) * 0.6 || dt > 600) return;
+      var vis = visGroups(out), cur = vis.map(function (g) { return g[0]; }).indexOf(root.getAttribute('data-tab')), nx = cur + (dx < 0 ? 1 : -1);
+      if (nx < 0 || nx >= vis.length) return;
+      setGroup(root, out, vis[nx][0]); tabTop(root, out);
+    }, { passive: true });
 
     out.addEventListener('click', function (e) {
       var t = e.target.closest('button'); if (!t || !last) return;
@@ -1816,14 +1943,16 @@
       if (t.hasAttribute('data-psi')) { loadPSI(out, last, t.getAttribute('data-psi')); return; }
       if (t.hasAttribute('data-layout')) { setLayout(root, out, t.getAttribute('data-layout')); return; }
       if (t.hasAttribute('data-dark')) { var dkOn = root.classList.toggle('is-dark'); t.setAttribute('aria-pressed', String(dkOn)); try { localStorage.setItem('sxaDark', dkOn ? '1' : ''); } catch (er) {} return; }
-      if (t.hasAttribute('data-go') && root.getAttribute('data-layout') === 'tabs') { setTab(out, t.getAttribute('data-go')); out.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (t.hasAttribute('data-gt')) { setGroup(root, out, t.getAttribute('data-gt')); return; }
+      if (t.hasAttribute('data-gt-go')) { setGroup(root, out, t.getAttribute('data-gt-go')); tabTop(root, out); return; }
+      if (t.hasAttribute('data-jump')) { var js = out.querySelector('[data-sec="' + t.getAttribute('data-jump') + '"]'); if (js) js.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (t.hasAttribute('data-go') && root.getAttribute('data-layout') === 'tabs') { setTab(root, out, t.getAttribute('data-go')); return; }
       if (t.hasAttribute('data-go')) {
         var sec = out.querySelector('[data-sec="' + t.getAttribute('data-go') + '"]');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (t.classList.contains('sxa-tab')) {
-        var f = t.getAttribute('data-f');
-        arr(out.querySelectorAll('.sxa-tab')).forEach(function (b) { b.classList.toggle('is-on', b === t); });
-        arr(out.querySelectorAll('.sxa-item')).forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-sev') !== f; });
+        arr(t.parentNode.querySelectorAll('.sxa-tab')).forEach(function (b) { var on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+        filterChecks(out);
       } else if (t.getAttribute('data-sxa') === 'dl') {
         download('seo-report-' + host + '.txt', reportText(last), 'text/plain');
       } else if (t.getAttribute('data-sxa') === 'json') {

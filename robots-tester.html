@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots.txt tester: is this URL blocked? | SEO Analyzer</title>
+<meta name="description" content="Test whether Googlebot, Bingbot, GPTBot, ClaudeBot and other crawlers may fetch a URL under a robots.txt file. Load a live robots.txt or paste rules.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in wrap"><a class="brand" href="./" aria-label="SEO Analyzer home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><nav aria-label="Site"><ul class="menu"><li><a href="analyze.html">Analyzer</a></li><li><a href="tools.html" aria-current=page>Tools</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li></ul></nav><div class="top-act"><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="btn btn-sm" href="analyze.html">Analyze a page</a></div></div></header>
+<main id="main">
+<div class="page-head wrap"><h1>Robots.txt tester</h1><p>Check whether a crawler may fetch a URL. Load a site’s robots.txt or paste your own, then test any path. Rules are matched the way Google does it: the longest matching rule wins.</p></div>
+<div class="tool-grid wrap">
+<div class="panel">
+<h2>robots.txt</h2>
+<form class="go go-sm" id="rl"><input class="in" id="rs" type="text" inputmode="url" placeholder="example.com" aria-label="Site address" spellcheck="false"><button class="btn btn-ghost" type="submit">Load robots.txt</button></form>
+<p class="hint" id="rm" aria-live="polite"></p>
+<label class="field"><span>Rules <small id="rn"></small></span><textarea class="in mono" id="rt" rows="14" spellcheck="false">User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*?s=
+Disallow: /cart$
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml</textarea></label>
+</div>
+<div class="sticky">
+<div class="panel">
+<h2>Test a URL</h2>
+<label class="field"><span>Path or full URL</span><input class="in" id="rp" type="text" value="/wp-admin/admin-ajax.php" spellcheck="false"></label>
+<label class="field"><span>Crawler</span><select class="in" id="ru">
+<option>Googlebot</option><option>Googlebot-Image</option><option>Bingbot</option><option>GPTBot</option><option>OAI-SearchBot</option><option>ClaudeBot</option><option>PerplexityBot</option><option>Google-Extended</option><option>CCBot</option><option value="*">Any other crawler (*)</option></select></label>
+<div class="verdict" id="rv" aria-live="polite"></div>
+<p class="hint" id="rw"></p>
+</div>
+<div class="panel" style="margin-top:16px"><h2>All crawlers for this path</h2><ul class="mini-list" id="ra"></ul></div>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="foot-in wrap"><div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><p>Free SEO checks for any public web page. No sign-up and no limit on checks.</p><a class="btn btn-ghost btn-sm" href="analyze.html">Analyze a page</a></div><nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="analyze.html">SEO analyzer</a></li><li><a href="serp-preview.html">SERP snippet preview</a></li><li><a href="meta-tags.html">Meta tag generator</a></li><li><a href="schema-generator.html">Schema generator</a></li><li><a href="robots-tester.html">Robots.txt tester</a></li><li><a href="redirect-checker.html">Redirect checker</a></li><li><a href="keyword-density.html">Keyword density</a></li><li><a href="tools.html">All tools</a></li></ul></nav><nav aria-label="Help"><h2>Help</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li></ul></nav><nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/zaheerabas">Zaheer Abbas on GitHub</a></li></ul></nav></div><div class="foot-base wrap"><span>© 2026 SEO Analyzer. Built by Zaheer Abbas.</span><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div></footer>
+<script>
+(function(){
+var cv=document.createElement('canvas'),cx=cv.getContext&&cv.getContext('2d');
+window.pxW=function(t,font){if(!cx)return t.length*(font.indexOf('20px')>-1?9.5:6.8);cx.font=font;return cx.measureText(t).width};
+window.cut=function(t,max,font){if(pxW(t,font)<=max)return t;var lo=0,hi=t.length;while(lo<hi){var m=(lo+hi+1)>>1;if(pxW(t.slice(0,m)+'…',font)<=max)lo=m;else hi=m-1}return t.slice(0,lo).replace(/\s+\S*$/,'')+' …'};
+window.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.copyText=function(btn,text){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){fallback()});else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}};
+})();
+</script>
+<script>
+window.apiFetch=function(u){return fetch("https://seo-analyzer-nine-iota.vercel.app/api/fetch?url="+encodeURIComponent(u)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Request failed ("+r.status+")"));return j})})};
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function parse(txt){var groups=[],cur=null,last='',sitemaps=[];txt.split(/\r?\n/).forEach(function(raw,i){var line=raw.replace(/#.*/,'').trim();if(!line)return;var m=line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);if(!m)return;var k=m[1].toLowerCase(),v=m[2].trim();
+ if(k==='user-agent'){if(!cur||last!=='user-agent'){cur={agents:[],rules:[]};groups.push(cur)}cur.agents.push(v.toLowerCase())}
+ else if(k==='allow'||k==='disallow'){if(!cur){cur={agents:['*'],rules:[]};groups.push(cur)}cur.rules.push({type:k,path:v,line:i+1})}
+ else if(k==='sitemap')sitemaps.push(v);last=k});return{groups:groups,sitemaps:sitemaps}}
+function pick(groups,ua){ua=ua.toLowerCase();var best=null,len=-1;groups.forEach(function(g){g.agents.forEach(function(a){if(a!=='*'&&ua.indexOf(a)===0&&a.length>len){len=a.length;best=a}})});
+ var key=best||'*',rules=[];groups.forEach(function(g){if(g.agents.indexOf(key)>-1)rules=rules.concat(g.rules)});return{agent:best?key:(groups.some(function(g){return g.agents.indexOf('*')>-1})?'*':null),rules:rules}}
+function rx(p){var end=p.slice(-1)==='$';if(end)p=p.slice(0,-1);return new RegExp('^'+p.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+(end?'$':''))}
+function test(rules,path){var hit=null;rules.forEach(function(r){if(r.type==='disallow'&&!r.path)return;var ok;try{ok=rx(r.path).test(path)}catch(e){ok=false}
+ if(ok&&(!hit||r.path.length>hit.path.length||(r.path.length===hit.path.length&&r.type==='allow')))hit=r});return hit}
+function norm(p){p=p.trim();if(!p)return'/';try{if(/^https?:\/\//i.test(p)){var u=new URL(p);return u.pathname+u.search}}catch(e){}return p.charAt(0)==='/'?p:'/'+p}
+function verdict(ua){var P=parse($('rt').value),g=pick(P.groups,ua==='*'?'*':ua),path=norm($('rp').value),h=test(g.rules,path);return{allowed:!h||h.type==='allow',hit:h,agent:g.agent,P:P}}
+function run(){var ua=$('ru').value,v=verdict(ua),P=v.P;
+ $('rn').textContent=P.groups.length+' group'+(P.groups.length===1?'':'s')+', '+P.sitemaps.length+' sitemap'+(P.sitemaps.length===1?'':'s');
+ $('rv').className='verdict '+(v.allowed?'ok':'no');$('rv').innerHTML='<b>'+(v.allowed?'Allowed':'Blocked')+'</b><span>'+esc(norm($('rp').value))+' for '+esc(ua==='*'?'any other crawler':ua)+'</span>';
+ $('rw').textContent=v.hit?'Matched line '+v.hit.line+': '+(v.hit.type==='allow'?'Allow':'Disallow')+': '+v.hit.path+(v.agent?' (in the group for '+v.agent+')':''):(v.agent?'No rule in the group for '+v.agent+' matches this path, so it is allowed.':'No group applies to this crawler, so everything is allowed.');
+ var opts=[].map.call($('ru').options,function(o){return o.value});$('ra').innerHTML=opts.map(function(u){var w=verdict(u);return'<li><span>'+esc(u==='*'?'Any other (*)':u)+'</span><b class="'+(w.allowed?'ok':'no')+'">'+(w.allowed?'Allowed':'Blocked')+'</b></li>'}).join('')}
+['rt','rp','ru'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+$('rl').addEventListener('submit',function(e){e.preventDefault();var s=$('rs').value.trim();if(!s)return;$('rm').className='hint';$('rm').textContent='Loading\u2026';
+ apiFetch(s).then(function(j){if(j.robots&&j.robots.found){$('rt').value=j.robots.content;$('rm').textContent='Loaded robots.txt from '+new URL(j.final_url).origin+'.'}else{$('rm').className='hint warn';$('rm').textContent='No robots.txt found at '+new URL(j.final_url).origin+'. Every crawler is allowed everywhere.';$('rt').value=''}run()})
+ .catch(function(err){$('rm').className='hint fail';$('rm').textContent=err.message})});
+run();
+})();
+</script>
+</body>
+</html>

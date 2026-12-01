@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema markup generator (JSON-LD) | SEO Analyzer</title>
+<meta name="description" content="Generate JSON-LD structured data for an organization, local business, product, article, FAQ page or breadcrumbs, and copy it into your page.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in wrap"><a class="brand" href="./" aria-label="SEO Analyzer home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><nav aria-label="Site"><ul class="menu"><li><a href="analyze.html">Analyzer</a></li><li><a href="tools.html" aria-current=page>Tools</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li></ul></nav><div class="top-act"><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="btn btn-sm" href="analyze.html">Analyze a page</a></div></div></header>
+<main id="main">
+<div class="page-head wrap"><h1>Schema markup generator</h1><p>Build JSON-LD structured data for common page types and paste it into your page. Test the result with Google’s Rich Results Test before you publish.</p></div>
+<div class="tool-grid wrap">
+<form class="panel" id="sf" onsubmit="return false">
+<h2>Details</h2>
+<label class="field"><span>Type</span><select class="in" id="st">
+<option value="Organization">Organization</option><option value="LocalBusiness">Local business</option><option value="Product">Product</option><option value="Article">Article or blog post</option><option value="FAQPage">FAQ page</option><option value="BreadcrumbList">Breadcrumbs</option></select></label>
+<div id="sx"></div>
+</form>
+<div class="sticky">
+<div class="code"><pre id="so"></pre><button class="btn btn-ghost btn-sm" type="button" id="sc">Copy code</button></div>
+<p class="hint">Paste this into the page’s HTML, in the head or the body. Then check it with <a href="https://search.google.com/test/rich-results" rel="noopener" target="_blank">Google’s Rich Results Test</a>. Only describe what is actually visible on the page.</p>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="foot-in wrap"><div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><p>Free SEO checks for any public web page. No sign-up and no limit on checks.</p><a class="btn btn-ghost btn-sm" href="analyze.html">Analyze a page</a></div><nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="analyze.html">SEO analyzer</a></li><li><a href="serp-preview.html">SERP snippet preview</a></li><li><a href="meta-tags.html">Meta tag generator</a></li><li><a href="schema-generator.html">Schema generator</a></li><li><a href="robots-tester.html">Robots.txt tester</a></li><li><a href="redirect-checker.html">Redirect checker</a></li><li><a href="keyword-density.html">Keyword density</a></li><li><a href="tools.html">All tools</a></li></ul></nav><nav aria-label="Help"><h2>Help</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li></ul></nav><nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/zaheerabas">Zaheer Abbas on GitHub</a></li></ul></nav></div><div class="foot-base wrap"><span>© 2026 SEO Analyzer. Built by Zaheer Abbas.</span><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div></footer>
+<script>
+(function(){
+var cv=document.createElement('canvas'),cx=cv.getContext&&cv.getContext('2d');
+window.pxW=function(t,font){if(!cx)return t.length*(font.indexOf('20px')>-1?9.5:6.8);cx.font=font;return cx.measureText(t).width};
+window.cut=function(t,max,font){if(pxW(t,font)<=max)return t;var lo=0,hi=t.length;while(lo<hi){var m=(lo+hi+1)>>1;if(pxW(t.slice(0,m)+'…',font)<=max)lo=m;else hi=m-1}return t.slice(0,lo).replace(/\s+\S*$/,'')+' …'};
+window.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.copyText=function(btn,text){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){fallback()});else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}};
+})();
+</script>
+<script>
+window.apiFetch=function(u){return fetch("https://seo-analyzer-nine-iota.vercel.app/api/fetch?url="+encodeURIComponent(u)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Request failed ("+r.status+")"));return j})})};
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var F={
+ Organization:[['name','Name','Your company'],['url','Website','https://example.com'],['logo','Logo image URL','https://example.com/logo.png'],['description','Description',''],['email','Email',''],['telephone','Phone',''],['sameAs','Social profiles (one per line)','',1]],
+ LocalBusiness:[['name','Business name',''],['url','Website','https://example.com'],['image','Photo URL',''],['telephone','Phone',''],['streetAddress','Street address',''],['addressLocality','City',''],['addressRegion','Region / state',''],['postalCode','Postal code',''],['addressCountry','Country code (e.g. US, PK)',''],['openingHours','Opening hours (one per line, e.g. Mo-Fr 09:00-18:00)','',1],['priceRange','Price range','$$']],
+ Product:[['name','Product name',''],['image','Image URL',''],['description','Description','',1],['sku','SKU',''],['brand','Brand',''],['price','Price','49.00'],['priceCurrency','Currency','USD'],['availability','Availability','InStock',0,['InStock','OutOfStock','PreOrder','BackOrder']],['url','Product page URL','']],
+ Article:[['headline','Headline',''],['image','Image URL',''],['author','Author name',''],['authorUrl','Author page URL',''],['publisher','Publisher name',''],['publisherLogo','Publisher logo URL',''],['datePublished','Date published','',0,'date'],['dateModified','Date modified','',0,'date']],
+ FAQPage:[['faq','Questions and answers','Q: How long does shipping take?\nA: Orders ship within 5 working days.\n\nQ: Do you offer samples?\nA: Yes, we send samples on request.',2]],
+ BreadcrumbList:[['crumbs','Pages in the trail (one per line: Name | URL)','Home | https://example.com/\nProducts | https://example.com/products/\nSurgical scissors | https://example.com/products/scissors/',2]]};
+function form(){var t=$('st').value;$('sx').innerHTML=F[t].map(function(f){var id='f_'+f[0],ph=f[2]||'';
+ if(Array.isArray(f[4]))return'<label class="field"><span>'+f[1]+'</span><select class="in" id="'+id+'">'+f[4].map(function(o){return'<option>'+o+'</option>'}).join('')+'</select></label>';
+ if(f[3])return'<label class="field"><span>'+f[1]+'</span><textarea class="in" id="'+id+'" rows="'+(f[3]===2?8:3)+'"'+(f[3]===2?'':' placeholder="'+esc(ph)+'"')+'>'+(f[3]===2?esc(ph):'')+'</textarea></label>';
+ return'<label class="field"><span>'+f[1]+'</span><input class="in" id="'+id+'" type="'+(f[4]==='date'?'date':'text')+'" placeholder="'+esc(ph)+'"></label>'}).join('');run()}
+function v(k){var e=$('f_'+k);return e?e.value.trim():''}
+function lines(k){return v(k).split(/\n/).map(function(s){return s.trim()}).filter(Boolean)}
+function clean(o){Object.keys(o).forEach(function(k){var x=o[k];if(x&&typeof x==='object'&&!Array.isArray(x)){clean(x);if(Object.keys(x).length<=1&&x['@type'])delete o[k]}else if(x===''||x==null||(Array.isArray(x)&&!x.length))delete o[k]});return o}
+function run(){var t=$('st').value,o={'@context':'https://schema.org','@type':t};
+ if(t==='Organization'){o.name=v('name');o.url=v('url');o.logo=v('logo');o.description=v('description');o.email=v('email');o.telephone=v('telephone');o.sameAs=lines('sameAs')}
+ if(t==='LocalBusiness'){o.name=v('name');o.url=v('url');o.image=v('image');o.telephone=v('telephone');o.priceRange=v('priceRange');o.address={'@type':'PostalAddress',streetAddress:v('streetAddress'),addressLocality:v('addressLocality'),addressRegion:v('addressRegion'),postalCode:v('postalCode'),addressCountry:v('addressCountry')};o.openingHours=lines('openingHours')}
+ if(t==='Product'){o.name=v('name');o.image=v('image');o.description=v('description');o.sku=v('sku');o.brand=v('brand')?{'@type':'Brand',name:v('brand')}:'';o.offers=v('price')?{'@type':'Offer',price:v('price'),priceCurrency:v('priceCurrency'),availability:'https://schema.org/'+v('availability'),url:v('url')}:''}
+ if(t==='Article'){o.headline=v('headline');o.image=v('image');o.author=v('author')?{'@type':'Person',name:v('author'),url:v('authorUrl')}:'';o.publisher=v('publisher')?{'@type':'Organization',name:v('publisher'),logo:v('publisherLogo')?{'@type':'ImageObject',url:v('publisherLogo')}:''}:'';o.datePublished=v('datePublished');o.dateModified=v('dateModified')}
+ if(t==='FAQPage'){o.mainEntity=v('faq').split(/\n\s*\n/).map(function(b){var q=(b.match(/^\s*Q:\s*(.+)$/mi)||[])[1],a=(b.match(/^\s*A:\s*([\s\S]+)$/mi)||[])[1];return q&&a?{'@type':'Question',name:q.trim(),acceptedAnswer:{'@type':'Answer',text:a.trim().replace(/\s*\n\s*/g,' ')}}:null}).filter(Boolean)}
+ if(t==='BreadcrumbList'){o.itemListElement=lines('crumbs').map(function(l,i){var p=l.split('|');return{'@type':'ListItem',position:i+1,name:(p[0]||'').trim(),item:(p[1]||'').trim()}})}
+ clean(o);$('so').textContent='<script type="application/ld+json">\n'+JSON.stringify(o,null,2).replace(/<\//g,'<\\/')+'\n</'+'script>'}
+$('st').addEventListener('change',form);$('sf').addEventListener('input',run);$('sf').addEventListener('change',function(e){if(e.target.id!=='st')run()});
+$('sc').addEventListener('click',function(){copyText(this,$('so').textContent)});form();
+})();
+</script>
+</body>
+</html>

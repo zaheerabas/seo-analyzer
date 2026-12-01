@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword density checker and word counter | SEO Analyzer</title>
+<meta name="description" content="Count words, sentences and reading time, and see keyword density for single words and 2- and 3-word phrases. Paste text or load a page.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in wrap"><a class="brand" href="./" aria-label="SEO Analyzer home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><nav aria-label="Site"><ul class="menu"><li><a href="analyze.html">Analyzer</a></li><li><a href="tools.html" aria-current=page>Tools</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li></ul></nav><div class="top-act"><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="btn btn-sm" href="analyze.html">Analyze a page</a></div></div></header>
+<main id="main">
+<div class="page-head wrap"><h1>Keyword density checker</h1><p>Paste text or load a page to count words and see which words and phrases it uses most. Add a focus keyword to see how often it appears.</p></div>
+<div class="tool-grid wrap">
+<div class="panel">
+<h2>Text</h2>
+<form class="go go-sm" id="kl"><input class="in" id="ks" type="text" inputmode="url" placeholder="Load text from a page: example.com/post" aria-label="Page address" spellcheck="false"><button class="btn btn-ghost" type="submit">Load page</button></form>
+<p class="hint" id="km" aria-live="polite"></p>
+<label class="field"><span>Content <small id="kc"></small></span><textarea class="in" id="kt" rows="14" placeholder="Paste your article or page copy here."></textarea></label>
+<label class="field"><span>Focus keyword (optional)</span><input class="in" id="kk" type="text" placeholder="surgical scissors"></label>
+</div>
+<div class="sticky">
+<div class="stat-row" id="kx"></div>
+<div class="panel" id="kfp" hidden><h2>Focus keyword</h2><p id="kf"></p></div>
+<div class="panel" style="margin-top:16px"><div class="seg" role="tablist" id="kg"><button type="button" role="tab" aria-selected="true" data-n="1">Words</button><button type="button" role="tab" aria-selected="false" data-n="2">2-word phrases</button><button type="button" role="tab" aria-selected="false" data-n="3">3-word phrases</button></div>
+<table class="kv dens" id="kd"></table><p class="hint">Common words such as “the” and “and” are left out of the single-word list.</p></div>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="foot-in wrap"><div class="foot-brand"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span><span>SEO Analyzer</span></a><p>Free SEO checks for any public web page. No sign-up and no limit on checks.</p><a class="btn btn-ghost btn-sm" href="analyze.html">Analyze a page</a></div><nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="analyze.html">SEO analyzer</a></li><li><a href="serp-preview.html">SERP snippet preview</a></li><li><a href="meta-tags.html">Meta tag generator</a></li><li><a href="schema-generator.html">Schema generator</a></li><li><a href="robots-tester.html">Robots.txt tester</a></li><li><a href="redirect-checker.html">Redirect checker</a></li><li><a href="keyword-density.html">Keyword density</a></li><li><a href="tools.html">All tools</a></li></ul></nav><nav aria-label="Help"><h2>Help</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li></ul></nav><nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/zaheerabas">Zaheer Abbas on GitHub</a></li></ul></nav></div><div class="foot-base wrap"><span>© 2026 SEO Analyzer. Built by Zaheer Abbas.</span><a class="icon-link" href="https://github.com/zaheerabas/seo-analyzer" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></div></footer>
+<script>
+(function(){
+var cv=document.createElement('canvas'),cx=cv.getContext&&cv.getContext('2d');
+window.pxW=function(t,font){if(!cx)return t.length*(font.indexOf('20px')>-1?9.5:6.8);cx.font=font;return cx.measureText(t).width};
+window.cut=function(t,max,font){if(pxW(t,font)<=max)return t;var lo=0,hi=t.length;while(lo<hi){var m=(lo+hi+1)>>1;if(pxW(t.slice(0,m)+'…',font)<=max)lo=m;else hi=m-1}return t.slice(0,lo).replace(/\s+\S*$/,'')+' …'};
+window.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.copyText=function(btn,text){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){fallback()});else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}};
+})();
+</script>
+<script>
+window.apiFetch=function(u){return fetch("https://seo-analyzer-nine-iota.vercel.app/api/fetch?url="+encodeURIComponent(u)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||("Request failed ("+r.status+")"));return j})})};
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},N=1;
+var STOP=('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with you your yours yourself yourselves also may one two get got us via per it\u2019s don\u2019t can\u2019t').split(' ');
+function words(t){return(t.toLowerCase().match(/[a-z0-9\u00c0-\u024f]+(?:['\u2019][a-z]+)?/g)||[])}
+function syl(w){w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');var m=w.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1)}
+function grams(ws,n){var c={};for(var i=0;i+n<=ws.length;i++){var g=ws.slice(i,i+n);if(n===1&&(STOP.indexOf(g[0])>-1||g[0].length<3||/^\d+$/.test(g[0])))continue;if(n>1&&(STOP.indexOf(g[0])>-1||STOP.indexOf(g[n-1])>-1))continue;var k=g.join(' ');c[k]=(c[k]||0)+1}
+ return Object.keys(c).map(function(k){return[k,c[k]]}).filter(function(x){return n===1||x[1]>1}).sort(function(a,b){return b[1]-a[1]}).slice(0,20)}
+function run(){var t=$('kt').value,ws=words(t),n=ws.length,sent=Math.max(1,(t.match(/[.!?]+(\s|$)/g)||[]).length),sy=ws.reduce(function(a,w){return a+syl(w)},0);
+ var fre=n?Math.round(206.835-1.015*(n/sent)-84.6*(sy/n)):0,rt=Math.max(1,Math.round(n/230));
+ $('kc').textContent=t.length+' characters';
+ $('kx').innerHTML=[['Words',n],['Sentences',n?sent:0],['Reading time',n?rt+' min':'\u2014'],['Reading ease',n?fre+' / 100':'\u2014']].map(function(x){return'<div class="stat"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
+ var k=$('kk').value.trim().toLowerCase();if(k&&n){var kw=words(k),cnt=0;for(var i=0;i+kw.length<=n;i++)if(ws.slice(i,i+kw.length).join(' ')===kw.join(' '))cnt++;var d=cnt*kw.length/n*100;
+  $('kfp').hidden=false;$('kf').innerHTML='<b>'+esc(k)+'</b> appears <b>'+cnt+'</b> time'+(cnt===1?'':'s')+', a density of <b>'+d.toFixed(2)+'%</b>. '+(cnt===0?'It doesn\u2019t appear at all. Use it in the title, the first paragraph and at least one subheading.':d>3?'That is high. Text that repeats a phrase this often can read as keyword stuffing; use synonyms instead.':d<0.5?'That is low for a focus keyword. Mention it naturally a few more times.':'That is a natural level.')}
+ else $('kfp').hidden=true;
+ var g=grams(ws,N);$('kd').innerHTML=g.length?'<tr><th>'+(N===1?'Word':'Phrase')+'</th><th class="num">Count</th><th class="num">Density</th></tr>'+g.map(function(x){return'<tr><td>'+esc(x[0])+'</td><td class="num">'+x[1]+'</td><td class="num">'+(x[1]*N/n*100).toFixed(2)+'%</td></tr>'}).join(''):'<tr><td>'+(n?'No repeated phrases yet.':'Paste some text to see the counts.')+'</td></tr>'}
+$('kt').addEventListener('input',run);$('kk').addEventListener('input',run);
+[].forEach.call($('kg').querySelectorAll('button'),function(b){b.addEventListener('click',function(){[].forEach.call($('kg').querySelectorAll('button'),function(x){x.setAttribute('aria-selected',x===b)});N=+b.getAttribute('data-n');run()})});
+$('kl').addEventListener('submit',function(e){e.preventDefault();var s=$('ks').value.trim();if(!s)return;$('km').className='hint';$('km').textContent='Loading\u2026';
+ apiFetch(s).then(function(j){var d=new DOMParser().parseFromString(j.html||'','text/html');[].forEach.call(d.querySelectorAll('script,style,noscript,svg,nav,header,footer,form,iframe'),function(x){x.remove()});
+  var root=d.querySelector('main,article,[role=main]')||d.body,txt=(root?root.innerText||root.textContent:'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim();
+  $('kt').value=txt;$('km').textContent='Loaded the main text of '+j.final_url+' (menus, header and footer left out).';run()})
+ .catch(function(err){$('km').className='hint fail';$('km').textContent=err.message})});
+run();
+})();
+</script>
+</body>
+</html>

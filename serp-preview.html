@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERP snippet preview with pixel widths | SEO Analyzer</title>
+<meta name="description" content="Preview a Google search result for your title and meta description on desktop and mobile, measured in pixels.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="analyze.html">Analyzer</a></li><li><a href="tools.html" aria-current=page>Tools</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li></ul></nav><a class="btn btn-sm" href="analyze.html">Analyze a page</a></div></header>
+<main id="main">
+<div class="page-head wrap"><h1>SERP snippet preview</h1><p>See how your title and description will look in Google results. Google cuts titles at about 600 pixels on desktop, so the meters measure pixels, not characters.</p></div>
+<div class="tool-grid wrap">
+<form class="panel" id="sf" onsubmit="return false">
+<h2>Your page</h2>
+<label class="field"><span>Page address <small id="un"></small></span><input class="in" id="su" type="text" inputmode="url" value="https://example.com/blog/seo-checklist" spellcheck="false"></label>
+<label class="field"><span>Title <small id="tn"></small></span><input class="in" id="st" type="text" value="SEO checklist: 25 fixes to make before you publish"><div class="meter" id="tm"><i></i></div><p class="hint" id="th"></p></label>
+<label class="field"><span>Meta description <small id="dn"></small></span><textarea class="in" id="sd" rows="4">A practical checklist for titles, headings, links, images and page speed, with what to check and how to fix each item before a page goes live.</textarea><div class="meter" id="dm"><i></i></div><p class="hint" id="dh"></p></label>
+<div class="code"><pre id="sc"></pre><button class="btn btn-ghost btn-sm" type="button" id="scb">Copy HTML</button></div>
+</form>
+<div class="sticky">
+<div class="serp" id="pd"><small>Desktop</small><div class="u"></div><div class="t"></div><div class="d"></div></div>
+<div class="serp mob" id="pm"><small>Mobile</small><div class="u"></div><div class="t"></div><div class="d"></div></div>
+<p class="hint">Google sometimes rewrites titles and descriptions. A snippet that fits the limits is more likely to be shown as written.</p>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="foot-in wrap"><div><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><p>Free SEO checks for any public web page. No sign-up, no limits.</p></div><div><h2>Tools</h2><ul><li><a href="analyze.html">SEO analyzer</a></li><li><a href="serp-preview.html">SERP snippet preview</a></li><li><a href="meta-tags.html">Meta tag generator</a></li><li><a href="tools.html">All tools</a></li></ul></div><div><h2>About</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li></ul></div></div><div class="foot-base wrap">Built by <a href="https://github.com/zaheerabas">Zaheer Abbas</a>.</div></footer>
+<script>
+(function(){
+var cv=document.createElement('canvas'),cx=cv.getContext&&cv.getContext('2d');
+window.pxW=function(t,font){if(!cx)return t.length*(font.indexOf('20px')>-1?9.5:6.8);cx.font=font;return cx.measureText(t).width};
+window.cut=function(t,max,font){if(pxW(t,font)<=max)return t;var lo=0,hi=t.length;while(lo<hi){var m=(lo+hi+1)>>1;if(pxW(t.slice(0,m)+'…',font)<=max)lo=m;else hi=m-1}return t.slice(0,lo).replace(/\s+\S*$/,'')+' …'};
+window.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+window.copyText=function(btn,text){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){fallback()});else fallback();
+ function fallback(){var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}};
+})();
+</script>
+<script>
+(function(){
+var TF='20px Arial',DF='14px Arial',TMAX=600,DMAX=920,MDMAX=680,$=function(i){return document.getElementById(i)};
+function crumbs(u){try{var x=new URL(/^https?:\/\//.test(u)?u:'https://'+u);var p=x.pathname.split('/').filter(Boolean);return x.hostname.replace(/^www\./,'')+(p.length?' › '+p.join(' › '):'')}catch(e){return u}}
+function meter(id,hid,w,max,minOk,label){var m=$(id),h=$(hid),pct=Math.min(100,w/max*100),cls='',msg;
+ if(w===0){cls='fail';msg='Empty. Google will make up its own '+label+'.'}
+ else if(w>max){cls='fail';msg='About '+Math.round(w-max)+' px too long. The end will be cut off.'}
+ else if(w<minOk){cls='warn';msg='Short. There is room for about '+Math.round(max-w)+' px more.'}
+ else msg='Fits. '+Math.round(max-w)+' px to spare.';
+ m.className='meter'+(cls?' '+cls:'');m.firstChild.style.width=pct+'%';h.className='hint'+(cls?' '+cls:'');h.textContent=msg}
+function run(){var u=$('su').value.trim(),t=$('st').value.trim(),d=$('sd').value.trim().replace(/\s+/g,' ');
+ var tw=Math.round(pxW(t,TF)),dw=Math.round(pxW(d,DF));
+ $('tn').textContent=t.length+' chars, '+tw+' px of '+TMAX;$('dn').textContent=d.length+' chars, '+dw+' px of '+DMAX;$('un').textContent='';
+ meter('tm','th',tw,TMAX,TMAX*0.55,'title');meter('dm','dh',dw,DMAX,DMAX*0.5,'description');
+ [['pd',TMAX,DMAX],['pm',TMAX*0.88,MDMAX]].forEach(function(a){var b=$(a[0]);b.querySelector('.u').textContent=crumbs(u);
+  b.querySelector('.t').textContent=t?cut(t,a[1],TF):'(no title)';b.querySelector('.d').textContent=d?cut(d,a[2],DF):''});
+ $('sc').textContent='<title>'+esc(t)+'</title>\n<meta name="description" content="'+esc(d)+'">'}
+['su','st','sd'].forEach(function(i){$(i).addEventListener('input',run)});
+$('scb').addEventListener('click',function(){copyText(this,$('sc').textContent)});run();
+})();
+</script>
+</body>
+</html>

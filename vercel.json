@@ -11,6 +11,9 @@
     },
     "api/psi.js": {
       "maxDuration": 60
+    },
+    "api/deep.js": {
+      "maxDuration": 60
     }
   }
 }

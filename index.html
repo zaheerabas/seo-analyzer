@@ -78,6 +78,8 @@
 .sxa .sxa-url a:hover{color:var(--sxa-acc)}
 .sxa .sxa-stats{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--sxa-muted);margin:0 0 14px}
 .sxa .sxa-stats b{color:var(--sxa-ink);font-weight:650;font-variant-numeric:tabular-nums}
+.sxa .sxa-pill{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--sxa-soft);margin-left:6px}
+.sxa code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
 .sxa .sxa-tally{margin:0 0 14px;font-size:14.5px;color:var(--sxa-ink)}
 .sxa .sxa-tally b{font-weight:700;font-variant-numeric:tabular-nums}
 .sxa .sxa-tally .f{color:var(--sxa-fail)}.sxa .sxa-tally .w{color:var(--sxa-warn)}.sxa .sxa-tally .p{color:var(--sxa-pass)}
@@ -1208,7 +1210,7 @@
   var TGROUPS = [
     ['overview', 'Overview', ['glance', 'scores', 'fix', 'focus'], []],
     ['onpage', 'On-page', ['serp', 'meta', 'content', 'headings', 'place', 'links', 'images', 'social', 'contact', 'schema'], ['Meta', 'Content', 'Links', 'Images', 'Social', 'Structured data', 'Focus keyword']],
-    ['technical', 'Technical', ['perf', 'security', 'a11y', 'crawl', 'tech'], ['Technical', 'Security', 'Crawling', 'Mobile', 'Performance', 'Accessibility']],
+    ['technical', 'Technical', ['perf', 'weight', 'hosting', 'security', 'a11y', 'crawl', 'tech'], ['Technical', 'Security', 'Crawling', 'Mobile', 'Performance', 'Accessibility']],
     ['site', 'Site & speed', ['sitecrawl', 'speed', 'traffic'], []],
     ['ai', 'AI search', ['ai'], ['AI search']],
     ['compare', 'Compare', ['compare'], []],
@@ -1286,7 +1288,7 @@
       '<div class="sxa-actions"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="dl">Download report</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="json">Download JSON</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="csv">Download CSV</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="share">Copy share link</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="copy">Copy issues</button><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="print">Print / PDF</button></div>' +
       '</div></div></section>';
 
-    var nav = [['glance', 'Overview'], ['scores', 'Scores'], ['fix', 'Fix first']].concat(R.focus ? [['focus', 'Focus keyword']] : []).concat([['ai', 'AI search'], ['compare', 'Compare'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']]);
+    var nav = [['glance', 'Overview'], ['scores', 'Scores'], ['fix', 'Fix first']].concat(R.focus ? [['focus', 'Focus keyword']] : []).concat([['ai', 'AI search'], ['compare', 'Compare'], ['sitecrawl', 'Site crawl'], ['speed', 'PageSpeed'], ['traffic', 'Traffic'], ['adsense', 'AdSense'], ['serp', 'Preview'], ['checks', 'All checks'], ['meta', 'Meta'], ['content', 'Content'], ['links', 'Links'], ['images', 'Images'], ['social', 'Social'], ['schema', 'Schema'], ['perf', 'Performance'], ['weight', 'Page weight'], ['hosting', 'Hosting & DNS'], ['security', 'Security'], ['a11y', 'Accessibility'], ['crawl', 'Crawling'], ['tech', 'Technology']]);
     h += '<nav class="sxa-nav" aria-label="Report sections">' + nav.map(function (n) { return '<button type="button" data-go="' + n[0] + '">' + n[1] + '</button>'; }).join('') +
       '<div class="sxa-gtabs" role="tablist" aria-label="Report tabs">' + TGROUPS.filter(function (g) { return g[2].some(function (s) { return s !== 'focus' || R.focus; }); }).map(function (g) { return '<button type="button" role="tab" id="sxa-t-' + g[0] + '" data-gt="' + g[0] + '" aria-selected="false" tabindex="-1">' + esc(g[1]) + tabBadge(R, g) + '</button>'; }).join('') + '</div>' +
       '<span class="sxa-view" role="group" aria-label="Layout"><button type="button" data-layout="report" aria-pressed="true">Report</button><button type="button" data-layout="dash" aria-pressed="false">Dashboard</button><button type="button" data-layout="tabs" aria-pressed="false">Tabs</button><i></i><button type="button" data-dark aria-pressed="false" title="Dark mode">Dark mode</button></span></nav><div class="sxa-subtabs" role="group" aria-label="Jump to a section in this tab"></div>';
@@ -1438,6 +1440,8 @@
       (sc.micro.length ? '<p class="sxa-p">Microdata: ' + esc(Array.from(new Set(sc.micro)).join(', ')) + '</p>' : ''));
 
     var rs = R.res, tp = Object.keys(rs.thirdParty).sort(function (a, b) { return rs.thirdParty[b] - rs.thirdParty[a]; });
+    h += card('weight', 'Page weight and files', '<div class="sxa-deep-weight"><p class="sxa-p"><span class="sxa-spin"></span>Downloading the page\'s scripts, stylesheets, fonts and images to measure them…</p></div>');
+    h += card('hosting', 'Hosting, DNS and SSL', '<div class="sxa-deep-host"><p class="sxa-p"><span class="sxa-spin"></span>Looking up DNS, the SSL certificate, redirects and the server location…</p></div>');
     h += '<div class="sxa-grid2">' + card('perf', 'Performance', '<div class="sxa-kpis">' +
       kpi(d.time_ms != null ? d.time_ms + ' ms' : '—', 'Response') + kpi(d.ttfb_ms != null ? d.ttfb_ms + ' ms' : '—', 'TTFB') + kpi(bytes(d.size), 'HTML') + kpi(rs.dom, 'DOM elements') + kpi(rs.depth, 'DOM depth') + kpi('~' + rs.requests, 'Requests') + '</div>' +
       '<div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
@@ -1644,6 +1648,120 @@
     h += '<div class="sxa-actions" style="margin-top:12px"><button type="button" class="sxa-btn sxa-btn--ghost" data-sxa="crawlcsv">Download crawl CSV</button></div>';
     return h;
   }
+  /* ---------- hosting, DNS, SSL and page weight (api/deep.js) ---------- */
+  var SEV_ICON = { pass: '✓', warn: '!', fail: '✕', info: 'i' };
+  function findList(list) {
+    var order = { fail: 0, warn: 1, info: 2, pass: 3 };
+    return '<ul class="sxa-list">' + list.slice().sort(function (a, b) { return order[a[0]] - order[b[0]]; }).map(function (f) {
+      return '<li class="sxa-item is-' + f[0] + '"><span class="sxa-ico" aria-hidden="true">' + SEV_ICON[f[0]] + '</span><div><div class="sxa-it">' + esc(f[1]) + '</div>' + (f[2] ? '<div class="sxa-id">' + esc(f[2]) + '</div>' : '') + '</div><span class="sxa-cat">' + esc(f[3] || '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function deepFindings(d) {
+    var f = [], t = d.tls || {}, rd = d.redirects || {}, n = d.dns || {};
+    if (t.error && t.valid == null) f.push(['fail', 'Could not open an HTTPS connection', t.error, 'SSL']);
+    else if (!t.valid) f.push(['fail', 'SSL certificate is not trusted', t.error || 'Browsers will show a security warning.', 'SSL']);
+    else if (t.daysLeft < 14) f.push(['fail', 'SSL certificate expires in ' + t.daysLeft + ' days', 'Renew it now or check that auto-renewal works.', 'SSL']);
+    else if (t.daysLeft < 30) f.push(['warn', 'SSL certificate expires in ' + t.daysLeft + ' days', 'Auto-renewal usually runs about 30 days before expiry; confirm it is set up.', 'SSL']);
+    else f.push(['pass', 'SSL certificate is valid for ' + t.daysLeft + ' more days', 'Issued by ' + (t.issuer || 'unknown') + '.', 'SSL']);
+    if (t.protocol && /TLSv1(\.0|\.1)?$/.test(t.protocol)) f.push(['fail', 'Server negotiates ' + t.protocol, 'TLS 1.0 and 1.1 are retired; enable TLS 1.2 and 1.3.', 'SSL']);
+    else if (t.protocol) f.push(['pass', 'Connection uses ' + t.protocol, t.cipher || '', 'SSL']);
+    if (t.alpn) f.push(t.alpn === 'h2' ? ['pass', 'HTTP/2 is enabled', 'Files load in parallel over one connection.', 'Server'] : ['warn', 'HTTP/2 is not enabled', 'The server only offered ' + t.alpn + '. Most hosts can switch HTTP/2 on in the control panel or CDN.', 'Server']);
+    if (rd.list) {
+      if (!rd.httpsForced) f.push(['fail', 'The http:// address does not redirect to https://', 'Visitors and Google can reach an unencrypted copy of the site.', 'Redirects']);
+      if (!rd.oneVersion && rd.finals && rd.finals.length > 1) f.push(['warn', 'www and non-www open different addresses', rd.finals.join(' and ') + '. Redirect one to the other so Google sees a single site.', 'Redirects']);
+      else if (rd.oneVersion) f.push(['pass', 'All versions of the address end up at ' + rd.finals[0], 'http, https, www and non-www are consolidated.', 'Redirects']);
+      if (rd.temporary) f.push(['warn', 'Some redirects are temporary (302/307)', 'Use 301 redirects for permanent moves so ranking signals are passed on.', 'Redirects']);
+    }
+    if (d.soft404) {
+      if (d.soft404.status === 200) f.push(['warn', 'Missing pages return status 200 (soft 404)', 'A made-up URL loaded normally. Google may index empty pages; the server should answer 404.', 'Crawling']);
+      else if (d.soft404.status === 404 || d.soft404.status === 410) f.push(['pass', 'Missing pages return ' + d.soft404.status, 'Search engines can tell when a page does not exist.', 'Crawling']);
+    }
+    if (n.mx && n.mx.length) {
+      if (!n.spf) f.push(['warn', 'No SPF record', 'Without SPF, mail from this domain is more likely to land in spam, and others can spoof it.', 'Email']);
+      else if (/\+all/.test(n.spf)) f.push(['fail', 'SPF record allows any server (+all)', n.spf, 'Email']);
+      else f.push(['pass', 'SPF record found (' + n.spfStrict + ')', n.spf, 'Email']);
+      if (!n.dmarc) f.push(['warn', 'No DMARC record', 'Add a TXT record at _dmarc.' + n.apex + ', for example v=DMARC1; p=quarantine; rua=mailto:you@' + n.apex, 'Email']);
+      else if (n.dmarcPolicy === 'none') f.push(['info', 'DMARC is set to monitor only (p=none)', n.dmarc, 'Email']);
+      else f.push(['pass', 'DMARC policy: ' + n.dmarcPolicy, n.dmarc, 'Email']);
+    } else if (n.ns && n.ns.length) f.push(['info', 'No MX records', 'This domain cannot receive email.', 'Email']);
+    if (n.aaaa && !n.aaaa.length) f.push(['info', 'No IPv6 address', 'Not a ranking factor; some mobile networks prefer IPv6.', 'Server']);
+    if (n.ns && n.ns.length && !(n.caa || []).length) f.push(['info', 'No CAA record', 'A CAA record limits which authorities may issue SSL certificates for the domain.', 'SSL']);
+    if (d.files) {
+      if (d.files.favicon && (d.files.favicon.error || d.files.favicon.status >= 400)) f.push(['warn', '/favicon.ico is missing', 'Browsers and Google request it; add one or declare an icon in the page head.', 'Files']);
+      if (d.files.securityTxt && d.files.securityTxt.status !== 200) f.push(['info', 'No security.txt', 'Optional. /.well-known/security.txt tells researchers how to report problems.', 'Files']);
+    }
+    if (d.green) f.push(d.green.green ? ['pass', 'Hosted on renewable energy', 'Green Web Foundation lists ' + (d.green.hostedBy || 'the host') + '.', 'Server'] : ['info', 'Host not listed as green', 'Green Web Foundation has no renewable-energy record for this host.', 'Server']);
+    return f;
+  }
+  function weightFindings(w) {
+    var f = [];
+    (w.broken || []).forEach(function (b) { f.push(['fail', 'Broken ' + b.kind + ' file (' + b.status + ')', b.url, 'Files']); });
+    if ((w.failed || []).length) f.push(['info', w.failed.length + ' file(s) could not be fetched', w.failed.slice(0, 3).map(function (x) { return x.url; }).join(' · '), 'Files']);
+    if (w.total > 3 * 1048576) f.push(['fail', 'Page is heavy: ' + bytes(w.total), 'Aim for under 2 MB. Start with the largest files below.', 'Weight']);
+    else if (w.total > 1.6 * 1048576) f.push(['warn', 'Page weighs ' + bytes(w.total), 'Under 1.6 MB keeps mobile loads quick.', 'Weight']);
+    else f.push(['pass', 'Page weighs ' + bytes(w.total), 'Measured over the HTML and ' + w.checked + ' files.', 'Weight']);
+    if (w.byKind.script.transfer > 500 * 1024) f.push(['warn', 'JavaScript totals ' + bytes(w.byKind.script.transfer), w.byKind.script.count + ' script files. Remove unused plugins or delay non-essential scripts.', 'Weight']);
+    (w.bigImages || []).slice(0, 6).forEach(function (b) { f.push(['warn', 'Large image: ' + bytes(b.transfer), b.url, 'Images']); });
+    if ((w.uncompressed || []).length) f.push(['warn', w.uncompressed.length + ' script/CSS file(s) sent without compression', w.uncompressed.slice(0, 3).map(function (x) { return x.url; }).join(' · '), 'Server']);
+    if ((w.shortCache || []).length > 3) f.push(['warn', w.shortCache.length + ' of your own files have short or no browser caching', 'Static files can be cached for 30 days or more, e.g. Cache-Control: max-age=2592000.', 'Server']);
+    var img = w.imageTypes || {}, legacy = (img.jpeg || 0) + (img.png || 0), modern = (img.webp || 0) + (img.avif || 0);
+    if (legacy && legacy > modern) f.push(['info', legacy + ' JPEG/PNG images vs ' + modern + ' WebP/AVIF', 'WebP is usually 25–35% smaller at the same quality.', 'Images']);
+    if (w.thirdParty.transfer > w.total * 0.4) f.push(['info', 'Third-party files are ' + Math.round(w.thirdParty.transfer / w.total * 100) + '% of the weight', 'Mostly from ' + w.thirdParty.hosts.slice(0, 3).map(function (h) { return h[0]; }).join(', ') + '.', 'Weight']);
+    return f;
+  }
+  function hostHTML(d) {
+    var n = d.dns, t = d.tls || {}, ho = d.hosting || {}, rd = d.redirects || {};
+    var loc = [ho.city, ho.country].filter(Boolean).join(', ');
+    var h = '<div class="sxa-kpis">' + kpi(esc(loc || '—'), 'Server location') + kpi(esc(ho.org || '—'), 'Network / host') + kpi(esc(n.dnsProvider || (n.ns[0] || '—')), 'DNS provider') + kpi(esc(n.mailProvider || (n.mx.length ? 'Custom' : 'None')), 'Email provider') +
+      kpi(t.daysLeft != null ? '<span style="color:' + (t.daysLeft < 14 || !t.valid ? 'var(--sxa-fail)' : t.daysLeft < 30 ? 'var(--sxa-warn)' : 'var(--sxa-pass)') + '">' + t.daysLeft + ' days</span>' : '—', 'SSL expires in') + kpi(t.alpn === 'h2' ? 'HTTP/2' : esc(t.alpn || '—'), 'Protocol') + '</div>';
+    h += findList(deepFindings(d));
+    var row2 = function (k, v) { return '<tr><th>' + k + '</th><td>' + v + '</td></tr>'; };
+    h += '<div class="sxa-grid2" style="margin-top:14px"><div><div class="sxa-h4">DNS</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
+      row2('IPv4', esc(n.a.join(', ') || '—')) + row2('IPv6', esc(n.aaaa.join(', ') || 'None')) + (n.cname.length ? row2('CNAME', esc(n.cname.join(', '))) : '') +
+      row2('Nameservers', esc(n.ns.join(', ') || '—')) + row2('Mail (MX)', n.mx.length ? n.mx.map(function (m) { return esc(m.host) + ' <span class="sxa-len">' + m.priority + '</span>'; }).join('<br>') : 'None') +
+      row2('SPF', n.spf ? '<code>' + esc(n.spf) + '</code>' : '<span class="sxa-empty">Missing</span>') + row2('DMARC', n.dmarc ? '<code>' + esc(n.dmarc) + '</code>' : '<span class="sxa-empty">Missing</span>') +
+      row2('CAA', esc((n.caa || []).join(', ') || 'None')) + row2('Verified with', esc((n.verifications || []).join(', ') || 'None found')) + '</tbody></table></div></div>' +
+      '<div><div class="sxa-h4">SSL certificate</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' +
+      (t.error && t.valid == null ? row2('Error', esc(t.error)) : row2('Trusted', t.valid ? '<span class="sxa-yes">Yes</span>' : '<span class="sxa-no">No</span>' + (t.error ? ' <span class="sxa-len">' + esc(t.error) + '</span>' : '')) + row2('Issuer', esc((t.issuer || '—') + (t.issuerCN && t.issuerCN !== t.issuer ? ' (' + t.issuerCN + ')' : ''))) +
+        row2('Valid', esc((t.validFrom || '').slice(0, 10) + ' to ' + (t.validTo || '').slice(0, 10))) + row2('Covers', esc(t.san.join(', ')) + (t.sanCount > t.san.length ? ' <span class="sxa-len">+' + (t.sanCount - t.san.length) + ' more</span>' : '')) +
+        row2('Protocol', esc((t.protocol || '—') + (t.cipher ? ', ' + t.cipher : ''))) + row2('Key', t.keyBits ? t.keyBits + '-bit' : '—')) +
+      '</tbody></table></div>' +
+      '<div class="sxa-h4">Server</div><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + row2('Location', esc(loc || '—')) + row2('Network', esc((ho.org || '—') + (ho.asn ? ' (' + ho.asn + ')' : ''))) + row2('Green hosting', d.green ? (d.green.green ? '<span class="sxa-yes">Yes</span>' + (d.green.hostedBy ? ', ' + esc(d.green.hostedBy) : '') : 'Not listed') : '—') + '</tbody></table></div></div></div>';
+    if (rd.list) h += '<div class="sxa-h4">How each version of the address resolves</div><div class="sxa-scroll"><table class="sxa-tbl"><thead><tr><th>Typed address</th><th>Ends at</th><th>Redirects</th></tr></thead><tbody>' + rd.list.map(function (v) {
+      return '<tr><td>' + esc(v.start) + '</td><td>' + (v.error ? '<span class="sxa-len">' + esc(v.error) + '</span>' : esc(v.final) + ' <span class="sxa-len">' + v.status + '</span>') + '</td><td>' + (v.hops && v.hops.length ? v.hops.join(' → ') : v.error ? '' : 'none') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+    h += '<p class="sxa-p">DNS from the server\'s resolver; location from ipwho.is; green-hosting status from the Green Web Foundation. Checked in ' + (d.ms / 1000).toFixed(1) + ' s.</p>';
+    return h;
+  }
+  function weightHTML(w) {
+    if (w.error) return '<p class="sxa-p">Could not measure the page files: ' + esc(w.error) + '</p>';
+    var K = [['script', 'JavaScript', 'var(--sxa-c1)'], ['css', 'CSS', 'var(--sxa-c2)'], ['image', 'Images', 'var(--sxa-c3)'], ['font', 'Fonts', 'var(--sxa-c4)'], ['other', 'Other', 'var(--sxa-info)']];
+    var h = '<div class="sxa-kpis">' + kpi(bytes(w.total), 'Total download') + kpi(w.checked + (w.skipped ? '<small class="sxa-of">+' + w.skipped + '</small>' : ''), 'Files measured') +
+      K.slice(0, 4).map(function (k) { return kpi(bytes(w.byKind[k[0]].transfer), k[1] + ' (' + w.byKind[k[0]].count + ')'); }).join('') + kpi(w.total ? Math.round(w.thirdParty.transfer / w.total * 100) + '%' : '—', 'Third-party share') + '</div>';
+    h += '<div class="sxa-h4">Where the bytes go</div>' + stack([{ label: 'HTML', value: Math.round((w.total - K.reduce(function (a, k) { return a + w.byKind[k[0]].transfer; }, 0)) / 1024), color: 'var(--sxa-ink)' }].concat(K.map(function (k) { return { label: k[1], value: Math.round(w.byKind[k[0]].transfer / 1024), color: k[2] }; }))).replace(/<b>(\d+)<\/b>/g, '<b>$1 KB</b>');
+    h += findList(weightFindings(w));
+    if (w.largest.length) h += '<div class="sxa-h4">Largest files</div>' + hbars(w.largest.map(function (x) { var p = x.url.split('?')[0].split('/').pop() || x.url; if (p.length < 8) { try { var uo = new URL(x.url); p = uo.hostname.replace(/^www\./, '') + uo.pathname; } catch (e) {} } return { label: p, value: x.transfer || 0, display: bytes(x.transfer), color: { script: 'var(--sxa-c1)', css: 'var(--sxa-c2)', image: 'var(--sxa-c3)', font: 'var(--sxa-c4)' }[x.kind] || 'var(--sxa-info)', tip: x.url + ' · ' + (x.type || x.kind) + ' · ' + bytes(x.transfer) + (x.size && x.size !== x.transfer ? ' (' + bytes(x.size) + ' unpacked)' : '') }; }));
+    if (w.thirdParty.hosts.length) h += '<details><summary>Third-party hosts (' + w.thirdParty.hosts.length + ')</summary><div class="sxa-scroll"><table class="sxa-tbl"><tbody>' + w.thirdParty.hosts.map(function (x) { return '<tr><th>' + esc(x[0]) + '</th><td>' + bytes(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+    h += '<p class="sxa-p">Measured by downloading the files the HTML references (up to 70, images capped at 30). Files added later by JavaScript are not included, so the real total is usually higher. Sizes are what travels over the network.</p>';
+    return h;
+  }
+  async function loadDeep(root, out, R) {
+    var hb = out.querySelector('.sxa-deep-host'), wb = out.querySelector('.sxa-deep-weight'); if (!hb && !wb) return;
+    var ep = root.getAttribute('data-deep') || (root.getAttribute('data-crawl') || '').replace(/\/crawl$/, '/deep');
+    if (!ep) { if (hb) hb.innerHTML = '<p class="sxa-p">Not configured.</p>'; if (wb) wb.innerHTML = ''; return; }
+    try {
+      var r = await fetch(ep + (ep.indexOf('?') > -1 ? '&' : '?') + 'url=' + encodeURIComponent(R.url));
+      var j = await r.json();
+      if (!r.ok) throw new Error(j.message || ('Request failed (' + r.status + ')'));
+      R.deep = j;
+      if (hb) hb.innerHTML = hostHTML(j);
+      if (wb) wb.innerHTML = weightHTML(j.weight || { error: 'no data' });
+    } catch (e) {
+      var m = '<p class="sxa-p">Could not load this section: ' + esc(e.message) + '</p>';
+      if (hb) hb.innerHTML = m; if (wb) wb.innerHTML = m;
+    }
+  }
+
   async function loadCrawl(root, out, R) {
     var box = out.querySelector('.sxa-crawl'); if (!box) return;
     var ep = root.getAttribute('data-crawl');
@@ -1784,6 +1902,17 @@
     if (R.focus) { lines.push('', 'FOCUS KEYWORD: "' + R.focus.kw + '" score ' + R.focus.score + '%, ' + R.focus.count + ' uses, density ' + R.focus.density.toFixed(2) + '%'); R.focus.rows.forEach(function (x) { lines.push('  [' + lab[x[1]] + '] ' + x[0] + ': ' + x[2]); }); }
     if (R.ai) { lines.push('', 'AI SEARCH CRAWLERS'); R.ai.bots.forEach(function (b) { lines.push('  ' + b.agent + ' (' + b.owner + ', ' + b.use + '): ' + (b.ok == null ? 'unknown' : b.ok ? 'allowed' : 'BLOCKED')); }); lines.push('  llms.txt: ' + (R.ai.llms ? (R.ai.llms.found ? 'found' : 'not found') : 'not checked')); }
     if (R.kw.length) { lines.push('', 'TOP KEYWORDS'); R.kw.forEach(function (k) { lines.push('  ' + k[0] + ': ' + k[1]); }); }
+    if (R.deep) {
+      var dp = R.deep;
+      lines.push('', 'HOSTING, DNS AND SSL');
+      if (dp.hosting) lines.push('  Server: ' + [dp.hosting.city, dp.hosting.country].filter(Boolean).join(', ') + (dp.hosting.org ? ' (' + dp.hosting.org + ')' : ''));
+      lines.push('  IP: ' + (dp.dns.a.join(', ') || '—') + (dp.dns.aaaa.length ? ' / IPv6 ' + dp.dns.aaaa[0] : ''));
+      lines.push('  DNS provider: ' + (dp.dns.dnsProvider || dp.dns.ns.join(', ') || '—') + '; email: ' + (dp.dns.mailProvider || (dp.dns.mx.length ? dp.dns.mx[0].host : 'no MX records')));
+      if (dp.tls && !dp.tls.error) lines.push('  SSL: ' + (dp.tls.valid ? 'valid' : 'NOT valid') + ', ' + dp.tls.daysLeft + ' days left, issued by ' + dp.tls.issuer + ', ' + dp.tls.protocol + (dp.tls.alpn === 'h2' ? ', HTTP/2' : ''));
+      deepFindings(dp).forEach(function (f) { lines.push('  [' + lab[f[0]] + '] ' + f[1] + (f[2] ? ': ' + f[2] : '')); });
+      if (dp.weight && !dp.weight.error) lines.push('', 'PAGE WEIGHT: ' + bytes(dp.weight.total) + ' over ' + dp.weight.checked + ' files (JS ' + bytes(dp.weight.byKind.script.transfer) + ', CSS ' + bytes(dp.weight.byKind.css.transfer) + ', images ' + bytes(dp.weight.byKind.image.transfer) + ', fonts ' + bytes(dp.weight.byKind.font.transfer) + ')');
+      if (dp.weight && !dp.weight.error) weightFindings(dp.weight).forEach(function (f) { lines.push('  [' + lab[f[0]] + '] ' + f[1] + (f[2] ? ': ' + f[2] : '')); });
+    }
     if (R.crawl && R.crawl.summary) { lines.push('', 'SITE CRAWL: ' + R.crawl.crawled + ' pages, health ' + R.crawl.summary.health + '%, ' + R.crawl.summary.errors + ' errors, ' + R.crawl.summary.warnings + ' warnings'); R.crawl.summary.issues.forEach(function (x) { lines.push('  [' + lab[x.sev] + '] ' + x.title + ': ' + x.count); }); R.crawl.broken.slice(0, 30).forEach(function (b) { lines.push('    broken ' + (b.status || b.error) + ' ' + b.url + (b.sources[0] ? ' (on ' + b.sources[0] + ')' : '')); }); }
     if (R.psi) Object.keys(R.psi).forEach(function (s) { var P = R.psi[s]; lines.push('', 'PAGESPEED (' + s + '): ' + Object.keys(P.scores).map(function (k) { return k + ' ' + P.scores[k]; }).join(', ') + (P.field ? ' | field: ' + P.field : '') + (P.originField ? ' | site field: ' + P.originField : '')); });
     if (R.traffic) { var TT = R.traffic; lines.push('', 'TRAFFIC & POPULARITY', '  Tranco rank: ' + (TT.tranco && TT.tranco.rank ? '#' + TT.tranco.rank : 'not in top 1M'), '  Registered: ' + ((TT.rdap && TT.rdap.created) || 'unknown'), '  First archived: ' + ((TT.wayback && TT.wayback.first) || 'unknown')); if (TT.semrush && TT.semrush.total) { lines.push('  Organic visits/month (Semrush est.): ' + TT.semrush.total.traffic, '  Ranking keywords: ' + TT.semrush.total.keywords); (TT.semrush.countries || []).slice(0, 8).forEach(function (c) { lines.push('    ' + c.db + ': ' + c.traffic + ' visits'); }); } }
@@ -1863,6 +1992,7 @@
         var dk = out.querySelector('[data-dark]'); if (dk) dk.setAttribute('aria-pressed', String(root.classList.contains('is-dark')));
         loadTraffic(root, out, last);
         loadCrawl(root, out, last);
+        loadDeep(root, out, last);
         loadPSI(out, last, 'mobile');
         say('');
         out.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free SEO Analyzer – Full On-Page SEO Audit</title>
 <meta name="description" content="Audit any page: meta tags, headings, keywords, readability, links, images, schema, performance, security headers, accessibility, robots.txt and sitemap.">
-<style>body{margin:0;background:#F4F5F7;padding:24px clamp(12px,2.5vw,32px) 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}</style>
+<link rel="stylesheet" href="site.css">
+<meta name="theme-color" content="#14213A">
 </head>
 <body>
-<div class="sxa" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#14213A" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="./" aria-current=page>Analyzer</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></div></header>
+<main id="main">
+<main id="main">
+<div class="sxa" data-bleed data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
   <div class="sxa-head">
-    <h2 class="sxa-title">SEO check</h2>
+    <h1 class="sxa-title">Free SEO check for any web page</h1>
     <p class="sxa-sub">Enter a page address. The report scores the page, crawls up to 30 pages of the site, pulls Google PageSpeed data and lists what to fix first.</p>
     <form class="sxa-form" novalidate>
       <input class="sxa-input" type="text" inputmode="url" placeholder="example.com/page" aria-label="Website URL" autocomplete="url" spellcheck="false">
@@ -20,6 +25,11 @@
   </div>
   <div class="sxa-out" hidden></div>
 </div>
+
+<section class="cover" aria-labelledby="cov-h"><h2 id="cov-h">What the report covers</h2><p>One check reads the page, crawls the site around it and pulls speed, hosting and traffic data. Every problem comes with what to change.</p><dl><div><dt>On-page SEO</dt><dd>Title, description, headings, content, keywords, links, images, social tags and structured data.</dd></div><div><dt>Site crawl</dt><dd>Up to 30 pages checked for status codes, depth, load time and broken links.</dd></div><div><dt>Speed</dt><dd>Google PageSpeed scores and Core Web Vitals for mobile and desktop, plus a file-by-file page weight.</dd></div><div><dt>Hosting, DNS and SSL</dt><dd>Server location, DNS and email providers, SPF and DMARC, certificate expiry and redirects.</dd></div><div><dt>AI search</dt><dd>Which AI and search crawlers may read the page, llms.txt, and content that only appears with JavaScript.</dd></div><div><dt>Competitors</dt><dd>Your page and a competitor’s side by side, with the terms they use that you don’t.</dd></div></dl><p class="more"><a href="how-it-works.html">How each part of the report works</a></p></section>
+</main>
+<footer class="foot"><div class="foot-in"><p><strong>SEO Analyzer</strong>, a free on-page SEO check. Built by <a href="https://github.com/zaheerabas">Zaheer Abbas</a>.</p><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></footer>
+</main>
 
 <style>
 .sxa{--sxa-ink:#1B1F24;--sxa-muted:#5D6670;--sxa-line:#E1E4E8;--sxa-soft:#F4F5F7;--sxa-bg:#FFFFFF;--sxa-acc:#1F5FD1;--sxa-mark:#FFE15A;--sxa-band:#14213A;--sxa-band-t:#B7C2D6;--sxa-pass:#147A4B;--sxa-warn:#A35F00;--sxa-fail:#C02B37;--sxa-info:#5D6670;--sxa-track:#E8EBEE;--sxa-c1:#2F6BD8;--sxa-c2:#E0701B;--sxa-c3:#13968A;--sxa-c4:#B98C00;
@@ -391,7 +401,13 @@
   .sxa .sxa-card{break-inside:avoid;border-color:#ccc;box-shadow:none}
   .sxa details{display:block}
   .sxa .sxa-item{display:grid!important}
-}</style>
+}
+/* ---------- edge to edge (add data-bleed to .sxa) ---------- */
+.sxa[data-bleed]{--sxa-gut:clamp(14px,4vw,56px)}
+.sxa[data-bleed] .sxa-head{border-radius:0;border-left:0;border-right:0;padding-left:var(--sxa-gut);padding-right:var(--sxa-gut)}
+.sxa[data-bleed] .sxa-out{padding:0 var(--sxa-gut)}
+.sxa[data-bleed] .sxa-nav{border-radius:0;border-left:0;border-right:0;margin-left:calc(-1 * var(--sxa-gut));margin-right:calc(-1 * var(--sxa-gut));padding-left:calc(var(--sxa-gut) - 8px);padding-right:calc(var(--sxa-gut) - 8px);top:0}
+</style>
 
 <script>
 (function () {

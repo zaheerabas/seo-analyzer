@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the SEO Analyzer works</title>
+<meta name="description" content="What the free SEO Analyzer checks on a page and across a site, where the data comes from, and its limits.">
+<meta name="theme-color" content="#14213A">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#14213A" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="./">Analyzer</a></li><li><a href="how-it-works.html" aria-current=page>How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></div></header>
+<main id="main">
+<div class="page-head"><h1>How it works</h1><p>What the analyzer checks, where each part of the report comes from, and what it can’t see.</p></div>
+<div class="doc"><nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#run">Running a check</a></li><li><a href="#page">What it checks on the page</a></li><li><a href="#site">Site crawl, speed and hosting</a></li><li><a href="#views">Views and exports</a></li><li><a href="#limits">Limits</a></li></ol></nav>
+<article class="prose">
+<h2 id="run">Running a check</h2>
+<p>Type a page address, for example <code>example.com/blog/post</code>, and press <b>Analyze</b>. The focus keyword box is optional: fill it in when you want to know how well the page targets one phrase.</p>
+<p>The report builds in stages. The page checks appear first, usually within a few seconds. The site crawl, Google PageSpeed scores, traffic signals, page weight and hosting details fill in as each one finishes, so a slow PageSpeed test never holds up the rest.</p>
+<p>To share a result, use <b>Copy share link</b>. Anyone who opens it runs the same check again with fresh data.</p>
+<h2 id="page">What it checks on the page</h2>
+<div class="wide"><table>
+<tr><th>Area</th><th>What you get</th></tr>
+<tr><td>Meta</td><td>Title and description length with pixel-width previews, canonical, robots meta, viewport, language, charset, favicon, hreflang</td></tr>
+<tr><td>Headings and content</td><td>H1 count, the full H1 to H6 outline, skipped levels, word count, readability, top keywords and density, text-to-HTML ratio</td></tr>
+<tr><td>Focus keyword</td><td>Whether the phrase is in the title, description, H1, subheadings, URL, first 100 words, image alt text and og:title</td></tr>
+<tr><td>Links and images</td><td>Internal and external links, anchor text, nofollow, sponsored and UGC attributes; missing alt text, missing dimensions, lazy loading, formats</td></tr>
+<tr><td>Social and schema</td><td>Open Graph and Twitter Card tags with a share preview; JSON-LD and microdata types and missing recommended properties</td></tr>
+<tr><td>Crawling</td><td>Status code, redirect chain, robots.txt, X-Robots-Tag, XML sitemap, ads.txt, llms.txt</td></tr>
+<tr><td>Security</td><td>HTTPS, HSTS, Content-Security-Policy and the other security headers, mixed content</td></tr>
+<tr><td>AI search</td><td>Whether 17 AI and search crawlers, such as GPTBot, ClaudeBot, PerplexityBot and Googlebot, may read the page, plus author, date and FAQ signals</td></tr>
+<tr><td>Technology</td><td>The CMS, plugins, analytics and CDN the page uses, for example WordPress, Elementor, WooCommerce, Shopify or Cloudflare</td></tr>
+</table></div>
+<p>Each check is marked as passed, a warning, an error or a note, and every warning or error comes with what to change. The most important ones are collected under <b>Fix first</b>.</p>
+<h2 id="site">Site crawl, speed and hosting</h2>
+<p>Beyond the single page, the report looks at the site around it:</p>
+<ul>
+<li><b>Site crawl.</b> Follows internal links from your page and checks up to 30 pages for status codes, depth, load time, content length and broken links, and shows which pages link to each broken one.</li>
+<li><b>PageSpeed.</b> Google PageSpeed Insights scores for performance, SEO, accessibility and best practices, plus Core Web Vitals (LCP, CLS, INP), for mobile and desktop.</li>
+<li><b>Page weight.</b> Downloads the files the page loads, such as images, scripts, stylesheets and fonts, and reports the total size, the largest files, broken files, files sent without compression and images that are too large.</li>
+<li><b>Hosting and DNS.</b> Where the server is and who runs it, the DNS and email providers, SPF, DMARC and CAA records, the SSL certificate and its expiry date, the TLS version, HTTP/2, and whether the four address variants (http, https, with and without www) all redirect to one address.</li>
+<li><b>Traffic signals.</b> The domain’s Tranco popularity rank and history, registration date and registrar, and Wayback Machine history.</li>
+</ul>
+<h2 id="views">Views and exports</h2>
+<p>The same report has three layouts. <b>Report</b> is one long page you can scroll or print. <b>Dashboard</b> puts sections side by side on wide screens. <b>Tabs</b> groups sections into On-page, Technical, Site and speed, AI search, Compare and AdSense, with a count of open issues on each tab. Dark mode works in every layout.</p>
+<p>You can download the report as text, JSON or CSV, print it or save it as a PDF, or copy only the list of issues.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The check reads the HTML the server sends. Content that only appears after JavaScript runs in the browser may be missed. The AI search section tells you when this is likely.</li>
+<li>Sites behind bot protection, such as a Cloudflare challenge or a login page, can block the check.</li>
+<li>Traffic figures are popularity signals, not visit counts, unless a Semrush key is configured on the server.</li>
+<li>PageSpeed uses Google’s service and can fail when Google’s quota is used up. Try again later if the speed scores are missing.</li>
+</ul>
+</article></div>
+</main>
+<footer class="foot"><div class="foot-in"><p><strong>SEO Analyzer</strong>, a free on-page SEO check. Built by <a href="https://github.com/zaheerabas">Zaheer Abbas</a>.</p><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></footer>
+</body>
+</html>

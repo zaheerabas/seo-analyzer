@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Analyzer FAQ</title>
+<meta name="description" content="Answers about scores, missing PageSpeed data, JavaScript sites, traffic numbers and privacy in the free SEO Analyzer.">
+<meta name="theme-color" content="#14213A">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#14213A" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="./">Analyzer</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html" aria-current=page>FAQ</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></div></header>
+<main id="main">
+<div class="page-head"><h1>Frequently asked questions</h1><p>Scores, missing data, failed checks and what happens to the pages you check.</p></div>
+<div class="doc"><nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#use">Using the analyzer</a></li><li><a href="#results">Results</a></li><li><a href="#data">Data and privacy</a></li><li><a href="#wp">Using it on your own site</a></li></ol></nav>
+<article class="prose faq">
+<h2 id="use">Using the analyzer</h2>
+<details><summary>Is it free?</summary><div><p>Yes. There is no sign-up and no limit on the number of checks.</p></div></details><details><summary>Why is my score different from other SEO tools?</summary><div><p>Every tool weighs checks differently. Use the score to track one page over time, and read the list of issues rather than comparing numbers between tools.</p></div></details><details><summary>Can I check a page on my local computer or a private network?</summary><div><p>No. The analyzer only fetches public addresses on the internet. Local and private network addresses are blocked on purpose.</p></div></details><details><summary>How do I compare my page with a competitor?</summary><div><p>Run a check, open the <b>Compare</b> section and enter the competitor’s address. You get both pages side by side, including the words they use that your page doesn’t.</p></div></details>
+<h2 id="results">Results</h2>
+<details><summary>Why are the PageSpeed scores missing?</summary><div><p>PageSpeed scores come from Google PageSpeed Insights. When Google’s quota is used up or the test times out, the rest of the report still loads and the speed section says the test could not run. Try again in a few minutes.</p></div></details><details><summary>Why does the report say content may be rendered by JavaScript?</summary><div><p>The analyzer reads the HTML the server sends, as many crawlers do. If most of the text is added later by JavaScript, search and AI crawlers that don’t run JavaScript may see an almost empty page.</p></div></details><details><summary>Why did the check fail for my site?</summary><div><p>The most common causes are bot protection (a Cloudflare challenge or similar), a page that takes longer than 15 seconds to respond, or a page larger than 3 MB. Check that the address opens in a private browser window.</p></div></details><details><summary>Are the traffic numbers real visits?</summary><div><p>Not by default. Without a Semrush key the report shows popularity signals: the Tranco rank, domain age and archive history. A rough visit range is given only for ranked domains.</p></div></details>
+<h2 id="data">Data and privacy</h2>
+<details><summary>Do you store the pages I check?</summary><div><p>No database keeps your checks. Some results are cached by the hosting provider for up to 24 hours so repeat checks are faster. The full details are on the <a href="privacy.html">privacy page</a>.</p></div></details><details><summary>How do I clear my recent checks?</summary><div><p>Recent checks are saved only in your browser. Press <b>Clear</b> next to the list under the address box.</p></div></details>
+<h2 id="wp">Using it on your own site</h2>
+<details><summary>Can I add the analyzer to my WordPress site?</summary><div><p>Yes. Copy <code>wordpress/elementor-widget.html</code> from the <a href="https://github.com/zaheerabas/seo-analyzer">source code</a> into an Elementor HTML widget. Add <code>data-bleed</code> to the widget’s main <code>div</code> to make it run edge to edge in a full-width section.</p></div></details><details><summary>Where do I report a bug or wrong result?</summary><div><p>Open an issue on <a href="https://github.com/zaheerabas/seo-analyzer/issues/new">GitHub</a> with the address you checked and what looked wrong.</p></div></details>
+</article></div>
+</main>
+<footer class="foot"><div class="foot-in"><p><strong>SEO Analyzer</strong>, a free on-page SEO check. Built by <a href="https://github.com/zaheerabas">Zaheer Abbas</a>.</p><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></footer>
+</body>
+</html>

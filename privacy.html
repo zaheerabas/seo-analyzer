@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | SEO Analyzer</title>
+<meta name="description" content="What the free SEO Analyzer stores, what it fetches and which services receive the address you check.">
+<meta name="theme-color" content="#14213A">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#14213A" stroke-width="2.2" stroke-linecap="round"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg></span>SEO Analyzer</a><nav aria-label="Site"><ul class="menu"><li><a href="./">Analyzer</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="faq.html">FAQ</a></li><li><a href="privacy.html" aria-current=page>Privacy</a></li></ul></nav></div></header>
+<main id="main">
+<div class="page-head"><h1>Privacy</h1><p>What is saved, what the server fetches, and which services see the address you check.</p></div>
+<div class="doc"><nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#none">No accounts, no tracking</a></li><li><a href="#browser">Saved in your browser</a></li><li><a href="#server">What the server fetches</a></li><li><a href="#third">Services that receive the address</a></li><li><a href="#hosting">Hosting</a></li><li><a href="#contact">Questions</a></li></ol></nav>
+<article class="prose">
+<h2 id="none">No accounts, no tracking</h2>
+<p>The analyzer has no accounts and no sign-in. It adds no analytics, advertising or tracking scripts, and it sets no cookies.</p>
+<h2 id="browser">Saved in your browser</h2>
+<p>Your last 8 checks, your chosen layout, the last tab you opened and the dark mode setting are saved in your browser’s local storage. They never leave your device. Press <b>Clear</b> under the address box to remove the recent checks, or clear site data in your browser to remove everything.</p>
+<h2 id="server">What the server fetches</h2>
+<p>Browsers can’t read other websites directly, so small server functions hosted on Vercel fetch the page you enter, its robots.txt, sitemap, ads.txt and llms.txt, and up to 30 more pages of the same site for the crawl. They identify themselves as <code>SXA-SEO-Analyzer/1.0</code>.</p>
+<p>No database keeps the results. To make repeat checks faster, the hosting provider caches some responses: crawl, page weight and hosting results for up to 1 hour, PageSpeed results for up to 6 hours, and traffic signals for up to 24 hours. The main page check is never cached.</p>
+<h2 id="third">Services that receive the address</h2>
+<p>To build parts of the report, the address or domain you check is sent to these services:</p>
+<div class="wide"><table>
+<tr><th>Service</th><th>What it receives</th><th>Why</th></tr>
+<tr><td>Google PageSpeed Insights</td><td>Page address</td><td>Speed scores and Core Web Vitals</td></tr>
+<tr><td>Tranco, RDAP, Internet Archive</td><td>Domain</td><td>Popularity rank, registration date, archive history</td></tr>
+<tr><td>ipwho.is</td><td>Server IP address of the site</td><td>Server location and hosting company</td></tr>
+<tr><td>Green Web Foundation</td><td>Domain</td><td>Whether the host runs on green energy</td></tr>
+<tr><td>Semrush (only if configured)</td><td>Domain</td><td>Visit estimates and top keywords</td></tr>
+</table></div>
+<h2 id="hosting">Hosting</h2>
+<p>The site is hosted on GitHub Pages and Vercel. Like most hosts, they may keep standard request logs, such as IP address and time of visit, under their own privacy policies.</p>
+<h2 id="contact">Questions</h2>
+<p>Open an issue on <a href="https://github.com/zaheerabas/seo-analyzer/issues/new">GitHub</a>.</p>
+</article></div>
+</main>
+<footer class="foot"><div class="foot-in"><p><strong>SEO Analyzer</strong>, a free on-page SEO check. Built by <a href="https://github.com/zaheerabas">Zaheer Abbas</a>.</p><ul><li><a href="https://github.com/zaheerabas/seo-analyzer">Source code</a></li><li><a href="https://github.com/zaheerabas/seo-analyzer/issues/new">Report a problem</a></li><li><a href="privacy.html">Privacy</a></li></ul></div></footer>
+</body>
+</html>

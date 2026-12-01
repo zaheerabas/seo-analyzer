@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free SEO Analyzer – Full On-Page SEO Audit</title>
 <meta name="description" content="Audit any page: meta tags, headings, keywords, readability, links, images, schema, performance, security headers, accessibility, robots.txt and sitemap.">
-<style>body{margin:0;background:#F4F5F7;padding:32px 16px 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}</style>
+<style>body{margin:0;background:#F4F5F7;padding:24px clamp(12px,2.5vw,32px) 64px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}</style>
 </head>
 <body>
 <div class="sxa" data-crawl="https://seo-analyzer-nine-iota.vercel.app/api/crawl" data-psi="https://seo-analyzer-nine-iota.vercel.app/api/psi" data-traffic="https://seo-analyzer-nine-iota.vercel.app/api/traffic" data-endpoint="https://seo-analyzer-nine-iota.vercel.app/api/fetch">
@@ -23,7 +23,7 @@
 
 <style>
 .sxa{--sxa-ink:#1B1F24;--sxa-muted:#5D6670;--sxa-line:#E1E4E8;--sxa-soft:#F4F5F7;--sxa-bg:#FFFFFF;--sxa-acc:#1F5FD1;--sxa-mark:#FFE15A;--sxa-band:#14213A;--sxa-band-t:#B7C2D6;--sxa-pass:#147A4B;--sxa-warn:#A35F00;--sxa-fail:#C02B37;--sxa-info:#5D6670;--sxa-track:#E8EBEE;--sxa-c1:#2F6BD8;--sxa-c2:#E0701B;--sxa-c3:#13968A;--sxa-c4:#B98C00;
-  position:relative;font-family:inherit;color:var(--sxa-ink);font-size:15px;line-height:1.55;max-width:1120px;margin:0 auto;text-align:left}
+  position:relative;font-family:inherit;color:var(--sxa-ink);font-size:15px;line-height:1.55;max-width:none;width:100%;box-sizing:border-box;margin:0;text-align:left}
 .sxa *,.sxa *::before,.sxa *::after{box-sizing:border-box}
 .sxa :focus-visible{outline:2px solid var(--sxa-acc);outline-offset:2px}
 /* ---------- search band (hero) ---------- */
@@ -232,7 +232,7 @@
 .sxa .sxa-years span{flex:1;min-width:6px;height:22px;background:var(--sxa-track);border-radius:3px}
 .sxa .sxa-years span.on{background:var(--sxa-c1)}
 /* ---------- layouts ---------- */
-.sxa[data-layout="dash"]{max-width:1440px}
+.sxa[data-layout="dash"]{max-width:none}
 .sxa[data-layout="dash"] .sxa-out{grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));grid-auto-flow:dense;gap:14px}
 .sxa[data-layout="dash"] .sxa-out>.sxa-grid2,.sxa[data-layout="tabs"] .sxa-out>.sxa-grid2{display:contents}
 .sxa[data-layout="dash"] .sxa-out>.sxa-top,.sxa[data-layout="dash"] .sxa-out>.sxa-nav,.sxa[data-layout="dash"] [data-sec="glance"],.sxa[data-layout="dash"] [data-sec="sitecrawl"],.sxa[data-layout="dash"] [data-sec="speed"],.sxa[data-layout="dash"] [data-sec="checks"],.sxa[data-layout="dash"] [data-sec="adsense"],.sxa[data-layout="dash"] [data-sec="traffic"],.sxa[data-layout="dash"] [data-sec="place"],.sxa[data-layout="dash"] [data-sec="ai"],.sxa[data-layout="dash"] [data-sec="compare"]{grid-column:1/-1}
